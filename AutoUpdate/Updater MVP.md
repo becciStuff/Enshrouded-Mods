@@ -30,7 +30,7 @@ The latest helper work has passed testing but its commit is not yet confirmed. T
 - [ ] **2.1 — Extract the remaining logical sections individually, preserving behaviour.**
     - [x] **2.1.1** — Console functions — `KilnConsole.psm1` (`b9d3ed3`).
     - [x] **2.1.2** — Local installation and version inspection — `KilnInstallation.psm1` (`4907403`).
-    - [ ] **2.1.3** — Project discovery.
+    - [x] **2.1.3** — Project discovery — `KilnProjects.psm1` (`89aba1f`).
     - [ ] **2.1.4** — Interactive configuration and project management.
     - [ ] **2.1.5** — GitHub release retrieval.
     - [ ] **2.1.6** — Component and project updates.
