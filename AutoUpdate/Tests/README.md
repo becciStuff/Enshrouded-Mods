@@ -1,4 +1,4 @@
-# Kiln Development Updater — Test Harness
+# Kiln Development Updater - Test Harness
 
 ## Purpose
 
@@ -48,15 +48,26 @@ Tests/
     README.md
     Regression/
         Version.Tests.ps1
+        Configuration.Tests.ps1
+        ConfigurationDisplay.Tests.ps1
+        Harness/
+            CommandIsolation.Tests.ps1
+            TestEnvironment.Tests.ps1
+            TestFixtures.Tests.ps1
     Integration/
     Helpers/
+        TestEnvironment.psm1
+        TestFixtures.psm1
     Fixtures/
         Configurations/
+            Valid.json
         RestoreManifests/
         Projects/
 ```
 
 Additional files will be introduced as required.
+
+Empty directories are not tracked by Git until they contain files.
 
 ## Architectural principles
 
@@ -64,6 +75,7 @@ Additional files will be introduced as required.
 
 *   The test runner coordinates test execution only.
 *   Regression suites contain tests for specific areas of updater functionality.
+*   Harness tests verify the testing infrastructure itself.
 *   Integration suites contain explicitly enabled live dependency tests.
 *   Helpers provide reusable supporting functionality.
 *   Fixtures contain static, non-production test data.
@@ -92,6 +104,15 @@ Avoid unnecessary abstractions and premature creation of supporting modules.
 *   Shared setup and cleanup should use appropriate Pester lifecycle hooks.
 *   Temporary resources must be cleaned up safely.
 
+### Handling test failures
+
+*   Never disable or remove a test simply because it fails.
+*   Investigate whether the defect is in the updater or the test harness.
+*   Never weaken assertions merely to achieve a passing result.
+*   Strengthen assertions when they fail to detect incorrect behaviour.
+*   Rerun the complete regression suite following a correction.
+*   Document any intentional changes to expected behaviour.
+
 ## Mandatory safety requirements
 
 Automated regression tests must never modify:
@@ -115,6 +136,25 @@ Real downloads and builds belong in explicitly selected integration tests.
 
 The test runner is not a security sandbox. Individual tests and supporting environment helpers are responsible for enforcing isolation.
 
+### Current isolation implementation
+
+*   Pester TestDrive provides temporary filesystem locations.
+*   Each test environment receives a unique directory.
+*   Configuration fixtures are copied into individual test environments.
+*   Baseline fixtures contain no production paths.
+*   Update components and automatic project discovery are disabled in the baseline fixture.
+*   Pester mocks simulate unavailable external development tools during configuration display tests.
+*   Command discovery interception has been verified across invoked script boundaries.
+*   Unrelated named PowerShell command lookups remain available.
+
+### Current safety limitations
+
+*   Command discovery mocking does not prevent direct executable invocation.
+*   Disabling update components does not prevent local installation probes.
+*   The environment helper is not a security sandbox.
+*   Protection against unexpected external paths and filesystem junctions has not been established.
+*   Update and rollback operations must not be tested until their required isolation safeguards have been established.
+
 ## Initial regression testing milestones
 
 *   Verify Pester execution under Windows PowerShell 5.1.
@@ -124,7 +164,18 @@ The test runner is not a security sandbox. Individual tests and supporting envir
 *   Establish modular directory structure.
 *   Establish reusable test runner.
 *   Establish reusable isolated test environment.
+*   Verify isolated configuration fixtures.
+*   Verify fixture integrity using SHA256.
+*   Verify configuration validation and rejection.
+*   Verify external command discovery mocking.
+*   Verify mocking across script boundaries.
 *   Verify configuration loading.
+*   Verify relative configuration path resolution.
+*   Verify read-only configuration file integrity.
+*   Verify explicit directory overrides.
+*   Verify registered project configuration.
+*   Verify backwards-compatible configuration defaults.
+*   Establish direct executable invocation protection.
 *   Verify existing restore manifest compatibility.
 *   Verify project rollback.
 *   Verify exact SHA256 hashes following restoration.
@@ -156,5 +207,55 @@ Initial successful regression test run:
 *   Tests passed: 3.
 *   Tests failed: 0.
 *   Runner exit code: 0.
+*   Git checkpoint: 17dae56.
 
-This establishes the initial working test harness baseline. It does not yet establish coverage of configuration loading, restore manifests or rollback functionality.
+## Latest verified test results
+
+*   Updater: 0.4.4.
+*   PowerShell: 5.1.26100.9711.
+*   Pester: 6.3.0.
+*   Test suites: 6.
+*   Tests passed: 37.
+*   Tests failed: 0.
+*   Tests skipped: 0.
+*   Tests inconclusive: 0.
+*   Tests not run: 0.
+*   Execution time: 885 ms.
+
+| Test suite | Passing tests |
+| --- | --- |
+| Updater version | 3 |
+| Configuration validation | 7 |
+| Configuration display | 6 |
+| Command isolation | 6 |
+| Isolated test environment | 6 |
+| Configuration fixtures | 9 |
+| Total | 37 |
+
+## Resolved test harness defects
+
+During development, the command isolation tests identified several issues:
+
+*   Pester required an explicit fallback for unmatched mock parameter filters.
+*   Forwarding PSBoundParameters did not correctly preserve the requested command name.
+*   Explicit null output produced unexpected null entries when invoking a separate script.
+*   An initial assertion checked only for non-empty output and failed to detect incorrect command results.
+
+These issues were corrected by:
+
+*   Introducing an explicit fallback mock.
+*   Passing the command name explicitly.
+*   Returning without emitting a value.
+*   Strengthening assertions to verify the expected command and result count.
+
+All previously failing tests subsequently passed. No tests were removed, skipped or weakened.
+
+## Current development status
+
+The modular test harness foundation and initial configuration regression coverage are established.
+
+Configuration coverage is not yet exhaustive.
+
+Restore manifest compatibility, project rollback and exact restoration integrity remain outstanding.
+
+The production updater has not been modified during test harness development.
