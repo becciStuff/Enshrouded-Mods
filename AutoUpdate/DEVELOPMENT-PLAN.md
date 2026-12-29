@@ -82,7 +82,7 @@ For each task:
 
 1. Run the targeted test file(s).
 2. Run the full regression suite using the verified runner path:
-   `.AutoUpdateTestsRun-Tests.ps1 -Suite Regression`
+   `.AutoUpdate\Tests\Run-Tests.ps1 -Suite Regression`
 3. Investigate failures against the actual source and test output. Do not guess or immediately propose workarounds.
 4. Inspect the complete relevant Git diff, including untracked files.
 5. Run `git diff --check`.
@@ -125,7 +125,7 @@ The deliverable is a working modular Kiln updater. Automated tests provide confi
 ## 10. Verified baseline and completed work
 
 **Branch:** `feature/updater-test-harness`  
-**Latest confirmed commit:** `f0a835f` — Extract project settings saving with regression coverage  
+**Latest code commit:** `f0a835f` — Extract project settings saving with regression coverage  
 **Working tree at last user confirmation:** clean  
 **Latest full regression result:** 110 passed, 0 failed, 0 skipped, 0 inconclusive, 0 not run  
 **Environment:** Windows PowerShell 5.1; Pester 6.3.0
@@ -142,7 +142,7 @@ The deliverable is a working modular Kiln updater. Automated tests provide confi
 - [x] Configuration saving — `Save-ProjectSettings`, including atomic replacement and backup behaviour.
 - [x] Regression coverage for project path validation, search-directory requests, and configuration saving.
 - [x] Test harness with isolated configuration/test environments and external-command isolation.
-- [x] Development protocol and task plan consolidated into this document.
+- [x] Development process and MVP tasks consolidated into this document.
 
 ### Existing regression coverage
 
@@ -234,7 +234,7 @@ Becci must explicitly agree before it becomes a task. Otherwise, record it as de
 
 # 14. Current checkpoint — what happens next
 
-**Current completed checkpoint:** `f0a835f`  
+**Current code checkpoint:** `f0a835f`  
 **Current regression baseline:** 110 passing tests  
 **Current task:** 11.1 — complete the remaining interactive configuration and project-management workflow.
 
