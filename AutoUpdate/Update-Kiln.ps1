@@ -297,16 +297,6 @@ function Save-ProjectSettings {
         if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force }
     }
 }
-function Test-NewProjectPath {
-    param([string]$InputPath, $Entries, [int]$IgnoreIndex = -1)
-    $path = Resolve-ConfigPath ($InputPath.Trim().Trim('"'))
-    if ([IO.Path]::GetExtension($path) -ne '.csproj' -or -not (Test-Path -LiteralPath $path -PathType Leaf)) { throw 'Select an existing .csproj file.' }
-    if ((Get-Content -LiteralPath $path -Raw) -notmatch 'Sdk\s*=\s*"Kiln\.Sdk/([^"]+)"') { throw 'Project does not contain a supported Kiln SDK reference.' }
-    for ($i = 0; $i -lt $Entries.Count; $i++) {
-        if ($i -ne $IgnoreIndex -and (Resolve-ConfigPath $Entries[$i].path) -eq $path) { throw 'Project is already registered.' }
-    }
-    return $path
-}
 function Request-ProjectSearchDirectory {
     param($Draft, [string]$ProjectPath)
     $folder = Split-Path -Parent $ProjectPath
@@ -420,7 +410,7 @@ function Show-ProjectManager {
                                     if (-not [string]::IsNullOrWhiteSpace($newPath)) {
                                         try {
                                             $index = [array]::IndexOf($entries, $entry)
-                                            $entry.path = Test-NewProjectPath $newPath $entries $index
+                                            $entry.path = Test-NewProjectPath $newPath $entries $index -ConfigDirectory $ConfigDirectory
                                             Request-ProjectSearchDirectory $draft $entry.path
                                             $changed = $true
                                         }
@@ -446,7 +436,7 @@ function Show-ProjectManager {
                         if (-not (Test-Path -LiteralPath $root -PathType Container)) { Write-Warning "Missing search directory: $root"; continue }
                         foreach ($file in (Get-ChildItem -LiteralPath $root -Recurse -File -Filter '*.csproj')) {
                             if ($file.FullName -match '[\\/](bin|obj|\.git|node_modules|kiln-sdk|SDK|SDK Downloads|Tools|AutoUpdate|\.kiln-updater-backups)[\\/]' -or $file.FullName -match '[\\/][^\\/]*( - Copy| - Backup|\.backup)[^\\/]*[\\/]') { continue }
-                            try { $p = Test-NewProjectPath $file.FullName $entries; $found[$p] = $true } catch { continue }
+                            try { $p = Test-NewProjectPath $file.FullName $entries -ConfigDirectory $ConfigDirectory; $found[$p] = $true } catch { continue }
                         }
                     }
                     $paths = @($found.Keys | Sort-Object)
@@ -460,7 +450,7 @@ function Show-ProjectManager {
                     }
                 }
                 if (-not [string]::IsNullOrWhiteSpace($inputPath)) {
-                    $p = Test-NewProjectPath $inputPath $entries
+                    $p = Test-NewProjectPath $inputPath $entries -ConfigDirectory $ConfigDirectory
                     Request-ProjectSearchDirectory $draft $p
                     $entries += [pscustomobject]@{name = [IO.Path]::GetFileNameWithoutExtension($p); path = $p; enabled = $true; automaticUpdate = $false }
                     $changed = $true
@@ -484,7 +474,7 @@ function Show-ProjectManager {
                 switch (Read-Host 'Select an option') {
                     '1' { $e.enabled = -not $e.enabled; $changed = $true }
                     '2' { if ($e.automaticUpdate -or (Read-Host 'Allow updates without individual confirmation? [y/N]') -match '^(y|yes)$') { $e.automaticUpdate = -not $e.automaticUpdate; $changed = $true } }
-                    '3' { $p = Read-Host 'New .csproj path (blank cancels)'; if ($p.Trim()) { $e.path = Test-NewProjectPath $p $entries $index; Request-ProjectSearchDirectory $draft $e.path; $changed = $true } }
+                    '3' { $p = Read-Host 'New .csproj path (blank cancels)'; if ($p.Trim()) { $e.path = Test-NewProjectPath $p $entries $index -ConfigDirectory $ConfigDirectory; Request-ProjectSearchDirectory $draft $e.path; $changed = $true } }
                     '4' { $name = Read-Host 'New display name'; if ($name.Trim()) { $e.name = $name.Trim(); $changed = $true } }
                     'R' { Write-Host 'Files will not be deleted. Automatic discovery may find this project again; disable it instead to exclude it.'; if ((Read-Host 'Remove registration? [y/N]') -match '^(y|yes)$') { $entries = @(for ($j = 0; $j -lt $entries.Count; $j++) { if ($j -ne $index) { $entries[$j] } }); $changed = $true } }
                 }

@@ -66,7 +66,41 @@ function Get-ConfiguredSearchRoots {
     }
 }
 
+function Test-NewProjectPath {
+    param(
+        [string]$InputPath,
+        $Entries,
+        [int]$IgnoreIndex = -1,
+        [string]$ConfigDirectory
+    )
+
+    $path = Resolve-KilnConfigPath `
+        -Value ($InputPath.Trim().Trim('"')) `
+        -ConfigDirectory $ConfigDirectory
+
+    if ([IO.Path]::GetExtension($path) -ne '.csproj' -or
+        -not (Test-Path -LiteralPath $path -PathType Leaf)) {
+        throw 'Select an existing .csproj file.'
+    }
+
+    if ((Get-Content -LiteralPath $path -Raw) -notmatch 'Sdk\s*=\s*"Kiln\.Sdk/([^"]+)"') {
+        throw 'Project does not contain a supported Kiln SDK reference.'
+    }
+
+    for ($i = 0; $i -lt $Entries.Count; $i++) {
+        if ($i -ne $IgnoreIndex -and
+            (Resolve-KilnConfigPath `
+                -Value $Entries[$i].path `
+                -ConfigDirectory $ConfigDirectory) -eq $path) {
+            throw 'Project is already registered.'
+        }
+    }
+
+    return $path
+}
+
 Export-ModuleMember -Function @(
     'Format-ConfigurationJson'
     'Get-ConfiguredSearchRoots'
+    'Test-NewProjectPath'
 )
