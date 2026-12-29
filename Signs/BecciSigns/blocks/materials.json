@@ -1,0 +1,11 @@
+{
+  "format": 1,
+  "materials": {
+    "kitchen_wood": {
+      "kind": "opaque",
+      "albedo": "assets/textures/Kitchen_Albedo.png",
+      "roughness": 0.8,
+      "metallic": 0
+    }
+  }
+}

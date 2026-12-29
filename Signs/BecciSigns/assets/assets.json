@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "entries": [
+    {
+      "kind": "blob",
+      "file": "cooked/kitchen_sign.blob"
+    },
+    {
+      "kind": "resource",
+      "guid": "70e4c1a4-d60b-4e3f-b155-86c384c02a2d",
+      "type": "keen::RenderModel",
+      "part": 0,
+      "file": "cooked/kitchen_sign.bin",
+      "mode": "new",
+      "patch": [
+        {
+          "offset": 272,
+          "blob": "cooked/kitchen_sign.blob"
+        }
+      ]
+    }
+  ]
+}

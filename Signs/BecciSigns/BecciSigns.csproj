@@ -1,0 +1,12 @@
+﻿<Project Sdk="Kiln.Sdk/0.2.0-dev.33.42">
+  <PropertyGroup>
+    <KilnModId>becci-signs</KilnModId>
+    <KilnModName>BecciSigns</KilnModName>
+    <Version>0.1.9</Version>
+    <Description>Decorative signs with lettering built into their textures.</Description>
+    <KilnSide>both</KilnSide>
+    <KilnClients>mod</KilnClients>
+    <KilnServices>Blocks;Assets</KilnServices>
+    <KilnBake>false</KilnBake>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,40 @@
+{
+  "format": 1,
+  "stations": {
+    "sign-bench": {
+      "name": "Signmaker's Bench",
+      "kind": "carpenter",
+      "ownWorkshop": true,
+      "menu": {
+        "like": "workbench",
+        "tabs": [
+          {
+            "key": "rooms",
+            "name": "Rooms",
+            "iconFromTab": 0,
+            "sets": [{ "key": "main", "recipes": ["kitchen-sign"] }]
+          }
+        ]
+      },
+      "recipe": { "needs": { "Material_T1_Wood_Logs": 5 } }
+    }
+  },
+  "props": {
+    "kitchen-sign": {
+      "name": "Kitchen Sign",
+      "description": "A decorative wooden sign marking the kitchen.",
+      "visual": {
+        "like": "Prop_Sign_Writable_Wall",
+        "model": "70e4c1a4-d60b-4e3f-b155-86c384c02a2d",
+        "icon": "assets/icons/kitchen-sign.png"
+      },
+      "placement": { "on": "wall", "inBase": true },
+      "recipe": {
+        "station": "sign-bench",
+        "menuKey": "kitchen-sign",
+        "seconds": 1,
+        "needs": { "Material_T1_Wood_Logs": 2 }
+      }
+    }
+  }
+}

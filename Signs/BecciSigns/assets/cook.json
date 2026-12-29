@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "mod": "becci-signs",
+  "tool": "modelcook",
+  "out": "cooked",
+  "game": {
+    "side": "client"
+  },
+  "inputs": {
+    "wall_sign": {
+      "guid": "b78a80da-5487-4129-85e3-334a5d70c5b5",
+      "type": "keen::RenderModel"
+    }
+  },
+  "steps": [
+    {
+      "op": "model",
+      "gltf": "src/WallSign.gltf",
+      "base": "wall_sign",
+      "guid": "70e4c1a4-d60b-4e3f-b155-86c384c02a2d",
+      "mode": "new",
+      "name": "beccisigns_kitchen",
+      "stem": "kitchen_sign",
+      "material": "kitchen_wood"
+    }
+  ]
+}

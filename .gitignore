@@ -1,0 +1,62 @@
+
+# ==========================================
+# Enshrouded Mod Development
+# ==========================================
+
+# Kiln Updater - local configuration and backups
+/.kiln-updater-backups/
+/AutoUpdate/config.json
+
+# Downloaded SDKs and development tools
+/SDK Downloads/
+/Tools/
+
+# .NET build outputs
+**/bin/
+**/obj/
+**/TestResults/
+**/artifacts/
+
+# NuGet packages
+*.nupkg
+*.snupkg
+
+# Visual Studio
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+
+# VS Code - personal settings
+.vscode/settings.json
+.vscode/.ropeproject/
+
+# Temporary files and logs
+*.tmp
+*.temp
+*.log
+*.bak
+*.old
+*~
+
+# Python development tools
+__pycache__/
+*.pyc
+.venv/
+
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS system files
+.DS_Store
