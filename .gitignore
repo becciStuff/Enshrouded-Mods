@@ -9,6 +9,8 @@
 
 # Original game assets - local development only
 **/SourceAssets/
+**/assets/src/
+**/assets/cooked/
 
 # Downloaded SDKs and development tools
 /SDK Downloads/
