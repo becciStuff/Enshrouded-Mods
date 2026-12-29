@@ -680,7 +680,7 @@ function Show-RestoreHistory {
 }
 function Show-RollbackCancelled {
     Write-Host 'Rollback cancelled.' -ForegroundColor Yellow
-    Write-Host 'No project files were modified by rollback. No restore point was created.' -ForegroundColor Green
+    Write-Host 'No component files were modified by rollback. No restore point was created.' -ForegroundColor Green
 }
 function Show-RestoreVerification {
     $points = @(Get-RestoreHistory)
@@ -750,13 +750,13 @@ function Invoke-ProjectRollback {
     param($Point, $Entry)
     try { Test-ProjectRestoreEntry $Point $Entry } catch {
         Write-Warning "Rollback blocked: $($_.Exception.Message)"
-        Write-Host 'No project files were modified by rollback. No restore point was created.' -ForegroundColor Green
+        Write-Host 'No component files were modified by rollback. No restore point was created.' -ForegroundColor Green
         return
     }
     Write-Host "Restore $($Entry.component) to $($Entry.previousVersion)?" -ForegroundColor Yellow
     foreach ($f in $Entry.files) { Write-Host "  $($f.original)" }
     if ((Read-Host 'Confirm rollback [y/N]') -ne 'y') { Show-RollbackCancelled; return }
-    try { Test-ProjectRestoreEntry $Point $Entry } catch { Write-Warning "Rollback blocked: $($_.Exception.Message)"; Write-Host 'No project files were modified by rollback. No restore point was created.' -ForegroundColor Green; return }
+    try { Test-ProjectRestoreEntry $Point $Entry } catch { Write-Warning "Rollback blocked: $($_.Exception.Message)"; Write-Host 'No component files were modified by rollback. No restore point was created.' -ForegroundColor Green; return }
     $BackupRoot = Join-Path $BackupDirectory ((Get-Date -Format 'yyyyMMdd-HHmmss-fff') + '-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
     $RestoreManifest = [ordered]@{schemaVersion = 1; id = (Split-Path $BackupRoot -Leaf); createdUtc = [DateTime]::UtcNow.ToString('o'); targetVersion = $Entry.previousVersion; status = 'InProgress'; operation = 'Rollback'; sourceRestorePoint = $Point.Id; entries = @() }
     New-Item -ItemType Directory -Path $BackupRoot | Out-Null
@@ -797,6 +797,93 @@ function Invoke-ProjectRollback {
     Write-Warning 'Build not verified. Restore and build the project separately; the original SDK/feed combination may not be buildable.'
     Write-Host 'No deployment command was executed.'
 }
+function Get-RestoreCliVersion {
+    param([string]$VersionText)
+    $v = $VersionText -replace '^kiln\s+', ''
+    if ($v -notmatch '^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.+-]+)?$') { throw "Invalid CLI snapshot version: $VersionText" }
+    return $v
+}
+function Test-CliRestoreEntry {
+    param($Point,$Entry)
+    if (-not $ComponentEnabled.cli) { throw 'Enable the CLI component before restoring it.' }
+    if ($Point.Status -ne 'Completed' -or $Entry.component -ne 'cli' -or $Entry.status -notin @('Updated','Restored') -or $Entry.recovery -ne 'FileSnapshot') { throw 'Only completed CLI snapshots are supported.' }
+    $files = @($Entry.files)
+    if ($files.Count -ne 1 -or $files[0].existed -ne $true) { throw 'CLI rollback requires a previously installed executable.' }
+    $f = $files[0]
+    $expected = [IO.Path]::GetFullPath((Join-Path $CliDirectory 'kiln.exe'))
+    Assert-RecoveryPath $f.original
+    Assert-RecoveryPath $f.backup
+    if ([IO.Path]::GetFullPath($f.original) -ne $expected) { throw 'CLI snapshot does not match the configured executable path.' }
+    $prefix = [IO.Path]::GetFullPath($Point.Root).TrimEnd('\','/') + [IO.Path]::DirectorySeparatorChar
+    if (-not ([IO.Path]::GetFullPath($f.backup)).StartsWith($prefix,[StringComparison]::OrdinalIgnoreCase) -or [IO.Path]::GetFileName($f.backup) -ne 'kiln.exe') { throw 'Invalid CLI backup location.' }
+    if ($f.sha256 -notmatch '^[0-9a-f]{64}$' -or $f.afterSha256 -notmatch '^[0-9a-f]{64}$') { throw 'Incomplete CLI file snapshot.' }
+    if ((Get-FileHash -LiteralPath $f.backup).Hash -ne $f.sha256) { throw 'Backup integrity failure.' }
+    if ((Get-FileHash -LiteralPath $f.original).Hash -ne $f.afterSha256) { throw 'Current CLI file has changed.' }
+    $previous = Get-RestoreCliVersion $Entry.previousVersion
+    $current = Get-RestoreCliVersion $Entry.targetVersion
+    if ((Get-LocalVersionOutput $expected @('--version')) -ne "kiln $current") { throw 'Current CLI version verification failed.' }
+    # An exclusive open detects common file locks before creating a restore point.
+    $stream = [IO.File]::Open($expected,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+    $stream.Dispose()
+}
+function Invoke-CliRollback {
+    param($Point,$Entry)
+    try { Test-CliRestoreEntry $Point $Entry } catch { Write-Warning "Rollback blocked: $($_.Exception.Message)"; return }
+    $f = @($Entry.files)[0]
+    $previous = Get-RestoreCliVersion $Entry.previousVersion
+    $current = Get-RestoreCliVersion $Entry.targetVersion
+    Write-Host "Restore standalone CLI to $previous?" -ForegroundColor Yellow
+    Write-Host "  $($f.original)"
+    if ((Read-Host 'Confirm rollback [y/N]') -ne 'y') { Show-RollbackCancelled; return }
+    $stage = Join-Path $CliDirectory ('.kiln-rollback-' + [guid]::NewGuid().ToString('N') + '.exe')
+    $undo = $null
+    $replaced = $false
+    try {
+        Test-CliRestoreEntry $Point $Entry
+        Assert-RecoveryPath $BackupDirectory
+        $BackupRoot = Join-Path $BackupDirectory ((Get-Date -Format 'yyyyMMdd-HHmmss-fff')+'-'+[guid]::NewGuid().ToString('N').Substring(0,8))
+        $RestoreManifest = [ordered]@{schemaVersion=1; id=(Split-Path $BackupRoot -Leaf); createdUtc=[DateTime]::UtcNow.ToString('o'); targetVersion=$previous; status='InProgress'; operation='Rollback'; sourceRestorePoint=$Point.Id; entries=@()}
+        New-Item -ItemType Directory -Path $BackupRoot | Out-Null
+        $copy = Join-Path $BackupRoot 'kiln.exe'
+        Copy-Item -LiteralPath $f.original -Destination $copy
+        $record = New-RestoreFileRecord $f.original $copy
+        if ($record.sha256 -ne $f.afterSha256) { throw 'CLI changed during backup.' }
+        $undo = Add-RestoreEntry 'cli' $current $previous @($record) 'FileSnapshot'
+        Copy-Item -LiteralPath $f.backup -Destination $stage
+        if ((Get-FileHash -LiteralPath $stage).Hash -ne $f.sha256) { throw 'Staged CLI hash mismatch.' }
+        Test-CliRestoreEntry $Point $Entry
+        [IO.File]::Replace($stage,$f.original,[NullString]::Value)
+        $replaced = $true
+        if ((Get-FileHash -LiteralPath $f.original).Hash -ne $f.sha256 -or (Get-LocalVersionOutput $f.original @('--version')) -ne "kiln $previous") { throw 'Restored CLI verification failed.' }
+        Complete-RestoreEntry $undo -Status 'Restored'
+        $RestoreManifest.status = 'Completed'
+        Save-RestoreManifest
+        Write-Host "Standalone CLI restored to $previous; hash and version verified." -ForegroundColor Green
+        Write-Host "Undo restore point: $BackupRoot"
+        Write-Host 'Projects, templates and extensions were not changed. No deployment command was executed.'
+    } catch {
+        $failure = $_.Exception.Message
+        if ($null -ne $undo) {
+            $undo.status = 'Failed'
+            if ($replaced) {
+                try {
+                    if ((Get-FileHash -LiteralPath $copy).Hash -ne $record.sha256) { throw 'Undo backup integrity failure.' }
+                    Copy-Item -LiteralPath $copy -Destination $stage -Force
+                    if ((Get-FileHash -LiteralPath $stage).Hash -ne $record.sha256) { throw 'Undo staging hash mismatch.' }
+                    [IO.File]::Replace($stage,$f.original,[NullString]::Value)
+                    if ((Get-FileHash -LiteralPath $f.original).Hash -ne $record.sha256 -or (Get-LocalVersionOutput $f.original @('--version')) -ne "kiln $current") { throw 'Undo verification failed.' }
+                    $undo.status = 'Recovered'
+                    Write-Warning 'Original CLI recovered and verified.'
+                } catch { $undo.status = 'RecoveryFailed'; Write-Warning "Automatic recovery failed: $($_.Exception.Message). Preserve backup: $copy" }
+            }
+            $RestoreManifest.status = 'FailedOrPartial'
+            try { Save-RestoreManifest } catch { Write-Warning $_ }
+        }
+        Write-Warning "CLI rollback failed: $failure"
+    } finally {
+        if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Force -ErrorAction SilentlyContinue }
+    }
+}
 function Show-RecoveryMenu {
     $points = @(Get-RestoreHistory)
     Show-RestoreHistory $points
@@ -806,12 +893,17 @@ function Show-RecoveryMenu {
     if (-not [int]::TryParse($choice, [ref]$n) -or $n -lt 1 -or $n -gt $points.Count) { Show-RollbackCancelled; return }
     $point = $points[$n - 1]
     if ($point.Status -ne 'Completed') { Write-Warning 'Incomplete or unreadable restore point; restoration blocked.'; return }
-    $entries = @($point.Manifest.entries | Where-Object { $_.component -like 'project:*' -and $_.status -in @('Updated', 'Restored') -and $_.recovery -eq 'FileSnapshot' })
-    if (-not $entries.Count) { Write-Warning 'No supported project snapshots.'; return }
+    $entries = @($point.Manifest.entries | Where-Object { ($_.component -like 'project:*' -or $_.component -eq 'cli') -and $_.status -in @('Updated', 'Restored') -and $_.recovery -eq 'FileSnapshot' })
+    if (-not $entries.Count) { Write-Warning 'No supported project or CLI snapshots.'; return }
     for ($i = 0; $i -lt $entries.Count; $i++) { Show-MenuOption ($i + 1) $entries[$i].component }
-    $choice = Read-Host 'Project number (0 cancels)'
+    $choice = Read-Host 'Component number (0 cancels)'
     if (-not [int]::TryParse($choice, [ref]$n) -or $n -lt 1 -or $n -gt $entries.Count) { Show-RollbackCancelled; return }
-    Invoke-ProjectRollback $point $entries[$n - 1]
+    if ($entries[$n - 1].component -eq 'cli') {
+        Invoke-CliRollback $point $entries[$n - 1]
+    }
+    else {
+        Invoke-ProjectRollback $point $entries[$n - 1]
+    }
 }
 
 if ($History) { Show-RestoreHistory @(Get-RestoreHistory); return }
@@ -850,7 +942,7 @@ if (-not $CheckOnly -and -not $Update) {
         Show-MenuOption 5 'View current configuration'
         Show-MenuOption 6 'Manage mod projects'
         Show-MenuSection 'Recovery'
-        Show-MenuOption 8 'Update history and project rollback'
+        Show-MenuOption 8 'Update history and rollback'
         Show-MenuOption 9 'Verify restore point integrity'
         Show-Separator
         Show-MenuOption 0 'Exit updater'

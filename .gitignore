@@ -16,6 +16,9 @@
 /SDK Downloads/
 /Tools/
 
+# Local updater development backups
+/AutoUpdate/Old Files/
+
 # .NET build outputs
 **/bin/
 **/obj/
