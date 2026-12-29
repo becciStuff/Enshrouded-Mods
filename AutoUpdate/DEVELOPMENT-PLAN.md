@@ -1,0 +1,249 @@
+# Kiln Updater — Development Process and Task Plan
+
+**This is the single authoritative development document for the Kiln Updater.**
+
+It defines both:
+1. The mandatory process we follow for every change.
+2. The agreed work required to complete the Updater MVP.
+
+Do not create or maintain separate process, status, or MVP-roadmap documents. Update this document when a task is completed or the agreed scope changes.
+
+---
+
+# Part 1 — Mandatory Development Process
+
+These rules apply to every development session and every code change.
+
+## 1. Scope is controlled by the MVP task list
+
+- Work only on tasks listed in Part 2.
+- The current task must be agreed before editing begins.
+- Do not introduce new architecture, modules, test infrastructure, documentation, features, or refactoring unless required by the current task.
+- If a genuine blocker or necessary additional task is discovered, explain the concrete reason and impact, then ask Becci before expanding scope.
+- The test harness exists to support delivery of the updater. It is not a separate product or an objective to maximise test counts.
+
+## 2. Establish the actual repository state
+
+Before proposing or making a change:
+
+1. Confirm the current branch and working-tree state.
+2. Identify the current commit.
+3. Read the relevant production source files from the repository. Do not ask Becci to paste files that can be inspected directly.
+4. Read the relevant existing tests and helpers.
+5. Check the current task in Part 2 and the latest recorded checkpoint in this document.
+6. Do not assume a function, file, script path, command, or implementation exists. Verify it.
+
+When the working tree is clean and no code has changed since the last successful test run, do not rerun tests merely as ceremony.
+
+## 3. Define one bounded task before editing
+
+Before asking Becci to change code, state:
+
+- **Task:** the specific Part 2 item being addressed.
+- **Purpose:** the real updater behaviour being delivered or protected.
+- **Production files:** exact files and functions involved.
+- **Dependencies and risks:** what the change calls or could affect.
+- **Tests:** which existing tests cover it and what additional targeted coverage is genuinely needed.
+- **Completion criteria:** observable conditions that will make this task done.
+
+Do not combine unrelated tasks. Do not start the next task until the current one is verified and recorded as complete.
+
+## 4. Test real production behaviour
+
+- Tests must execute the real production function or workflow wherever practical.
+- Use realistic inputs and verify meaningful outputs.
+- Test failure paths and side effects when they are relevant to the behaviour being changed.
+- Verify filesystem effects, configuration preservation, backups, and cleanup where applicable.
+- Do not create parallel test-only implementations of production logic and mistake them for production confidence.
+- Do not add tests merely to increase the test count or test trivial implementation details.
+- Reuse the existing Pester harness, fixtures, and helpers.
+- Add or change test infrastructure only when the current production task exposes a specific limitation that prevents meaningful verification.
+- Never weaken, skip, delete, or rewrite a valid test just to make a suite pass.
+
+## 5. Implement narrowly
+
+- Make the smallest change that completes the agreed task.
+- Preserve existing behaviour unless an intentional behaviour change is explicitly agreed.
+- Avoid unrelated formatting changes and opportunistic refactoring.
+- Do not rename, move, or remove existing functions until their callers and dependencies have been checked.
+- Give Becci precise instructions for every manual edit:
+  1. Exact repository-relative file path.
+  2. Exact function or text to find.
+  3. Whether to insert, replace, or remove.
+  4. Complete replacement code where appropriate.
+  5. Why the change is needed.
+  6. Exact verification command and expected result.
+- Clearly distinguish instructions for production files from instructions for test files.
+- Never ask Becci to repeat work already completed.
+
+## 6. Verify before committing
+
+For each task:
+
+1. Run the targeted test file(s).
+2. Run the full regression suite using the verified runner path:
+   `.AutoUpdateTestsRun-Tests.ps1 -Suite Regression`
+3. Investigate failures against the actual source and test output. Do not guess or immediately propose workarounds.
+4. Inspect the complete relevant Git diff, including untracked files.
+5. Run `git diff --check`.
+6. Confirm only the intended files changed.
+7. Check that the implementation and tests meet the task's completion criteria.
+
+If the runner path or invocation is uncertain, inspect the repository and verify it before giving Becci a command. Never invent a script path.
+
+## 7. Commit and record completion
+
+- Only commit after the task's verification succeeds.
+- Stage only the intended files.
+- Use a commit message describing the completed production task.
+- Push to the agreed feature branch.
+- Confirm the resulting commit and clean working tree.
+- Update the task checkboxes and checkpoint in Part 2 in the same task-completion cycle.
+- Do not require a separate status-document update: this is the status record.
+- Do not update this document for every incidental command; update it when a task or meaningful checkpoint changes.
+
+## 8. Keep the collaboration focused
+
+- Work in small, explicit steps.
+- Do not give fragmented instructions that assume Becci knows which file is meant.
+- Do not ask for repository contents that are accessible through the connected repository.
+- If the current state is unclear, inspect it before asking Becci to do anything.
+- If an earlier instruction was wrong, acknowledge it, re-check the source, and correct it plainly.
+- Do not respond to a completed task by automatically inventing another task. Select the next item from Part 2 and explain why it is next.
+- The goal is a working, maintainable updater delivered to the agreed MVP scope — not endless process management.
+
+---
+
+# Part 2 — Updater MVP Tasks
+
+## 9. Objective
+
+Safely split `AutoUpdate/Update-Kiln.ps1` into maintainable modules without changing existing updater behaviour.
+
+The deliverable is a working modular Kiln updater. Automated tests provide confidence that the extraction preserves behaviour; they are a supporting mechanism, not the product.
+
+## 10. Verified baseline and completed work
+
+**Branch:** `feature/updater-test-harness`  
+**Latest confirmed commit:** `f0a835f` — Extract project settings saving with regression coverage  
+**Working tree at last user confirmation:** clean  
+**Latest full regression result:** 110 passed, 0 failed, 0 skipped, 0 inconclusive, 0 not run  
+**Environment:** Windows PowerShell 5.1; Pester 6.3.0
+
+### Completed module extractions
+
+- [x] Console functions — `KilnConsole.psm1` (commit `b9d3ed3`).
+- [x] Local installation and version inspection — `KilnInstallation.psm1` (commit `4907403`).
+- [x] Project discovery — `KilnProjects.psm1` (commit `89aba1f`).
+- [x] Configuration/project-management helpers:
+  - `Get-ConfiguredSearchRoots`
+  - `Test-NewProjectPath`
+  - `Request-ProjectSearchDirectory`
+- [x] Configuration saving — `Save-ProjectSettings`, including atomic replacement and backup behaviour.
+- [x] Regression coverage for project path validation, search-directory requests, and configuration saving.
+- [x] Test harness with isolated configuration/test environments and external-command isolation.
+- [x] Development protocol and task plan consolidated into this document.
+
+### Existing regression coverage
+
+The last confirmed complete run contains **110 passing tests**. Preserve this baseline. The number of tests is not itself a target; meaningful behaviour coverage is.
+
+## 11. Remaining MVP work
+
+Tasks below are ordered by the original MVP work breakdown. Do not skip ahead without a concrete dependency reason.
+
+### 11.1 Complete interactive configuration and project management
+
+- [ ] Inspect the remaining interactive configuration/project-management responsibilities in `Update-Kiln.ps1`.
+- [ ] Identify the cohesive production responsibility and its dependencies.
+- [ ] Check existing regression coverage before changing code.
+- [ ] Extract the remaining interactive configuration/project-management workflow into the appropriate existing or justified module, preserving behaviour.
+- [ ] Add targeted production regression tests only for demonstrated coverage gaps.
+- [ ] Run targeted and full regression tests; review and commit.
+
+**Important distinction:** the helper functions and configuration-save function are already extracted. This task concerns the remaining interactive workflow; do not repeat those extractions.
+
+### 11.2 Extract GitHub release retrieval
+
+- [ ] Inspect the current release retrieval implementation and its callers.
+- [ ] Identify external-command/network boundaries and existing coverage.
+- [ ] Extract the production responsibility without changing behaviour.
+- [ ] Add targeted tests for meaningful success and failure behaviour where needed.
+- [ ] Run targeted and full regression tests; review and commit.
+
+### 11.3 Extract component and project updates
+
+- [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
+- [ ] Separate responsibilities only where the production boundaries are real and useful.
+- [ ] Preserve existing update ordering, user prompts, error handling, and behaviour.
+- [ ] Add targeted tests for actual regression risks and side effects.
+- [ ] Run targeted and full regression tests; review and commit.
+
+### 11.4 Verify safe execution boundaries
+
+- [ ] Before mutating workflow tests are introduced or run, establish exactly which paths and resources production code can modify.
+- [ ] Verify that tests cannot affect live Kiln installations, real mod projects, production restore history, or global components.
+- [ ] Do not assume that command-discovery mocking or a temporary test directory is a filesystem sandbox.
+- [ ] Use isolated fixtures and explicit path redirection; verify the boundaries before running mutating tests.
+
+### 11.5 Extract and verify backup, history, and restoration
+
+- [ ] Inspect current backup, history, and restore implementations and their dependencies.
+- [ ] Verify backup creation in an isolated environment.
+- [ ] Check compatibility with existing restore manifests and previously created backups.
+- [ ] Verify rollback/restoration in an isolated environment.
+- [ ] Compare restored files using SHA256 and verify unrelated files are preserved.
+- [ ] Test failure handling and cleanup without touching production restore history.
+- [ ] Extract the production responsibility without changing behaviour.
+- [ ] Run targeted and full regression tests; review and commit.
+
+### 11.6 Review remaining updater responsibilities and finalise MVP
+
+- [ ] Inspect the remaining `Update-Kiln.ps1` responsibilities.
+- [ ] Confirm which code appropriately remains in the entry-point script.
+- [ ] Confirm module imports, exported functions, dependencies, and execution flow.
+- [ ] Verify the modular updater retains the original user-visible behaviour.
+- [ ] Run the complete regression suite.
+- [ ] Review the final diff and commit the completed MVP.
+
+## 12. Explicitly deferred — not MVP prerequisites
+
+Do not start these unless Becci explicitly changes the MVP scope or a specific task proves they are necessary:
+
+- GitHub Actions integration.
+- PowerShell 7 compatibility.
+- General-purpose test-framework expansion.
+- Additional helper/module extraction that does not support a remaining MVP task.
+- Coverage percentage targets, performance testing, and broad exhaustive edge-case campaigns.
+- Live download integration tests.
+- Unrelated updater features or defects.
+
+These may be worthwhile later. They must not delay completion of the agreed MVP.
+
+## 13. Scope-change rule
+
+A proposed addition to the task list must include:
+1. The concrete production behaviour or risk that requires it.
+2. Why the existing implementation/tests are insufficient.
+3. Why it must be addressed before the MVP can be completed.
+4. The smallest possible change.
+
+Becci must explicitly agree before it becomes a task. Otherwise, record it as deferred only if useful, and return to the current MVP task.
+
+---
+
+# 14. Current checkpoint — what happens next
+
+**Current completed checkpoint:** `f0a835f`  
+**Current regression baseline:** 110 passing tests  
+**Current task:** 11.1 — complete the remaining interactive configuration and project-management workflow.
+
+### Next action
+
+Inspect the current `Update-Kiln.ps1`, `KilnProjectManagement.psm1`, and the relevant regression tests on `feature/updater-test-harness`.
+
+Produce a bounded map of the remaining interactive configuration/project-management functions, their callers and dependencies, and existing test coverage. Do not edit code during this inspection.
+
+Then propose the smallest next extraction within task 11.1, with exact files, behaviour to preserve, test coverage, and completion criteria. Wait for Becci's agreement before editing.
+
+**Do not restart the test-harness project, create more planning documents, or begin unrelated refactoring.**
