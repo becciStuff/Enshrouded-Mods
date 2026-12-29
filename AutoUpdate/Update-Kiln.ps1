@@ -297,24 +297,6 @@ function Save-ProjectSettings {
         if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force }
     }
 }
-function Request-ProjectSearchDirectory {
-    param($Draft, [string]$ProjectPath)
-    $folder = Split-Path -Parent $ProjectPath
-    $directories = if ($null -eq $Draft.projects.searchDirectories) { @($Draft.paths.modRoot) } else { @($Draft.projects.searchDirectories) }
-    $directories = @($directories | Where-Object { $null -ne $_ })
-    foreach ($directory in $directories) {
-        $root = (Resolve-ConfigPath $directory).TrimEnd([char[]]@('\', '/'))
-        if ($folder.Equals($root, [StringComparison]::OrdinalIgnoreCase) -or $folder.StartsWith($root + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { return }
-    }
-    Write-Host ''
-    Write-Host 'This project is outside the configured search directories.' -ForegroundColor Yellow
-    Write-Host "  $folder" -ForegroundColor Gray
-    if ((Read-Host 'Add this directory to automatic discovery? [y/N]') -match '^(y|yes)$') {
-        $Draft.projects | Add-Member -NotePropertyName searchDirectories -NotePropertyValue @($directories + $folder) -Force
-        Write-Host 'Search directory selected; will be saved with the project.' -ForegroundColor Green
-        if ($HasModRootOverride) { Write-Warning 'The current ModRoot override takes precedence over saved search directories.' }
-    }
-}
 function Show-ProjectManager {
     while ($true) {
         $draft = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -411,7 +393,7 @@ function Show-ProjectManager {
                                         try {
                                             $index = [array]::IndexOf($entries, $entry)
                                             $entry.path = Test-NewProjectPath $newPath $entries $index -ConfigDirectory $ConfigDirectory
-                                            Request-ProjectSearchDirectory $draft $entry.path
+                                            Request-ProjectSearchDirectory $draft $entry.path -ConfigDirectory $ConfigDirectory -HasModRootOverride $HasModRootOverride
                                             $changed = $true
                                         }
                                         catch { Write-Warning $_.Exception.Message }
@@ -451,7 +433,7 @@ function Show-ProjectManager {
                 }
                 if (-not [string]::IsNullOrWhiteSpace($inputPath)) {
                     $p = Test-NewProjectPath $inputPath $entries -ConfigDirectory $ConfigDirectory
-                    Request-ProjectSearchDirectory $draft $p
+                    Request-ProjectSearchDirectory $draft $p -ConfigDirectory $ConfigDirectory -HasModRootOverride $HasModRootOverride
                     $entries += [pscustomobject]@{name = [IO.Path]::GetFileNameWithoutExtension($p); path = $p; enabled = $true; automaticUpdate = $false }
                     $changed = $true
                 }
@@ -474,7 +456,7 @@ function Show-ProjectManager {
                 switch (Read-Host 'Select an option') {
                     '1' { $e.enabled = -not $e.enabled; $changed = $true }
                     '2' { if ($e.automaticUpdate -or (Read-Host 'Allow updates without individual confirmation? [y/N]') -match '^(y|yes)$') { $e.automaticUpdate = -not $e.automaticUpdate; $changed = $true } }
-                    '3' { $p = Read-Host 'New .csproj path (blank cancels)'; if ($p.Trim()) { $e.path = Test-NewProjectPath $p $entries $index -ConfigDirectory $ConfigDirectory; Request-ProjectSearchDirectory $draft $e.path; $changed = $true } }
+                    '3' { $p = Read-Host 'New .csproj path (blank cancels)'; if ($p.Trim()) { $e.path = Test-NewProjectPath $p $entries $index -ConfigDirectory $ConfigDirectory; Request-ProjectSearchDirectory $draft $e.path -ConfigDirectory $ConfigDirectory -HasModRootOverride $HasModRootOverride; $changed = $true } }
                     '4' { $name = Read-Host 'New display name'; if ($name.Trim()) { $e.name = $name.Trim(); $changed = $true } }
                     'R' { Write-Host 'Files will not be deleted. Automatic discovery may find this project again; disable it instead to exclude it.'; if ((Read-Host 'Remove registration? [y/N]') -match '^(y|yes)$') { $entries = @(for ($j = 0; $j -lt $entries.Count; $j++) { if ($j -ne $index) { $entries[$j] } }); $changed = $true } }
                 }

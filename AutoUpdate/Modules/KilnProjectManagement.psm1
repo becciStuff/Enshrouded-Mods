@@ -98,9 +98,54 @@ function Test-NewProjectPath {
 
     return $path
 }
+function Request-ProjectSearchDirectory {
+    param(
+        $Draft,
+        [string]$ProjectPath,
+        [string]$ConfigDirectory,
+        [bool]$HasModRootOverride
+    )
+
+    $folder = Split-Path -Parent $ProjectPath
+
+    $directories = if ($null -eq $Draft.projects.searchDirectories) {
+        @($Draft.paths.modRoot)
+    }
+    else {
+        @($Draft.projects.searchDirectories)
+    }
+
+    $directories = @($directories | Where-Object { $null -ne $_ })
+
+    foreach ($directory in $directories) {
+        $root = (Resolve-KilnConfigPath `
+                -Value $directory `
+                -ConfigDirectory $ConfigDirectory).TrimEnd([char[]]@('\', '/'))
+
+        if ($folder.Equals($root, [StringComparison]::OrdinalIgnoreCase) -or
+            $folder.StartsWith($root + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
+            return
+        }
+    }
+
+    Write-Host ''
+    Write-Host 'This project is outside the configured search directories.' -ForegroundColor Yellow
+    Write-Host "  $folder" -ForegroundColor Gray
+
+    if ((Read-Host 'Add this directory to automatic discovery? [y/N]') -match '^(y|yes)$') {
+        $Draft.projects | Add-Member -NotePropertyName searchDirectories -NotePropertyValue @($directories + $folder) -Force
+
+        Write-Host 'Search directory selected; will be saved with the project.' -ForegroundColor Green
+
+        if ($HasModRootOverride) {
+            Write-Warning 'The current ModRoot override takes precedence over saved search directories.'
+        }
+    }
+}
 
 Export-ModuleMember -Function @(
     'Format-ConfigurationJson'
     'Get-ConfiguredSearchRoots'
     'Test-NewProjectPath'
+    'Request-ProjectSearchDirectory'
 )
