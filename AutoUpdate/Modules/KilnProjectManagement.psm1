@@ -42,7 +42,6 @@ function Format-ConfigurationJson {
 
     return ($result.ToString() + "`n")
 }
-
 function Get-ConfiguredSearchRoots {
     param(
         $Draft,
@@ -65,7 +64,6 @@ function Get-ConfiguredSearchRoots {
             -ConfigDirectory $ConfigDirectory
     }
 }
-
 function Test-NewProjectPath {
     param(
         [string]$InputPath,
@@ -142,10 +140,66 @@ function Request-ProjectSearchDirectory {
         }
     }
 }
+function Save-ProjectSettings {
+    param(
+        $Draft,
+        [Parameter(Mandatory)]
+        [string]$ConfigPath,
+        [Parameter(Mandatory)]
+        [string]$ConfigDirectory
+    )
+
+    $temp = Join-Path $ConfigDirectory (
+        '.kiln-config-' + [guid]::NewGuid() + '.tmp'
+    )
+
+    $backup = "$ConfigPath.$([guid]::NewGuid()).backup"
+
+    try {
+        $original = $Draft | ConvertTo-Json -Depth 20 -Compress
+        $json = Format-ConfigurationJson $original
+
+        $roundTrip = $json |
+        ConvertFrom-Json |
+        ConvertTo-Json -Depth 20 -Compress
+
+        if ($roundTrip -cne $original) {
+            throw "Configuration formatting validation failed; original file retained."
+        }
+
+        [IO.File]::WriteAllText(
+            $temp,
+            $json,
+            [Text.UTF8Encoding]::new($false)
+        )
+
+        Invoke-ConfigurationFileReplace `
+            -Source $temp `
+            -Destination $ConfigPath `
+            -Backup $backup
+
+        Write-Host "Configuration saved. Backup: $backup" -ForegroundColor Green
+    }
+    finally {
+        if (Test-Path -LiteralPath $temp) {
+            Remove-Item -LiteralPath $temp -Force
+        }
+    }
+}
+function Invoke-ConfigurationFileReplace {
+    param(
+        [string]$Source,
+        [string]$Destination,
+        [string]$Backup
+    )
+
+    [IO.File]::Replace($Source, $Destination, $Backup)
+}
 
 Export-ModuleMember -Function @(
     'Format-ConfigurationJson'
     'Get-ConfiguredSearchRoots'
     'Test-NewProjectPath'
     'Request-ProjectSearchDirectory'
+    'Save-ProjectSettings'
 )

@@ -269,7 +269,10 @@ function Show-SearchDirectoryManager {
             }
             else { throw 'Invalid selection.' }
             $Draft.projects | Add-Member -NotePropertyName searchDirectories -NotePropertyValue @($directories) -Force
-            Save-ProjectSettings $Draft
+            Save-ProjectSettings `
+                -Draft $Draft `
+                -ConfigPath $ConfigPath `
+                -ConfigDirectory $ConfigDirectory
         }
         catch {
             Write-Host $_.Exception.Message -ForegroundColor Red
@@ -280,23 +283,6 @@ function Show-SearchDirectoryManager {
 }
 
 # Project configuration editor. Save atomically and keep the previous JSON.
-function Save-ProjectSettings {
-    param($Draft)
-    $temp = Join-Path $ConfigDirectory ('.kiln-config-' + [guid]::NewGuid() + '.tmp')
-    $backup = "$ConfigPath.$([guid]::NewGuid()).backup"
-    try {
-        $original = $Draft | ConvertTo-Json -Depth 20 -Compress
-        $json = Format-ConfigurationJson $original
-        $roundTrip = $json | ConvertFrom-Json | ConvertTo-Json -Depth 20 -Compress
-        if ($roundTrip -cne $original) { throw "Configuration formatting validation failed; original file retained." }
-        [IO.File]::WriteAllText($temp, $json, [Text.UTF8Encoding]::new($false))
-        [IO.File]::Replace($temp, $ConfigPath, $backup)
-        Write-Host "Configuration saved. Backup: $backup" -ForegroundColor Green
-    }
-    finally {
-        if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force }
-    }
-}
 function Show-ProjectManager {
     while ($true) {
         $draft = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
@@ -403,7 +389,10 @@ function Show-ProjectManager {
                         }
                         if ($changed) {
                             $draft.projects | Add-Member -NotePropertyName registered -NotePropertyValue @($entries) -Force
-                            Save-ProjectSettings $draft
+                            Save-ProjectSettings `
+                                -Draft $Draft `
+                                -ConfigPath $ConfigPath `
+                                -ConfigDirectory $ConfigDirectory
                             $changed = $false
                         }
                     }
@@ -463,7 +452,10 @@ function Show-ProjectManager {
             }
             if ($changed) {
                 $draft.projects | Add-Member -NotePropertyName registered -NotePropertyValue @($entries) -Force
-                Save-ProjectSettings $draft
+                Save-ProjectSettings `
+                    -Draft $Draft `
+                    -ConfigPath $ConfigPath `
+                    -ConfigDirectory $ConfigDirectory
             }
         }
         catch { Write-Host $_.Exception.Message -ForegroundColor Red }
