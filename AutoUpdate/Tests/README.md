@@ -50,6 +50,9 @@ Tests/
         Version.Tests.ps1
         Configuration.Tests.ps1
         ConfigurationDisplay.Tests.ps1
+        ConfigurationDefaults.Tests.ps1
+        ConfigurationOverrides.Tests.ps1
+        RegisteredProjects.Tests.ps1
         Harness/
             CommandIsolation.Tests.ps1
             TestEnvironment.Tests.ps1
@@ -157,31 +160,36 @@ The test runner is not a security sandbox. Individual tests and supporting envir
 
 ## Initial regression testing milestones
 
-*   Verify Pester execution under Windows PowerShell 5.1.
-*   Verify updater version output.
-*   Verify version output without a configuration file.
-*   Verify version output does not create a configuration file.
-*   Establish modular directory structure.
-*   Establish reusable test runner.
-*   Establish reusable isolated test environment.
-*   Verify isolated configuration fixtures.
-*   Verify fixture integrity using SHA256.
-*   Verify configuration validation and rejection.
-*   Verify external command discovery mocking.
-*   Verify mocking across script boundaries.
-*   Verify configuration loading.
-*   Verify relative configuration path resolution.
-*   Verify read-only configuration file integrity.
-*   Verify explicit directory overrides.
-*   Verify registered project configuration.
-*   Verify backwards-compatible configuration defaults.
-*   Establish direct executable invocation protection.
-*   Verify existing restore manifest compatibility.
-*   Verify project rollback.
-*   Verify exact SHA256 hashes following restoration.
-*   Verify runner failure handling.
-*   Verify compatibility under PowerShell 7.
-*   Integrate automated testing into GitHub Actions.
+### Completed
+
+* Verify Pester execution under Windows PowerShell 5.1.
+* Verify updater version output.
+* Verify version output without a configuration file.
+* Verify version output does not create a configuration file.
+* Establish modular directory structure.
+* Establish reusable test runner.
+* Establish reusable isolated test environment.
+* Verify isolated configuration fixtures.
+* Verify fixture integrity using SHA256.
+* Verify configuration validation and rejection.
+* Verify external command discovery mocking.
+* Verify mocking across script boundaries.
+* Verify configuration loading.
+* Verify relative configuration path resolution.
+* Verify read-only configuration file integrity.
+* Verify explicit directory overrides.
+* Verify registered project configuration.
+* Verify backwards-compatible configuration defaults.
+
+### Outstanding
+
+* Establish direct executable invocation protection.
+* Verify existing restore manifest compatibility.
+* Verify project rollback.
+* Verify exact SHA256 hashes following restoration.
+* Verify runner failure handling.
+* Verify compatibility under PowerShell 7.
+* Integrate automated testing into GitHub Actions.
 
 ## Development workflow
 
@@ -214,23 +222,26 @@ Initial successful regression test run:
 *   Updater: 0.4.4.
 *   PowerShell: 5.1.26100.9711.
 *   Pester: 6.3.0.
-*   Test suites: 6.
-*   Tests passed: 37.
+*   Test suites: 9.
+*   Tests passed: 75.
 *   Tests failed: 0.
 *   Tests skipped: 0.
 *   Tests inconclusive: 0.
 *   Tests not run: 0.
-*   Execution time: 885 ms.
+*   Execution time: 2.54 seconds.
 
-| Test suite | Passing tests |
-| --- | --- |
-| Updater version | 3 |
-| Configuration validation | 7 |
-| Configuration display | 6 |
-| Command isolation | 6 |
-| Isolated test environment | 6 |
-| Configuration fixtures | 9 |
-| Total | 37 |
+| Test suite                | Passing tests |
+| ------------------------- | ------------- |
+| Updater version           | 3             |
+| Configuration validation  | 7             |
+| Configuration display     | 6             |
+| Configuration overrides   | 12            |
+| Registered projects       | 15            |
+| Configuration defaults    | 11            |
+| Command isolation         | 6             |
+| Isolated test environment | 6             |
+| Configuration fixtures    | 9             |
+| Total                     | 75            |
 
 ## Resolved test harness defects
 
@@ -252,10 +263,29 @@ All previously failing tests subsequently passed. No tests were removed, skipped
 
 ## Current development status
 
-The modular test harness foundation and initial configuration regression coverage are established.
+The modular test harness foundation and planned initial
+configuration regression coverage are established.
 
-Configuration coverage is not yet exhaustive.
+Configuration coverage includes validation, display, directory
+overrides, registered projects and backwards-compatible defaults.
 
-Restore manifest compatibility, project rollback and exact restoration integrity remain outstanding.
+Read-only inspection tests verify configuration, project and
+NuGet file integrity using SHA256.
 
-The production updater has not been modified during test harness development.
+All 75 regression tests pass without failures or skipped tests.
+
+Repeated test setup, configuration serialisation and updater
+invocation should be reviewed for reusable helper functionality
+before expanding the harness further.
+
+Direct executable invocation protection and filesystem isolation
+safeguards remain outstanding.
+
+Restore manifest compatibility, project rollback and exact
+restoration integrity remain outstanding.
+
+Runner failure handling, PowerShell 7 compatibility and GitHub
+Actions integration remain outstanding.
+
+The production updater has not been modified during test harness
+development.
