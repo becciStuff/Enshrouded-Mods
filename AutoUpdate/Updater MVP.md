@@ -25,29 +25,30 @@ The latest helper work has passed testing but its commit is not yet confirmed. T
 
 **Definition of done:** A real section of the production updater has been extracted, all 83 existing tests still pass, and the change is committed and pushed. No additional preparation phase is required unless a concrete blocker is identified.
 
-## MVP 2 — Complete the updater split
+## ## MVP 2 — Complete the updater split
 
-- [ ] Extract the remaining logical sections individually, preserving behaviour.
-    - [x] Console functions — `KilnConsole.psm1` (`b9d3ed3`).
-    - [x] Local installation and version inspection — `KilnInstallation.psm1` (`4907403`).
-    - [ ] Project discovery.
-    - [ ] Interactive configuration and project management.
-    - [ ] GitHub release retrieval.
-    - [ ] Component and project updates.
-    - [ ] Backup, history and restoration.
-    - [ ] Review remaining main updater responsibilities.
-- [ ] Before executing mutating tests, establish and verify safe execution boundaries that protect live Kiln installations, real mod projects, production restore history and global components.
-- [ ] Before extracting backup/restoration functionality, verify backup creation, compatibility with existing restore manifests and rollback in an isolated environment. Compare restored files using SHA256 and check unrelated files are preserved.
-- [ ] Add targeted regression coverage alongside each extraction only where a concrete gap exists.
-- [ ] Verify the completed modular updater against the original behaviour and commit the result.
+- [ ] **2.1 — Extract the remaining logical sections individually, preserving behaviour.**
+    - [x] **2.1.1** — Console functions — `KilnConsole.psm1` (`b9d3ed3`).
+    - [x] **2.1.2** — Local installation and version inspection — `KilnInstallation.psm1` (`4907403`).
+    - [ ] **2.1.3** — Project discovery.
+    - [ ] **2.1.4** — Interactive configuration and project management.
+    - [ ] **2.1.5** — GitHub release retrieval.
+    - [ ] **2.1.6** — Component and project updates.
+    - [ ] **2.1.7** — Backup, history and restoration.
+    - [ ] **2.1.8** — Review remaining main updater responsibilities.
+- [ ] **2.2 — Safe execution boundaries.** Before executing mutating tests, establish and verify safe execution boundaries that protect live Kiln installations, real mod projects, production restore history and global components.
+- [ ] **2.3 — Backup and restoration verification.** Before extracting backup/restoration functionality, verify backup creation, compatibility with existing restore manifests and rollback in an isolated environment. Compare restored files using SHA256 and check unrelated files are preserved.
+- [ ] **2.4 — Targeted regression coverage.** Add targeted regression coverage alongside each extraction only where a concrete gap exists.
+- [ ] **2.5 — Final verification.** Verify the completed modular updater against the original behaviour and commit the result.
+
 ### Extraction cycle
 
-1.  Identify the section and its dependencies.
-2.  Check existing coverage.
-3.  Add a targeted test only if needed to protect behaviour affected by the extraction.
-4.  Extract without unrelated changes.
-5.  Run regression tests and investigate failures.
-6.  Commit the verified change.
+1. Identify the section and its dependencies.
+2. Check existing coverage.
+3. Add a targeted test only if needed to protect behaviour affected by the extraction.
+4. Extract without unrelated changes.
+5. Run regression tests and investigate failures.
+6. Commit the verified change.
 
 ## Explicitly deferred — not MVP prerequisites
 
