@@ -16,7 +16,8 @@
 /SDK Downloads/
 /Tools/
 
-# Local updater development backups
+# Local updater development backups and Plans
+**/PLAN/
 /AutoUpdate/Old Files/
 
 # .NET build outputs
