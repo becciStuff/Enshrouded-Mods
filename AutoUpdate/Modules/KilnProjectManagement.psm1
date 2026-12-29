@@ -1,3 +1,6 @@
+Import-Module (
+    Join-Path $PSScriptRoot 'KilnConfiguration.psm1'
+) -ErrorAction Stop
 function Format-ConfigurationJson {
     param([string]$Json)
 
@@ -40,4 +43,30 @@ function Format-ConfigurationJson {
     return ($result.ToString() + "`n")
 }
 
-Export-ModuleMember -Function 'Format-ConfigurationJson'
+function Get-ConfiguredSearchRoots {
+    param(
+        $Draft,
+        [bool]$HasModRootOverride,
+        [string]$ModRoot,
+        [string]$ConfigDirectory
+    )
+
+    if ($HasModRootOverride) {
+        return $ModRoot
+    }
+
+    if ($null -eq $Draft.projects.searchDirectories) {
+        return $ModRoot
+    }
+
+    foreach ($directory in $Draft.projects.searchDirectories) {
+        Resolve-KilnConfigPath `
+            -Value $directory `
+            -ConfigDirectory $ConfigDirectory
+    }
+}
+
+Export-ModuleMember -Function @(
+    'Format-ConfigurationJson'
+    'Get-ConfiguredSearchRoots'
+)

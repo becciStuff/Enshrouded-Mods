@@ -194,13 +194,6 @@ function Show-Configuration {
 
 if ($ViewConfiguration) { Show-Configuration; return }
 
-function Get-ConfiguredSearchRoots {
-    param($Draft)
-    if ($HasModRootOverride) { return $ModRoot }
-    if ($null -eq $Draft.projects.searchDirectories) { return $ModRoot }
-    foreach ($directory in $Draft.projects.searchDirectories) { Resolve-ConfigPath $directory }
-}
-
 function Show-SearchDirectoryManager {
     param($Draft)
     while ($true) {
@@ -444,7 +437,11 @@ function Show-ProjectManager {
                     }
                     Show-MenuSection "Discovery results"
                     $found = @{}
-                    foreach ($root in @(Get-ConfiguredSearchRoots $draft)) {
+                    foreach ($root in @(Get-ConfiguredSearchRoots `
+                                -Draft $draft `
+                                -HasModRootOverride $HasModRootOverride `
+                                -ModRoot $ModRoot `
+                                -ConfigDirectory $ConfigDirectory)) {
                         Write-Host "Scanning: $root"
                         if (-not (Test-Path -LiteralPath $root -PathType Container)) { Write-Warning "Missing search directory: $root"; continue }
                         foreach ($file in (Get-ChildItem -LiteralPath $root -Recurse -File -Filter '*.csproj')) {
