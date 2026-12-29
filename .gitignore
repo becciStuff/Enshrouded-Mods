@@ -7,6 +7,9 @@
 /.kiln-updater-backups/
 /AutoUpdate/config.json
 
+# Original game assets - local development only
+**/SourceAssets/
+
 # Downloaded SDKs and development tools
 /SDK Downloads/
 /Tools/
