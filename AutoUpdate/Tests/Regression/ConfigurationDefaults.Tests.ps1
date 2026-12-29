@@ -4,6 +4,9 @@ BeforeAll {
     Import-Module (
         Join-Path $PSScriptRoot '../Helpers/TestFixtures.psm1'
     ) -Force
+    Import-Module (
+        Join-Path $PSScriptRoot '../Helpers/TestConfiguration.psm1'
+    ) -Force -ErrorAction Stop
 }
 
 Describe 'Updater backwards-compatible configuration defaults' {
@@ -11,8 +14,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
     BeforeEach {
         $Environment = Initialize-UpdaterTestConfiguration -TestDrive $TestDrive
 
-        $Config = Get-Content -LiteralPath $Environment.ConfigPath `
-            -Raw -Encoding UTF8 | ConvertFrom-Json
+        $Config = Read-UpdaterTestConfiguration -Environment $Environment
 
         Mock Get-Command {
             Microsoft.PowerShell.Core\Get-Command -Name $Name -ErrorAction Stop
@@ -30,8 +32,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
     It 'Enables all update components when the components section is absent' {
         $Config.PSObject.Properties.Remove('components')
 
-        $Config | ConvertTo-Json -Depth 10 |
-        Set-Content -LiteralPath $Environment.ConfigPath -Encoding UTF8
+        Save-UpdaterTestConfiguration -Environment $Environment -Configuration $Config
 
         $Output = & $UpdaterPath -ViewConfiguration `
             -ConfigPath $Environment.ConfigPath 6>&1 | Out-String
@@ -45,8 +46,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
         $Config.components.PSObject.Properties.Remove('templates')
         $Config.components.PSObject.Properties.Remove('vscodeExtension')
 
-        $Config | ConvertTo-Json -Depth 10 |
-        Set-Content -LiteralPath $Environment.ConfigPath -Encoding UTF8
+        Save-UpdaterTestConfiguration -Environment $Environment -Configuration $Config
 
         $Output = & $UpdaterPath -ViewConfiguration `
             -ConfigPath $Environment.ConfigPath 6>&1 | Out-String
@@ -61,8 +61,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
         $Config.components.templates = $false
         $Config.components.vscodeExtension = $true
 
-        $Config | ConvertTo-Json -Depth 10 |
-        Set-Content -LiteralPath $Environment.ConfigPath -Encoding UTF8
+        Save-UpdaterTestConfiguration -Environment $Environment -Configuration $Config
 
         $Output = & $UpdaterPath -ViewConfiguration `
             -ConfigPath $Environment.ConfigPath 6>&1 | Out-String
@@ -75,8 +74,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
     It 'Enables automatic discovery when the projects section is absent' {
         $Config.PSObject.Properties.Remove('projects')
 
-        $Config | ConvertTo-Json -Depth 10 |
-        Set-Content -LiteralPath $Environment.ConfigPath -Encoding UTF8
+        Save-UpdaterTestConfiguration -Environment $Environment -Configuration $Config
 
         $Output = & $UpdaterPath -ViewConfiguration `
             -ConfigPath $Environment.ConfigPath 6>&1 | Out-String
@@ -87,8 +85,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
     It 'Enables automatic discovery when only its setting is absent' {
         $Config.projects.PSObject.Properties.Remove('autoDiscover')
 
-        $Config | ConvertTo-Json -Depth 10 |
-        Set-Content -LiteralPath $Environment.ConfigPath -Encoding UTF8
+        Save-UpdaterTestConfiguration -Environment $Environment -Configuration $Config
 
         $Output = & $UpdaterPath -ViewConfiguration `
             -ConfigPath $Environment.ConfigPath 6>&1 | Out-String
@@ -100,8 +97,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
         $Config.projects.autoDiscover = $false
         $Config.projects.PSObject.Properties.Remove('searchDirectories')
 
-        $Config | ConvertTo-Json -Depth 10 |
-        Set-Content -LiteralPath $Environment.ConfigPath -Encoding UTF8
+        Save-UpdaterTestConfiguration -Environment $Environment -Configuration $Config
 
         $Output = & $UpdaterPath -ViewConfiguration `
             -ConfigPath $Environment.ConfigPath 6>&1 | Out-String
@@ -112,8 +108,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
     It 'Defaults the project search directory to ModRoot' {
         $Config.projects.PSObject.Properties.Remove('searchDirectories')
 
-        $Config | ConvertTo-Json -Depth 10 |
-        Set-Content -LiteralPath $Environment.ConfigPath -Encoding UTF8
+        Save-UpdaterTestConfiguration -Environment $Environment -Configuration $Config
 
         $Output = & $UpdaterPath -ViewConfiguration `
             -ConfigPath $Environment.ConfigPath 6>&1 | Out-String
@@ -131,8 +126,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
 
         $Config.projects.searchDirectories = @('CustomProjects')
 
-        $Config | ConvertTo-Json -Depth 10 |
-        Set-Content -LiteralPath $Environment.ConfigPath -Encoding UTF8
+        Save-UpdaterTestConfiguration -Environment $Environment -Configuration $Config
 
         $Output = & $UpdaterPath -ViewConfiguration `
             -ConfigPath $Environment.ConfigPath 6>&1 | Out-String
@@ -149,8 +143,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
     It 'Defaults to no registered projects when the setting is absent' {
         $Config.projects.PSObject.Properties.Remove('registered')
 
-        $Config | ConvertTo-Json -Depth 10 |
-        Set-Content -LiteralPath $Environment.ConfigPath -Encoding UTF8
+        Save-UpdaterTestConfiguration -Environment $Environment -Configuration $Config
 
         $Output = & $UpdaterPath -ViewConfiguration `
             -ConfigPath $Environment.ConfigPath 6>&1 | Out-String
@@ -162,8 +155,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
         $Config.PSObject.Properties.Remove('components')
         $Config.PSObject.Properties.Remove('projects')
 
-        $Config | ConvertTo-Json -Depth 10 |
-        Set-Content -LiteralPath $Environment.ConfigPath -Encoding UTF8
+        Save-UpdaterTestConfiguration -Environment $Environment -Configuration $Config
 
         $Output = & $UpdaterPath -ViewConfiguration `
             -ConfigPath $Environment.ConfigPath 6>&1 | Out-String
@@ -184,8 +176,7 @@ Describe 'Updater backwards-compatible configuration defaults' {
         $Config.PSObject.Properties.Remove('components')
         $Config.PSObject.Properties.Remove('projects')
 
-        $Config | ConvertTo-Json -Depth 10 |
-        Set-Content -LiteralPath $Environment.ConfigPath -Encoding UTF8
+        Save-UpdaterTestConfiguration -Environment $Environment -Configuration $Config
 
         $OriginalHash = (
             Get-FileHash -LiteralPath $Environment.ConfigPath -Algorithm SHA256
