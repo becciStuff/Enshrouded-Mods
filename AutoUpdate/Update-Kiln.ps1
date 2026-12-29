@@ -65,45 +65,16 @@ function Resolve-ConfigPath {
 
     Resolve-KilnConfigPath $Value $ConfigDirectory
 }
-function Show-Separator {
-    $width = 64
+Import-Module (
+    Join-Path $PSScriptRoot 'Modules\KilnConsole.psm1'
+) -Force -ErrorAction Stop
 
-    if ($Host.Name -notlike '*ISE*') {
-        try {
-            $windowWidth = $Host.UI.RawUI.WindowSize.Width
-
-            if ($windowWidth -gt 0) {
-                $width = [Math]::Max(
-                    1, [Math]::Min(76, $windowWidth - 2)
-                )
-            }
-        }
-        catch {}
-    }
-
-    Write-Host ('-' * $width) -ForegroundColor Gray
-}
 function Show-Header {
     param([string]$Screen)
-    Write-Host ''
-    Write-Host "KILN DEVELOPMENT UPDATER - v$UpdaterVersion" -ForegroundColor Cyan
-    Write-Host $Screen -ForegroundColor Gray
-    Show-Separator
+
+    Show-KilnHeader -Screen $Screen -UpdaterVersion $UpdaterVersion
 }
-function Show-MenuSection {
-    param([string]$Label)
-    Write-Host ''
-    Write-Host $Label -ForegroundColor Cyan
-}
-function Show-MenuOption {
-    param([string]$Key, [string]$Label)
-    Write-Host "  [$Key] " -ForegroundColor Cyan -NoNewline
-    Write-Host $Label -ForegroundColor White
-}
-function Wait-ForContinue {
-    Write-Host ''
-    Read-Host 'Press Enter to continue' | Out-Null
-}
+
 # Local inspection only; a failed probe must not prevent other checks.
 function Get-LocalVersionOutput {
     param([string]$Command, [string[]]$Arguments)
