@@ -29,72 +29,42 @@ if (@($CheckOnly, $Update, $ViewConfiguration, $History, $Rollback, $VerifyResto
     throw "Choose only one operating mode."
 }
 
-
-
 # Load configuration without modifying it.
-$ConfigPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ConfigPath)
-if (-not (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
-    throw "Configuration not found: $ConfigPath"
+Import-Module (
+    Join-Path $PSScriptRoot 'Modules\KilnConfiguration.psm1'
+) -Force -ErrorAction Stop
+
+$ConfigurationParams = @{
+    ConfigPath = $ConfigPath
 }
-$Settings = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($Settings.schemaVersion -ne 1) { throw "Unsupported configuration schema version." }
-$ConfigDirectory = Split-Path -Parent $ConfigPath
+
+if ($PSBoundParameters.ContainsKey('ModRoot')) {
+    $ConfigurationParams.ModRoot = $ModRoot
+}
+
+if ($PSBoundParameters.ContainsKey('CliDirectory')) {
+    $ConfigurationParams.CliDirectory = $CliDirectory
+}
+
+$Configuration = Read-KilnConfiguration @ConfigurationParams
+
+$ConfigPath = $Configuration.ConfigPath
+$ConfigDirectory = $Configuration.ConfigDirectory
+$Settings = $Configuration.Settings
+$ModRoot = $Configuration.ModRoot
+$CliDirectory = $Configuration.CliDirectory
+$BackupDirectory = $Configuration.BackupDirectory
+$ComponentEnabled = $Configuration.ComponentEnabled
+$AutoDiscover = $Configuration.AutoDiscover
+$Registered = $Configuration.Registered
+$HasModRootOverride = $Configuration.HasModRootOverride
+$SearchRoots = $Configuration.SearchRoots
+
 function Resolve-ConfigPath {
     param([string]$Value)
-    if ([string]::IsNullOrWhiteSpace($Value)) { throw "Configuration path must not be empty." }
-    if (-not [System.IO.Path]::IsPathRooted($Value)) {
-        $Value = Join-Path $ConfigDirectory $Value
-    }
-    return [System.IO.Path]::GetFullPath($Value)
-}
-if (-not $PSBoundParameters.ContainsKey('ModRoot')) {
-    $ModRoot = Resolve-ConfigPath $Settings.paths.modRoot
-}
-else {
-    $ModRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ModRoot)
-}
-if (-not $PSBoundParameters.ContainsKey('CliDirectory')) {
-    $CliDirectory = Resolve-ConfigPath $Settings.paths.cliDirectory
-}
-else {
-    $CliDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($CliDirectory)
-}
-$BackupDirectory = Resolve-ConfigPath $Settings.paths.backupDirectory
-if (-not (Test-Path -LiteralPath $ModRoot -PathType Container)) {
-    throw "Mod root directory not found: $ModRoot"
-}
-if (Test-Path -LiteralPath $CliDirectory -PathType Leaf) { throw "CLI directory points to a file: $CliDirectory" }
-if (Test-Path -LiteralPath $BackupDirectory -PathType Leaf) { throw "Backup directory points to a file: $BackupDirectory" }
 
-# Optional settings; older configuration files retain previous behaviour.
-$ComponentEnabled = @{}
-foreach ($key in @('cli', 'templates', 'vscodeExtension')) {
-    $value = $Settings.components.$key
-    if ($null -ne $value -and $value -isnot [bool]) { throw "components.$key must be a boolean." }
-    $ComponentEnabled[$key] = ($null -eq $value -or $value)
+    Resolve-KilnConfigPath $Value $ConfigDirectory
 }
-$AutoDiscover = $true
-if ($null -ne $Settings.projects.autoDiscover) {
-    if ($Settings.projects.autoDiscover -isnot [bool]) { throw 'projects.autoDiscover must be a boolean.' }
-    $AutoDiscover = $Settings.projects.autoDiscover
-}
-$Registered = @{}
-foreach ($entry in $Settings.projects.registered) {
-    if ($null -eq $entry) { continue }
-    if ($entry.enabled -isnot [bool] -or $entry.automaticUpdate -isnot [bool]) {
-        throw 'Registered projects require boolean enabled and automaticUpdate settings.'
-    }
-    $path = Resolve-ConfigPath $entry.path
-    if ([IO.Path]::GetExtension($path) -ne '.csproj') { throw "Not a csproj path: $path" }
-    if ($Registered.ContainsKey($path)) { throw "Duplicate registered project: $path" }
-    $Registered[$path] = $entry
-}
-$HasModRootOverride = $PSBoundParameters.ContainsKey('ModRoot')
-$SearchRoots = @($ModRoot)
-if ($null -ne $Settings.projects.searchDirectories -and -not $PSBoundParameters.ContainsKey('ModRoot')) {
-    $SearchRoots = @($Settings.projects.searchDirectories | ForEach-Object { Resolve-ConfigPath $_ })
-}
-
 function Show-Separator {
     $width = 64
 
