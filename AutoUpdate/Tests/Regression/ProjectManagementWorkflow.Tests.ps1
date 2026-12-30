@@ -6,7 +6,7 @@ BeforeAll {
 
 Describe 'Production interactive project management workflow' {
     BeforeEach {
-        $ConfigDirectory = Join-Path $TestDrive 'Config'
+        $ConfigDirectory = $TestDrive
         $ModRoot = Join-Path $TestDrive 'Mods'
         $ProjectDirectory = Join-Path $ModRoot 'TestMod'
         $ExternalDirectory = Join-Path $TestDrive 'External'
@@ -16,7 +16,6 @@ Describe 'Production interactive project management workflow' {
         $ProjectPath = Join-Path $ProjectDirectory 'TestMod.csproj'
         Set-Content -LiteralPath $ProjectPath -Encoding UTF8 -Value '<Project Sdk="Kiln.Sdk/0.2.0-dev.33.42"></Project>'
 
-        New-Item -ItemType Directory -Path $ConfigDirectory -Force | Out-Null
         $ConfigPath = Join-Path $ConfigDirectory 'config.json'
         $Settings = [pscustomobject]@{
             schemaVersion = 1
