@@ -173,6 +173,20 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 - [ ] Add targeted tests for meaningful success and failure behaviour where needed.
 - [ ] Run targeted and full regression tests; review and commit.
 
+### 11.2a Release-line selection and SDK distribution safety
+
+**Agreed 31 December 2026:** complete this bounded behaviour change after 11.2 and before 11.3. KilnBot confirmed that the current public line and beta test line are published concurrently, both marked as GitHub prereleases. Selecting the newest publication without distinguishing lines risks unintentionally targeting a beta SDK incompatible with players' public installations.
+
+- [ ] Add configurable release-line patterns: current public release (default) `v0.2.0-dev.*`; beta test builds (explicit opt-in) `v1.0.*-beta.*`. Do not permanently hard-code these version families.
+- [ ] Select the highest matching version using numeric version components, including development and beta counters, rather than publication date or lexical sorting.
+- [ ] Preserve explicit specific-version selection. Never automatically switch existing projects to the beta line or silently fall back to another line when no matching release exists.
+- [ ] Use the selected public release's GitHub SDK packages for the current public line; use the selected beta version's own hosted SDK feed (`https://frostdev.io/kiln/downloads/<version>/sdk/feed/index.json`) for beta SDK packages, not GitHub attachments. Verify required components before mutation; do not assume beta CLI distribution is identical to the public line.
+- [ ] Keep VS Code extension detection separate as described in the agreed follow-up below; missing VSIX assets must not be mistaken for missing SDK packages.
+- [ ] Add targeted tests for public versus beta selection, numeric ordering (33.44 > 33.9; beta.10 > beta.9), publication dates that disagree with version order, no matching release, explicit version selection and correct SDK source selection.
+- [ ] Verify targeted and full regression suites and read-only checks for both release lines before completing the task. Observe the safe execution boundaries before any mutating tests.
+
+**Evidence:** KilnBot confirmed `0.2.0-dev.33.44` is the current public release and `1.0.1-beta.1` is a test build. Both GitHub releases were independently verified as prereleases. KilnBot also confirmed configurable patterns, numeric version comparison and beta-specific SDK feeds. See [beta SDK documentation](https://github.com/Kiln-Team/kiln/blob/v1.0.1-beta.1/docs/kiln/modding/mdk.md#a-test-builds-sdk). The beta feed's actual availability and beta CLI installation method remain to be verified.
+
 ### 11.3 Extract component and project updates
 
 - [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
@@ -257,6 +271,6 @@ Becci must explicitly agree before it becomes a task. Otherwise, record it as de
 
 ### Next action
 
-Pull commit `c955ab7` on `feature/kiln-updater-refactor`. Run the targeted `KilnReleases.Tests.ps1` file, then the full regression suite. If both pass, run the updater in check-only mode to verify live release and VS Code asset retrieval, then record Task 11.2 as complete. Do not begin Task 11.3 until those checks are successful.
+Pull commit `c955ab7` on `feature/kiln-updater-refactor`. Run the targeted `KilnReleases.Tests.ps1` file, then the full regression suite. If both pass, run the updater in check-only mode to verify live release and VS Code asset retrieval, then record Task 11.2 as complete. Do not begin Task 11.2a until Task 11.2 is verified and recorded as complete. Complete Task 11.2a before beginning Task 11.3.
 
 **Do not restart the test-harness project, create more planning documents, or begin unrelated refactoring.**
