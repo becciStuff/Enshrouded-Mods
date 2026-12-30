@@ -125,7 +125,7 @@ The deliverable is a working modular Kiln updater. Automated tests provide confi
 ## 10. Verified baseline and completed work
 
 **Branch:** `feature/kiln-updater-refactor`  
-**Latest code commit:** `6ddb0a9` — Isolate project workflow regression test fixtures  
+**Latest code commit:** `4ca73b5` — Fix GitHub release list JSON field argument  
 **Working tree at last user confirmation:** clean  
 **Latest full regression result:** 114 passed, 0 failed, 0 skipped, 0 inconclusive, 0 not run  
 **Environment:** Windows PowerShell 5.1; Pester 6.3.0
@@ -236,7 +236,7 @@ Becci must explicitly agree before it becomes a task. Otherwise, record it as de
 
 # 14. Current checkpoint — what happens next
 
-**Current code checkpoint:** `6ddb0a9` — interactive project-management extraction and regression verification complete  
+**Current code checkpoint:** `4ca73b5` — fixed GitHub release-list JSON argument; runtime verification pending  
 **Current regression baseline:** 114 passed, 0 failed, 0 skipped, 0 inconclusive, 0 not run (Windows PowerShell 5.1 / Pester 6.3.0)  
 **Completed task:** 11.1 — interactive project-management workflow extracted and verified.  
 **Next task:** 11.2 — extract GitHub release retrieval.
