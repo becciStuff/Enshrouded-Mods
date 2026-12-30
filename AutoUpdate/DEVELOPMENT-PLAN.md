@@ -243,6 +243,6 @@ Becci must explicitly agree before it becomes a task. Otherwise, record it as de
 
 ### Next action
 
-Inspect the current GitHub release retrieval implementation, its callers, external-command/network boundaries, and existing coverage. Establish the bounded extraction scope before editing, following Part 1 of this document.
+Pull commit `19ffc1f` on `feature/kiln-updater-refactor`. Run the targeted `KilnReleases.Tests.ps1` file, then the full regression suite. If both pass, run the updater in check-only mode to verify live release and VS Code asset retrieval, then record Task 11.2 as complete. Do not begin Task 11.3 until those checks are successful.
 
 **Do not restart the test-harness project, create more planning documents, or begin unrelated refactoring.**
