@@ -6,10 +6,11 @@ BeforeAll {
 
 Describe 'Production interactive project management workflow' {
     BeforeEach {
-        $ConfigDirectory = $TestDrive
-        $ModRoot = Join-Path $TestDrive 'Mods'
+        $ConfigDirectory = Join-Path $TestDrive ([guid]::NewGuid().ToString('N'))
+        New-Item -ItemType Directory -Path $ConfigDirectory -Force | Out-Null
+        $ModRoot = Join-Path $ConfigDirectory 'Mods'
         $ProjectDirectory = Join-Path $ModRoot 'TestMod'
-        $ExternalDirectory = Join-Path $TestDrive 'External'
+        $ExternalDirectory = Join-Path $ConfigDirectory 'External'
         New-Item -ItemType Directory -Path $ProjectDirectory -Force | Out-Null
         New-Item -ItemType Directory -Path $ExternalDirectory -Force | Out-Null
 
