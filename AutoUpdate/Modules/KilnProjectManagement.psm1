@@ -234,7 +234,7 @@ function Show-SearchDirectoryManager {
         }
 
         for ($i = 0; $i -lt $directories.Count; $i++) {
-            $resolved = Resolve-ProjectManagementPath $directories[$i]
+            $resolved = Resolve-ProjectManagementPath -Value $directories[$i] -ConfigDirectory $ConfigDirectory
             $folderName = Split-Path -Path $resolved -Leaf
 
             if (-not $folderName) {
@@ -276,9 +276,9 @@ function Show-SearchDirectoryManager {
             if ($choice -eq 'A') {
                 $value = (Read-Host 'Directory path (relative to config or absolute; blank cancels)').Trim().Trim('"')
                 if (-not $value) { continue }
-                $resolved = Resolve-ProjectManagementPath $value
+                $resolved = Resolve-ProjectManagementPath -Value $value -ConfigDirectory $ConfigDirectory
                 if (-not (Test-Path -LiteralPath $resolved -PathType Container)) { throw 'Select an existing directory.' }
-                if (@($directories | ForEach-Object { (Resolve-ProjectManagementPath $_).TrimEnd([char[]]@('\', '/')) }) -contains $resolved.TrimEnd([char[]]@('\', '/'))) { throw 'Directory is already configured.' }
+                if (@($directories | ForEach-Object { (Resolve-ProjectManagementPath -Value $_ -ConfigDirectory $ConfigDirectory).TrimEnd([char[]]@('\', '/')) }) -contains $resolved.TrimEnd([char[]]@('\', '/'))) { throw 'Directory is already configured.' }
                 $directories += $value
             }
             elseif ($choice -eq 'R') {
@@ -286,15 +286,7 @@ function Show-SearchDirectoryManager {
                 if ($pick -eq '0') { continue }
                 $n = 0
                 if (-not [int]::TryParse($pick, [ref]$n) -or $n -lt 1 -or $n -gt $directories.Count) { throw 'Invalid directory selection.' }
-                if ((Read-Host 'Remove search directory? Registered projects and files are not removed. [y/N]') -notmatch '^(y|yes)
-    'Format-ConfigurationJson'
-    'Get-ConfiguredSearchRoots'
-    'Test-NewProjectPath'
-    'Request-ProjectSearchDirectory'
-    'Save-ProjectSettings'
-    'Show-SearchDirectoryManager'
-    'Show-ProjectManager'
-)) { continue }
+                if ((Read-Host 'Remove search directory? Registered projects and files are not removed. [y/N]') -notmatch '^(y|yes)$') { continue }
                 $directories = @(for ($j = 0; $j -lt $directories.Count; $j++) { if ($j -ne ($n - 1)) { $directories[$j] } })
             }
             else { throw 'Invalid selection.' }
@@ -327,13 +319,13 @@ function Show-ProjectManager {
         $entries = @($draft.projects.registered | Where-Object { $null -ne $_ })
         Clear-Host
         Show-KilnHeader -Screen 'Project Management' -UpdaterVersion $UpdaterVersion
-        $missingCount = @($entries | Where-Object { -not (Test-Path -LiteralPath (Resolve-ProjectManagementPath $_.path) -PathType Leaf) }).Count
+        $missingCount = @($entries | Where-Object { -not (Test-Path -LiteralPath (Resolve-ProjectManagementPath -Value $_.path -ConfigDirectory $ConfigDirectory) -PathType Leaf) }).Count
         Show-MenuSection "Registered projects ($($entries.Count) registered, $missingCount missing)"
         if ($entries.Count -eq 0) { Write-Host '  No registered projects.' -ForegroundColor Gray }
         for ($i = 0; $i -lt $entries.Count; $i++) {
             $e = $entries[$i]
             $mode = if (-not $e.enabled) { 'Disabled' } elseif ($e.automaticUpdate) { 'Automatic' } else { 'Ask first' }
-            $exists = Test-Path -LiteralPath (Resolve-ProjectManagementPath $e.path) -PathType Leaf
+            $exists = Test-Path -LiteralPath (Resolve-ProjectManagementPath -Value $e.path -ConfigDirectory $ConfigDirectory) -PathType Leaf
             Show-MenuOption ($i + 1) $e.name
             Write-Host "      $mode | " -ForegroundColor Gray -NoNewline
             if ($exists) { Write-Host 'Available' -ForegroundColor Green } else { Write-Host 'Missing' -ForegroundColor Yellow }
@@ -376,13 +368,7 @@ function Show-ProjectManager {
                     if (-not [int]::TryParse($pick, [ref]$n) -or $n -lt 1 -or $n -gt $entries.Count) { throw 'Invalid project selection.' }
                     Write-Host "Selected: $($entries[$n-1].name)" -ForegroundColor Yellow
                     Write-Host 'Files and search directories will not be deleted. Discovery may find this project again; disable it instead to exclude it.' -ForegroundColor Gray
-                    if ((Read-Host 'Remove registration? [y/N]') -match '^(y|yes)
-    'Format-ConfigurationJson'
-    'Get-ConfiguredSearchRoots'
-    'Test-NewProjectPath'
-    'Request-ProjectSearchDirectory'
-    'Save-ProjectSettings'
-)) {
+                    if ((Read-Host 'Remove registration? [y/N]') -match '^(y|yes)$') {
                         $entries = @(for ($j = 0; $j -lt $entries.Count; $j++) { if ($j -ne ($n - 1)) { $entries[$j] } })
                         $changed = $true
                     }
@@ -396,7 +382,7 @@ function Show-ProjectManager {
                 $inputPath = ''
                 if ($choice -eq 'A') { $inputPath = Read-Host 'Enter .csproj path (relative to config or absolute; blank cancels)' }
                 else {
-                    $missing = @($entries | Where-Object { -not (Test-Path -LiteralPath (Resolve-ProjectManagementPath $_.path) -PathType Leaf) })
+                    $missing = @($entries | Where-Object { -not (Test-Path -LiteralPath (Resolve-ProjectManagementPath -Value $_.path -ConfigDirectory $ConfigDirectory) -PathType Leaf) })
                     Clear-Host
                     Show-KilnHeader -Screen 'Project Scan Results' -UpdaterVersion $UpdaterVersion
                     Write-Host "Available registrations: $($entries.Count - $missing.Count)" -ForegroundColor Green
@@ -404,18 +390,12 @@ function Show-ProjectManager {
                     if ($missing.Count -gt 0) {
                         Show-MenuSection 'Missing projects'
                         Write-Host "Missing registered projects: $($missing.Count)" -ForegroundColor Yellow
-                        foreach ($entry in $missing) { Write-Host "  $($entry.name): $(Resolve-ProjectManagementPath $entry.path)" }
+                        foreach ($entry in $missing) { Write-Host "  $($entry.name): $(Resolve-ProjectManagementPath -Value $entry.path -ConfigDirectory $ConfigDirectory)" }
                         Show-MenuOption 1 'Remove all missing registrations'
                         Show-MenuOption 2 'Review missing projects individually'
                         Show-MenuOption 0 'Keep existing registrations'
                         $review = Read-Host 'Select an option'
-                        if ($review -eq '1' -and (Read-Host 'Remove missing registrations only (no files deleted)? [y/N]') -match '^(y|yes)
-    'Format-ConfigurationJson'
-    'Get-ConfiguredSearchRoots'
-    'Test-NewProjectPath'
-    'Request-ProjectSearchDirectory'
-    'Save-ProjectSettings'
-)) {
+                        if ($review -eq '1' -and (Read-Host 'Remove missing registrations only (no files deleted)? [y/N]') -match '^(y|yes)$') {
                             $entries = @($entries | Where-Object { $missing -notcontains $_ })
                             $changed = $true
                         }
@@ -423,13 +403,7 @@ function Show-ProjectManager {
                             foreach ($entry in $missing) {
                                 Write-Host "Missing: $($entry.name) - $($entry.path)"
                                 $action = Read-Host '[R] Remove registration, [P] Change path, [K] Keep (default)'
-                                if ($action -eq 'R' -and (Read-Host 'Remove registration only? [y/N]') -match '^(y|yes)
-    'Format-ConfigurationJson'
-    'Get-ConfiguredSearchRoots'
-    'Test-NewProjectPath'
-    'Request-ProjectSearchDirectory'
-    'Save-ProjectSettings'
-)) {
+                                if ($action -eq 'R' -and (Read-Host 'Remove registration only? [y/N]') -match '^(y|yes)$') {
                                     $entries = @($entries | Where-Object { $_ -ne $entry })
                                     $changed = $true
                                 }
@@ -504,22 +478,10 @@ function Show-ProjectManager {
                 Show-MenuOption 0 'Cancel'
                 switch (Read-Host 'Select an option') {
                     '1' { $e.enabled = -not $e.enabled; $changed = $true }
-                    '2' { if ($e.automaticUpdate -or (Read-Host 'Allow updates without individual confirmation? [y/N]') -match '^(y|yes)
-    'Format-ConfigurationJson'
-    'Get-ConfiguredSearchRoots'
-    'Test-NewProjectPath'
-    'Request-ProjectSearchDirectory'
-    'Save-ProjectSettings'
-)) { $e.automaticUpdate = -not $e.automaticUpdate; $changed = $true } }
+                    '2' { if ($e.automaticUpdate -or (Read-Host 'Allow updates without individual confirmation? [y/N]') -match '^(y|yes)$') { $e.automaticUpdate = -not $e.automaticUpdate; $changed = $true } }
                     '3' { $p = Read-Host 'New .csproj path (blank cancels)'; if ($p.Trim()) { $e.path = Test-NewProjectPath $p $entries $index -ConfigDirectory $ConfigDirectory; Request-ProjectSearchDirectory $draft $e.path -ConfigDirectory $ConfigDirectory -HasModRootOverride $HasModRootOverride; $changed = $true } }
                     '4' { $name = Read-Host 'New display name'; if ($name.Trim()) { $e.name = $name.Trim(); $changed = $true } }
-                    'R' { Write-Host 'Files will not be deleted. Automatic discovery may find this project again; disable it instead to exclude it.'; if ((Read-Host 'Remove registration? [y/N]') -match '^(y|yes)
-    'Format-ConfigurationJson'
-    'Get-ConfiguredSearchRoots'
-    'Test-NewProjectPath'
-    'Request-ProjectSearchDirectory'
-    'Save-ProjectSettings'
-)) { $entries = @(for ($j = 0; $j -lt $entries.Count; $j++) { if ($j -ne $index) { $entries[$j] } }); $changed = $true } }
+                    'R' { Write-Host 'Files will not be deleted. Automatic discovery may find this project again; disable it instead to exclude it.'; if ((Read-Host 'Remove registration? [y/N]') -match '^(y|yes)$') { $entries = @(for ($j = 0; $j -lt $entries.Count; $j++) { if ($j -ne $index) { $entries[$j] } }); $changed = $true } }
                 }
             }
             if ($changed) {
@@ -541,4 +503,6 @@ Export-ModuleMember -Function @(
     'Test-NewProjectPath'
     'Request-ProjectSearchDirectory'
     'Save-ProjectSettings'
+    'Show-SearchDirectoryManager'
+    'Show-ProjectManager'
 )
