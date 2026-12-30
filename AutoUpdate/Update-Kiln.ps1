@@ -692,32 +692,8 @@ foreach ($command in @("gh", "dotnet")) {
 Write-Section "Checking available releases"
 
 if (-not $Version) {
-    $releaseJson = & gh release list `
-        -R $Repository `
-        --limit 30 `
-        --json "tagName,isDraft,isPrerelease,publishedAt"
-
-    if ($LASTEXITCODE -ne 0) {
-        throw "Could not retrieve Kiln releases."
-    }
-
-    $releases = $releaseJson | ConvertFrom-Json
-
-    $latest = $releases |
-    Where-Object {
-        -not $_.isDraft -and
-        $_.tagName -match '^v?\d+\.\d+\.\d+'
-    } |
-    Sort-Object publishedAt -Descending |
-    Select-Object -First 1
-
-    if (-not $latest) {
-        throw "No suitable Kiln release found."
-    }
-
-    $Version = $latest.tagName -replace '^v', ''
+    $Version = Get-KilnLatestRelease -Repository $Repository
 }
-
 $Version = $Version -replace '^v', ''
 
 if ($Version -notmatch '^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$') {
@@ -795,33 +771,9 @@ if ($VsCodeAvailable) {
         }
     }
 
-    $assetJson = & gh release view $Tag `
-        -R $Repository `
-        --json assets
-
-    if ($LASTEXITCODE -ne 0) {
-        throw "Unable to inspect Kiln release assets."
-    }
-
-    $releaseAssets = $assetJson | ConvertFrom-Json
-
-    $extensionAssets = @(
-        $releaseAssets.assets |
-        Where-Object {
-            $_.name -match '^kiln-vscode-.+\.vsix$'
-        }
-    )
-
-    if ($extensionAssets.Count -eq 1) {
-        $ExtensionAsset = $extensionAssets[0].name
-
-        if ($ExtensionAsset -match '^kiln-vscode-(.+)\.vsix$') {
-            $AvailableExtension = $Matches[1]
-        }
-    }
-    elseif ($extensionAssets.Count -gt 1) {
-        Write-Warning "Multiple VS Code extension assets found."
-    }
+    $ExtensionRelease = Get-KilnVsCodeReleaseAsset -Tag $Tag -Repository $Repository
+    $ExtensionAsset = $ExtensionRelease.AssetName
+    $AvailableExtension = $ExtensionRelease.Version
 
     Write-Host "Installed: $InstalledExtension"
     Write-Host "Available: $AvailableExtension"
