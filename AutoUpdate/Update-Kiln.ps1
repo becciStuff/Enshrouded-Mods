@@ -84,6 +84,10 @@ Import-Module (
 ) -Force -ErrorAction Stop
 
 Import-Module (
+    Join-Path $PSScriptRoot 'Modules\KilnReleases.psm1'
+) -Force -ErrorAction Stop
+
+Import-Module (
     Join-Path $PSScriptRoot 'Modules\KilnProjectManagement.psm1'
 ) -Force -ErrorAction Stop
 
