@@ -222,6 +222,20 @@ Do not start these unless Becci explicitly changes the MVP scope or a specific t
 
 These may be worthwhile later. They must not delay completion of the agreed MVP.
 
+### Agreed follow-up — VS Code extension update detection
+
+Becci approved this behaviour change on 31 December 2026. Keep it separate from the current behaviour-preserving extraction; implement after the refactoring MVP unless explicitly agreed otherwise.
+
+- [ ] Retain installed extension detection using `code --list-extensions --show-versions` and the extension ID `kiln.kiln-vscode`.
+- [ ] Verify Kiln's extension distribution and compatibility requirements before choosing an independent release lookup strategy.
+- [ ] Check for the latest compatible extension independently of the selected Kiln release where supported; do not assume that every release includes a VSIX.
+- [ ] Distinguish an absent VSIX in the selected release, no newer compatible extension found, and an unsuccessful or inconclusive lookup.
+- [ ] Update only when necessary; do not reinstall an identical version during a normal update. Preserve explicit recovery behaviour.
+- [ ] Keep extension updates optional; a missing extension asset must not block otherwise valid CLI, SDK or template updates.
+- [ ] Add targeted regression coverage for these behaviours and verify the read-only check before testing any installation changes.
+
+**Evidence:** the installed extension is `0.1.0`; release `v0.2.0-dev.33.44` contains `kiln-vscode-0.1.0.vsix`, while `v1.0.1-beta.1` has no matching VSIX asset. The current lookup searches only the selected release, producing `Available: Unknown` for that beta. Independent compatibility and distribution rules still require verification.
+
 ## 13. Scope-change rule
 
 A proposed addition to the task list must include:
