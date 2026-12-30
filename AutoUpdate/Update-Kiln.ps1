@@ -695,7 +695,7 @@ if (-not $Version) {
     $releaseJson = & gh release list `
         -R $Repository `
         --limit 30 `
-        --json tagName, isDraft, isPrerelease, publishedAt
+        --json "tagName,isDraft,isPrerelease,publishedAt"
 
     if ($LASTEXITCODE -ne 0) {
         throw "Could not retrieve Kiln releases."
