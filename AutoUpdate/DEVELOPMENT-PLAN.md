@@ -125,9 +125,9 @@ The deliverable is a working modular Kiln updater. Automated tests provide confi
 ## 10. Verified baseline and completed work
 
 **Branch:** `feature/kiln-updater-refactor`  
-**Latest code commit:** `f0a835f` — Extract project settings saving with regression coverage  
+**Latest code commit:** `6ddb0a9` — Isolate project workflow regression test fixtures  
 **Working tree at last user confirmation:** clean  
-**Latest full regression result:** 110 passed, 0 failed, 0 skipped, 0 inconclusive, 0 not run  
+**Latest full regression result:** 114 passed, 0 failed, 0 skipped, 0 inconclusive, 0 not run  
 **Environment:** Windows PowerShell 5.1; Pester 6.3.0
 
 ### Completed module extractions
@@ -146,7 +146,7 @@ The deliverable is a working modular Kiln updater. Automated tests provide confi
 
 ### Existing regression coverage
 
-The last confirmed complete run contains **110 passing tests**. Preserve this baseline. The number of tests is not itself a target; meaningful behaviour coverage is.
+The previous confirmed complete run contained **110 passing tests**. The latest complete run contains **114 passing tests** after the interactive workflow coverage was added. Preserve all valid coverage; the number of tests is not itself a target.
 
 ## 11. Remaining MVP work
 
@@ -154,14 +154,16 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 
 ### 11.1 Complete interactive configuration and project management
 
-- [ ] Inspect the remaining interactive configuration/project-management responsibilities in `Update-Kiln.ps1`.
-- [ ] Identify the cohesive production responsibility and its dependencies.
-- [ ] Check existing regression coverage before changing code.
-- [ ] Extract the remaining interactive configuration/project-management workflow into the appropriate existing or justified module, preserving behaviour.
-- [ ] Add targeted production regression tests only for demonstrated coverage gaps.
-- [ ] Run targeted and full regression tests; review and commit.
+- [x] Inspect the remaining interactive configuration/project-management responsibilities in `Update-Kiln.ps1`.
+- [x] Identify the cohesive production responsibility and its dependencies.
+- [x] Check existing regression coverage before changing code.
+- [x] Extract the remaining interactive project-management workflow into `KilnProjectManagement.psm1`, preserving behaviour.
+- [x] Add targeted production regression tests for the demonstrated interactive-workflow coverage gaps.
+- [x] Run targeted and full regression tests; review and commit.
 
-**Important distinction:** the helper functions and configuration-save function are already extracted. This task concerns the remaining interactive workflow; do not repeat those extractions.
+**Verification:** the four new workflow tests passed, followed by the full regression suite: 114 passed, 0 failed, 0 skipped, 0 inconclusive, 0 not run (Windows PowerShell 5.1 / Pester 6.3.0).
+
+**Scope note:** the read-only `Show-Configuration` overview remains in the entry-point script; it is not part of the interactive project-management workflow extracted by this task.
 
 ### 11.2 Extract GitHub release retrieval
 
@@ -234,12 +236,13 @@ Becci must explicitly agree before it becomes a task. Otherwise, record it as de
 
 # 14. Current checkpoint — what happens next
 
-**Current code checkpoint:** `5158ade` — interactive project-management extraction pushed; local regression verification pending  
-**Current regression baseline:** 110 passing tests  
-**Current task:** 11.1 — complete the remaining interactive configuration and project-management workflow.
+**Current code checkpoint:** `6ddb0a9` — interactive project-management extraction and regression verification complete  
+**Current regression baseline:** 114 passed, 0 failed, 0 skipped, 0 inconclusive, 0 not run (Windows PowerShell 5.1 / Pester 6.3.0)  
+**Completed task:** 11.1 — interactive project-management workflow extracted and verified.  
+**Next task:** 11.2 — extract GitHub release retrieval.
 
 ### Next action
 
-Run the targeted workflow regression tests and the full regression suite on the Windows PowerShell 5.1 / Pester 6.3.0 environment. The extraction is on `feature/kiln-updater-refactor` at commit `5158ade`; verify the actual results before marking task 11.1 complete.
+Inspect the current GitHub release retrieval implementation, its callers, external-command/network boundaries, and existing coverage. Establish the bounded extraction scope before editing, following Part 1 of this document.
 
 **Do not restart the test-harness project, create more planning documents, or begin unrelated refactoring.**
