@@ -173,19 +173,20 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 - [ ] Add targeted tests for meaningful success and failure behaviour where needed.
 - [ ] Run targeted and full regression tests; review and commit.
 
-### 11.2a Release-line selection and SDK distribution safety
+### 11.2a Correct release discovery using Kiln channel manifests (immediate priority)
 
-**Agreed 31 December 2026:** complete this bounded behaviour change after 11.2 and before 11.3. KilnBot confirmed that the current public line and beta test line are published concurrently, both marked as GitHub prereleases. Selecting the newest publication without distinguishing lines risks unintentionally targeting a beta SDK incompatible with players' public installations.
+**Agreed 31 December 2026:** correct release discovery now, before component-update extraction. This supersedes the earlier tag-pattern-first proposal. Kiln's launcher documentation and KilnBot identify dedicated channel manifests. Both current public and beta GitHub releases are marked prerelease, so newest publication and GitHub prerelease flags are not reliable public-release selectors.
 
-- [ ] Add configurable release-line patterns: current public release (default) `v0.2.0-dev.*`; beta test builds (explicit opt-in) `v1.0.*-beta.*`. Do not permanently hard-code these version families.
-- [ ] Select the highest matching version using numeric version components, including development and beta counters, rather than publication date or lexical sorting.
-- [ ] Preserve explicit specific-version selection. Never automatically switch existing projects to the beta line or silently fall back to another line when no matching release exists.
-- [ ] Use the selected public release's GitHub SDK packages for the current public line; use the selected beta version's own hosted SDK feed (`https://frostdev.io/kiln/downloads/<version>/sdk/feed/index.json`) for beta SDK packages, not GitHub attachments. Verify required components before mutation; do not assume beta CLI distribution is identical to the public line.
-- [ ] Keep VS Code extension detection separate as described in the agreed follow-up below; missing VSIX assets must not be mistaken for missing SDK packages.
-- [ ] Add targeted tests for public versus beta selection, numeric ordering (33.44 > 33.9; beta.10 > beta.9), publication dates that disagree with version order, no matching release, explicit version selection and correct SDK source selection.
-- [ ] Verify targeted and full regression suites and read-only checks for both release lines before completing the task. Observe the safe execution boundaries before any mutating tests.
+- [ ] Default to Release: query stable first, use dev when stable is confirmed not published (404). Distinguish network/invalid-response failures from confirmed absence; do not silently switch channels on an inconclusive response.
+- [ ] Offer explicit opt-in Beta; retain manual specific-version selection.
+- [ ] Use the official manifests as primary version discovery: `https://frostdev.io/kiln/updates/stable/latest.json`, `https://frostdev.io/kiln/updates/dev/latest.json`, `https://frostdev.io/kiln/updates/beta/latest.json`.
+- [ ] Use documented same-channel GitHub manifest backups: `https://github.com/Kiln-Team/kiln/releases/latest/download/latest.json`, `https://github.com/Kiln-Team/kiln/releases/download/updates-dev/latest.json`, `https://github.com/Kiln-Team/kiln/releases/download/updates-beta/latest.json`, respectively. Retain configurable tag-pattern fallback only when explicitly selected; never silently select a different channel.
+- [ ] Validate manifest contents and channel identity; normalise beta manifest identifiers (e.g. `1.0.1+beta.1`) to download/tag identifiers (`1.0.1-beta.1`). Preserve explicit beta opt-in; never automatically downgrade or switch projects between release and beta.
+- [ ] Compare versions numerically, including beta counters; distinguish ordinary updates from explicitly authorised channel switches.
+- [ ] Resolve the selected version's actual component assets. Public SDK packages may be attached to GitHub; beta SDK packages use `https://frostdev.io/kiln/downloads/<version>/sdk/feed/index.json`. Verify required packages and CLI availability before mutation. Do not assume future stable releases retain current public asset layouts.
+- [ ] Add targeted tests for stable availability, stable 404 with dev fallback, same-channel source failure/fallback, invalid manifests, beta opt-in and identifier conversion, numeric comparison, no silent channel switch, and explicit version selection. Verify read-only behaviour and full regression suite before proceeding to 11.3. Observe safe execution boundaries before mutating tests.
 
-**Evidence:** KilnBot confirmed `0.2.0-dev.33.44` is the current public release and `1.0.1-beta.1` is a test build. Both GitHub releases were independently verified as prereleases. KilnBot also confirmed configurable patterns, numeric version comparison and beta-specific SDK feeds. See [beta SDK documentation](https://github.com/Kiln-Team/kiln/blob/v1.0.1-beta.1/docs/kiln/modding/mdk.md#a-test-builds-sdk). The beta feed's actual availability and beta CLI installation method remain to be verified.
+**Evidence:** [Kiln launcher self-update documentation](https://github.com/Kiln-Team/kiln/blob/v1.0.1-beta.1/docs/kiln/launcher/releasing.md#the-self-update) documents channel feeds, GitHub backups, beta identifiers and update/switch rules. KilnBot reports dev `0.2.0-dev.33.44`, beta `1.0.1+beta.1`, stable HTTP 404. Live manifest responses, beta SDK availability and beta CLI distribution still require direct verification. The launcher feeds are documented for its own use, not guaranteed as a third-party API; retain configurable fallback settings. See also [beta SDK documentation](https://github.com/Kiln-Team/kiln/blob/v1.0.1-beta.1/docs/kiln/modding/mdk.md#a-test-builds-sdk).
 
 ### 11.3 Extract component and project updates
 
