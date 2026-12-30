@@ -28,7 +28,7 @@ function Get-KilnLatestRelease {
     )
 
     try {
-        $Releases = @($ReleaseJson | ConvertFrom-Json -ErrorAction Stop)
+        $Releases = @((($ReleaseJson -join [Environment]::NewLine) | ConvertFrom-Json -ErrorAction Stop))
     }
     catch {
         throw "Could not parse Kiln release information: $_"
@@ -67,7 +67,7 @@ function Get-KilnVsCodeReleaseAsset {
     )
 
     try {
-        $Release = $AssetJson | ConvertFrom-Json -ErrorAction Stop
+        $Release = ($AssetJson -join [Environment]::NewLine) | ConvertFrom-Json -ErrorAction Stop
     }
     catch {
         throw "Could not parse Kiln release assets: $_"
