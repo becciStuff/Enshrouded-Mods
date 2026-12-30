@@ -82,7 +82,7 @@ For each task:
 
 1. Run the targeted test file(s).
 2. Run the full regression suite using the verified runner path:
-   `.AutoUpdate\Tests\Run-Tests.ps1 -Suite Regression`
+   `.\AutoUpdate\Tests\Run-Tests.ps1 -Suite Regression`
 3. Investigate failures against the actual source and test output. Do not guess or immediately propose workarounds.
 4. Inspect the complete relevant Git diff, including untracked files.
 5. Run `git diff --check`.
@@ -124,7 +124,7 @@ The deliverable is a working modular Kiln updater. Automated tests provide confi
 
 ## 10. Verified baseline and completed work
 
-**Branch:** `feature/updater-test-harness`  
+**Branch:** `feature/kiln-updater-refactor`  
 **Latest code commit:** `f0a835f` — Extract project settings saving with regression coverage  
 **Working tree at last user confirmation:** clean  
 **Latest full regression result:** 110 passed, 0 failed, 0 skipped, 0 inconclusive, 0 not run  
@@ -234,16 +234,12 @@ Becci must explicitly agree before it becomes a task. Otherwise, record it as de
 
 # 14. Current checkpoint — what happens next
 
-**Current code checkpoint:** `f0a835f`  
+**Current code checkpoint:** `5158ade` — interactive project-management extraction pushed; local regression verification pending  
 **Current regression baseline:** 110 passing tests  
 **Current task:** 11.1 — complete the remaining interactive configuration and project-management workflow.
 
 ### Next action
 
-Inspect the current `Update-Kiln.ps1`, `KilnProjectManagement.psm1`, and the relevant regression tests on `feature/updater-test-harness`.
-
-Produce a bounded map of the remaining interactive configuration/project-management functions, their callers and dependencies, and existing test coverage. Do not edit code during this inspection.
-
-Then propose the smallest next extraction within task 11.1, with exact files, behaviour to preserve, test coverage, and completion criteria. Wait for Becci's agreement before editing.
+Run the targeted workflow regression tests and the full regression suite on the Windows PowerShell 5.1 / Pester 6.3.0 environment. The extraction is on `feature/kiln-updater-refactor` at commit `5158ade`; verify the actual results before marking task 11.1 complete.
 
 **Do not restart the test-harness project, create more planning documents, or begin unrelated refactoring.**
