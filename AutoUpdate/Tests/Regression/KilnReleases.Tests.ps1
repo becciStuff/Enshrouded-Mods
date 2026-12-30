@@ -78,9 +78,12 @@ Describe 'Production GitHub release retrieval' {
 
     It 'Warns and returns no asset when multiple VS Code assets are present' {
         $global:GitHubCommandOutput = '{"assets":[{"name":"kiln-vscode-0.1.1.vsix"},{"name":"kiln-vscode-0.1.2.vsix"}]}'
-        $Warnings = @(Get-KilnVsCodeReleaseAsset -Tag 'v0.2.0-dev.33.43' -Repository 'frostdev-io/Kiln' 3>&1)
-        $Warnings.Count | Should -Be 1
-        $Warnings[0].Message | Should -BeExactly 'Multiple VS Code extension assets found.'
+        $Warnings = $null
+        $Asset = Get-KilnVsCodeReleaseAsset -Tag 'v0.2.0-dev.33.43' -Repository 'frostdev-io/Kiln' -WarningVariable Warnings
+        @($Warnings).Count | Should -Be 1
+        $Warnings[0] | Should -BeExactly 'Multiple VS Code extension assets found.'
+        $Asset.AssetName | Should -BeNullOrEmpty
+        $Asset.Version | Should -BeExactly 'Unknown'
     }
 
     It 'Reports a GitHub CLI failure while inspecting release assets' {
