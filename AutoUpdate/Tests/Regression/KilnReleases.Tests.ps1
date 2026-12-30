@@ -5,8 +5,8 @@ BeforeAll {
 
 Describe 'Production GitHub release retrieval' {
     BeforeEach {
-        $script:GitHubCommandOutput = $null
-        $script:GitHubCommandError = $null
+        $global:GitHubCommandOutput = $null
+        $global:GitHubCommandError = $null
 
         Mock Invoke-KilnGitHubCommand -ModuleName KilnReleases {
             if ($null -ne $script:GitHubCommandError) {
@@ -14,6 +14,11 @@ Describe 'Production GitHub release retrieval' {
             }
             return $script:GitHubCommandOutput
         }
+    }
+
+    AfterEach {
+        Remove-Variable -Name GitHubCommandOutput -Scope Global -ErrorAction SilentlyContinue
+        Remove-Variable -Name GitHubCommandError -Scope Global -ErrorAction SilentlyContinue
     }
 
     It 'Selects the newest valid release, including prereleases' {
