@@ -236,7 +236,7 @@ Becci must explicitly agree before it becomes a task. Otherwise, record it as de
 
 # 14. Current checkpoint — what happens next
 
-**Current code checkpoint:** `19ffc1f` — release retrieval extracted; targeted and full regression verification pending  
+**Current code checkpoint:** `c955ab7` — release retrieval JSON parsing updated for multiline CLI output; targeted regression verification pending  
 **Current regression baseline:** 114 passed, 0 failed, 0 skipped, 0 inconclusive, 0 not run (Windows PowerShell 5.1 / Pester 6.3.0)  
 **Completed task:** 11.1 — interactive project-management workflow extracted and verified.  
 **Next task:** 11.2 — extract GitHub release retrieval.
