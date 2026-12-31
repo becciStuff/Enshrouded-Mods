@@ -208,6 +208,8 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 
 **Command-line channel selection completed and verified (31 December 2026):** implementation `c2744a5`, regression tests `8cdbdce`. Becci confirmed 13/13 targeted tests (850 ms) and 141/141 full regression tests (18 files, 4.99 seconds, PowerShell 5.1, Pester 6.3.0). Live `-SetReleaseChannel Release` correctly reported the existing selection; `-CheckOnly -ReleaseChannel Beta` selected `1.0.1-beta.1`; subsequent `-CheckOnly` selected `0.2.0-dev.33.44`. Both checks reported no changes made. Automated persistence and backup preservation passed. Next: numeric version comparison and downgrade/channel-switch safeguards. No installation attempted.
 
+**Numeric comparison implementation checkpoint:** `612cd1b` adds exported `Compare-KilnVersion` to KilnReleases; `b939899` adds 14 targeted cases. Compare numeric base, dev segments and beta counters; final supersedes beta of the same base/build. For equal numeric base, non-dev supersedes dev; longer equal-prefix dev segment sequences sort later (local ordering decisions). Accept CLI/tag prefixes and both beta notations; reject unsupported versions. Pending local verification: 34 targeted and 155 full regression tests expected. Comparison is not yet wired into installation decisions; downgrade/channel-switch safeguards remain next. No installation attempted.
+
 ### 11.3 Extract component and project updates
 
 - [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
