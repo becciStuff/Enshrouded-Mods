@@ -1,0 +1,12 @@
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.45">
+  <!-- Things to place from building blocks (FunctionalFurnitureMod.cs, and the same kinds as data in blocks/). Docs: docs/kiln/modding/world-blocks.md.
+         dotnet build -t:KilnDeploy [-p:KilnServer=<server folder>] [-p:KilnReload=true]    (or: kiln deploy)
+       Then `kiln blocks show <name>` says what a block became, and `kiln lint` checks blocks/*.json. -->
+  <PropertyGroup>
+    <KilnModId>becci-functional-furniture</KilnModId>
+    <KilnModName>FunctionalFurniture</KilnModName>
+    <Version>0.1.0</Version>
+    <Description>FunctionalFurniture: things to place, from blocks.</Description>
+    <KilnServices>Blocks</KilnServices>
+  </PropertyGroup>
+</Project>
