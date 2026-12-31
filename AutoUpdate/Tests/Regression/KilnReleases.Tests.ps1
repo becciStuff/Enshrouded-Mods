@@ -21,45 +21,6 @@ Describe 'Production GitHub release retrieval' {
         Remove-Variable -Name GitHubCommandError -Scope Global -ErrorAction SilentlyContinue
     }
 
-    It 'Selects the newest valid release, including prereleases' {
-        $global:GitHubCommandOutput = @'
-[
-  {"tagName":"v0.2.0-dev.33.41","isDraft":false,"isPrerelease":true,"publishedAt":"2026-12-28T10:00:00Z"},
-  {"tagName":"v0.2.0-dev.33.43","isDraft":false,"isPrerelease":true,"publishedAt":"2026-12-30T10:00:00Z"},
-  {"tagName":"v0.2.0-dev.33.99","isDraft":true,"isPrerelease":true,"publishedAt":"2026-12-31T10:00:00Z"},
-  {"tagName":"notes-only","isDraft":false,"isPrerelease":false,"publishedAt":"2026-12-31T12:00:00Z"}
-]
-'@
-        $Version = Get-KilnLatestRelease -Repository 'frostdev-io/Kiln'
-        $Version | Should -BeExactly '0.2.0-dev.33.43'
-        Should -Invoke Invoke-KilnGitHubCommand -ModuleName KilnReleases -Times 1 -Exactly -ParameterFilter {
-            $Arguments -contains 'release' -and $Arguments -contains 'list' -and $Arguments -contains 'frostdev-io/Kiln'
-        }
-    }
-
-    It 'Rejects a release list with no suitable releases' {
-        $global:GitHubCommandOutput = @'
-[
-  {"tagName":"v0.2.0-dev.33.99","isDraft":true,"isPrerelease":true,"publishedAt":"2026-12-31T10:00:00Z"},
-  {"tagName":"notes-only","isDraft":false,"isPrerelease":false,"publishedAt":"2026-12-31T12:00:00Z"}
-]
-'@
-        { Get-KilnLatestRelease -Repository 'frostdev-io/Kiln' } |
-            Should -Throw -ExpectedMessage '*No suitable Kiln release found*'
-    }
-
-    It 'Reports a GitHub CLI failure while listing releases' {
-        $global:GitHubCommandError = 'GitHub CLI command failed with exit code 1.'
-        { Get-KilnLatestRelease -Repository 'frostdev-io/Kiln' } |
-            Should -Throw -ExpectedMessage '*GitHub CLI command failed*'
-    }
-
-    It 'Reports malformed release-list JSON' {
-        $global:GitHubCommandOutput = '{not-json'
-        { Get-KilnLatestRelease -Repository 'frostdev-io/Kiln' } |
-            Should -Throw -ExpectedMessage '*Could not parse Kiln release information*'
-    }
-
     It 'Finds the single VS Code extension asset and its version' {
         $global:GitHubCommandOutput = @'
 {"assets":[{"name":"kiln-cli-windows-x86_64.exe"},{"name":"kiln-vscode-0.1.1.vsix"},{"name":"source.zip"}]}
@@ -92,3 +53,82 @@ Describe 'Production GitHub release retrieval' {
             Should -Throw -ExpectedMessage '*GitHub CLI command failed*'
     }
 }
+
+Describe 'Public Kiln manifest discovery' {
+    BeforeEach {
+        $global:KilnManifestFixtures = @{}
+        Mock Get-KilnManifestResponse -ModuleName KilnReleases {
+            if ($global:KilnManifestFixtures.ContainsKey($Uri)) {
+                return $global:KilnManifestFixtures[$Uri]
+            }
+            return [PSCustomObject]@{ Status = 'NotFound'; Manifest = $null; Error = $null }
+        }
+    }
+
+    AfterEach {
+        Remove-Variable -Name KilnManifestFixtures -Scope Global -ErrorAction SilentlyContinue
+    }
+
+    It 'Prefers the stable manifest without checking dev' {
+        $global:KilnManifestFixtures['https://frostdev.io/kiln/updates/stable/latest.json'] = @{
+            Status = 'OK'; Manifest = @{ version = '1.0.0'; kiln = @{ channel = 'stable' } }
+        }
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' | Should -BeExactly '1.0.0'
+        Should -Invoke Get-KilnManifestResponse -ModuleName KilnReleases -Times 1 -Exactly
+    }
+
+    It 'Uses dev only when both stable sources return 404' {
+        $global:KilnManifestFixtures['https://frostdev.io/kiln/updates/dev/latest.json'] = @{
+            Status = 'OK'; Manifest = @{ version = '0.2.0-dev.33.44'; kiln = @{ channel = 'dev' } }
+        }
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' | Should -BeExactly '0.2.0-dev.33.44'
+        Should -Invoke Get-KilnManifestResponse -ModuleName KilnReleases -Times 3 -Exactly
+    }
+
+    It 'Uses the stable GitHub backup when the primary fails' {
+        $global:KilnManifestFixtures['https://frostdev.io/kiln/updates/stable/latest.json'] = @{
+            Status = 'Failed'; Error = 'Network failure'
+        }
+        $global:KilnManifestFixtures['https://github.com/Kiln-Team/kiln/releases/latest/download/latest.json'] = @{
+            Status = 'OK'; Manifest = @{ version = '1.0.0'; kiln = @{ channel = 'stable' } }
+        }
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' | Should -BeExactly '1.0.0'
+    }
+
+    It 'Uses the dev GitHub backup when the primary fails' {
+        $global:KilnManifestFixtures['https://frostdev.io/kiln/updates/dev/latest.json'] = @{
+            Status = 'Failed'; Error = 'Network failure'
+        }
+        $global:KilnManifestFixtures['https://github.com/Kiln-Team/kiln/releases/download/updates-dev/latest.json'] = @{
+            Status = 'OK'; Manifest = @{ version = '0.2.0-dev.33.44'; kiln = @{ channel = 'dev' } }
+        }
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' | Should -BeExactly '0.2.0-dev.33.44'
+    }
+
+    It 'Does not fall back to dev on an inconclusive stable lookup' {
+        $global:KilnManifestFixtures['https://frostdev.io/kiln/updates/stable/latest.json'] = @{
+            Status = 'Failed'; Error = 'Network failure'
+        }
+        { Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' } | Should -Throw -ExpectedMessage '*Could not resolve Kiln stable channel*'
+        Should -Invoke Get-KilnManifestResponse -ModuleName KilnReleases -Times 2 -Exactly
+    }
+
+    It 'Rejects a beta manifest returned by the public source' {
+        $global:KilnManifestFixtures['https://frostdev.io/kiln/updates/dev/latest.json'] = @{
+            Status = 'OK'; Manifest = @{ version = '1.0.1+beta.1'; kiln = @{ channel = 'beta' } }
+        }
+        { Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' } | Should -Throw -ExpectedMessage '*Invalid version or channel*'
+    }
+
+    It 'Rejects malformed manifest content' {
+        $global:KilnManifestFixtures['https://frostdev.io/kiln/updates/stable/latest.json'] = @{
+            Status = 'OK'; Manifest = 'not-json'
+        }
+        { Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' } | Should -Throw -ExpectedMessage '*Invalid version or channel*'
+    }
+
+    It 'Reports absence of all public manifests' {
+        { Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' } | Should -Throw -ExpectedMessage '*No public Kiln release manifest found*'
+    }
+}
+
