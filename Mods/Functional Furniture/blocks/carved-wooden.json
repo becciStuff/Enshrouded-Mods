@@ -1,12 +1,17 @@
-﻿{
+{
   "$schema": "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
   "format": 1,
   "containers": {
     "large-carved-cabinet": {
       "name": "Large Carved Wooden Cabinet (Functional)",
       "description": "A carved wooden cabinet providing practical household storage.",
-      "tweak": { "rarity": "Rare", "generateRarity": false },
-      "visual": { "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden_Large" },
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden_Large"
+      },
       "tweakPlaced": {
         "UpgradeStorage.enchantConfig.recipeReference": "399dfdce-283f-51ef-bbe9-e2e83acbd6ed",
         "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "9a0dda00-bd5e-5946-8a5f-ae5115898437",
@@ -17,7 +22,9 @@
       "craftingStock": false,
       "areaDeposit": false,
       "windowTitle": "Large Carved Wooden Cabinet",
-      "lid": { "moves": false },
+      "lid": {
+        "moves": false
+      },
       "recipe": {
         "station": "furniture-workbench",
         "menuKey": "large-carved-cabinet",
@@ -33,13 +40,20 @@
     "large-carved-cabinet-magical": {
       "name": "Large Carved Wooden Cabinet (Magical)",
       "description": "An enchanted wooden cabinet that makes its stored materials available for crafting.",
-      "tweak": { "rarity": "Epic", "generateRarity": false },
-      "visual": { "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden_Large" },
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden_Large"
+      },
       "slots": 48,
       "craftingStock": true,
       "areaDeposit": true,
       "windowTitle": "Large Carved Wooden Cabinet (Magical)",
-      "lid": { "moves": false },
+      "lid": {
+        "moves": false
+      },
       "recipe": {
         "station": "furniture-workbench",
         "menuKey": "large-carved-cabinet-magical",
@@ -51,23 +65,23 @@
         }
       }
     },
-
     "carved-cabinet": {
       "name": "Carved Wooden Cabinet (Functional)",
       "description": "A carved wooden cabinet providing practical household storage.",
-      "tweak": { "rarity": "Rare", "generateRarity": false },
-      "visual": { "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden" },
-      "tweakPlaced": {
-        "UpgradeStorage.enchantConfig.recipeReference": "c636282e-d5e5-55ca-80af-bd9f1855f190",
-        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "75880753-3880-5f6f-af9e-9c9bf665abfe",
-        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
-        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden"
       },
       "slots": 24,
       "craftingStock": false,
       "areaDeposit": false,
       "windowTitle": "Carved Wooden Cabinet",
-      "lid": { "moves": false },
+      "lid": {
+        "moves": false
+      },
       "recipe": {
         "station": "furniture-workbench",
         "menuKey": "carved-cabinet",
@@ -77,19 +91,31 @@
           "Material_T1_Wood_Logs": 3,
           "Material_T1_Nails": 1
         }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "c636282e-d5e5-55ca-80af-bd9f1855f190",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.carved-cabinet-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
       }
     },
-
     "carved-cabinet-magical": {
       "name": "Carved Wooden Cabinet (Magical)",
       "description": "An enchanted wooden cabinet that makes its stored materials available for crafting.",
-      "tweak": { "rarity": "Epic", "generateRarity": false },
-      "visual": { "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden" },
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden"
+      },
       "slots": 24,
       "craftingStock": true,
       "areaDeposit": true,
       "windowTitle": "Carved Wooden Cabinet (Magical)",
-      "lid": { "moves": false },
+      "lid": {
+        "moves": false
+      },
       "recipe": {
         "station": "furniture-workbench",
         "menuKey": "carved-cabinet-magical",
