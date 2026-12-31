@@ -106,3 +106,51 @@ Describe 'Updater configuration display' {
         $FinalHash | Should -BeExactly $OriginalHash
     }
 }
+
+Describe 'Release channel command-line settings' {
+    BeforeEach {
+        $Environment = Initialize-UpdaterTestConfiguration -TestDrive $TestDrive
+        Mock Get-Command { return } -ParameterFilter { $Name -in @('dotnet','gh','code') }
+        Mock Clear-Host {}
+    }
+
+    It 'Persists a channel selection and preserves the original in a backup' {
+        $OriginalHash = (Get-FileHash -LiteralPath $Environment.ConfigPath).Hash
+        & $UpdaterPath -ConfigPath $Environment.ConfigPath -SetReleaseChannel Beta 6>&1 | Out-Null
+        $Saved = Get-Content -LiteralPath $Environment.ConfigPath -Raw | ConvertFrom-Json
+        $Saved.releaseDiscovery.channel | Should -BeExactly 'beta'
+        $Backup = @(Get-ChildItem -LiteralPath (Split-Path -Parent $Environment.ConfigPath) -Filter '*.backup')
+        $Backup.Count | Should -Be 1
+        (Get-FileHash -LiteralPath $Backup[0].FullName).Hash | Should -BeExactly $OriginalHash
+        $Output = & $UpdaterPath -ConfigPath $Environment.ConfigPath -ViewConfiguration 6>&1 | Out-String
+        $Output | Should -Match 'Release channel: beta'
+    }
+
+    It 'Does not rewrite configuration when selecting the existing default' {
+        $OriginalHash = (Get-FileHash -LiteralPath $Environment.ConfigPath).Hash
+        & $UpdaterPath -ConfigPath $Environment.ConfigPath -SetReleaseChannel Release 6>&1 | Out-Null
+        (Get-FileHash -LiteralPath $Environment.ConfigPath).Hash | Should -BeExactly $OriginalHash
+    }
+
+    It 'Rejects conflicting persistent and temporary channel parameters' {
+        { & $UpdaterPath -ConfigPath $Environment.ConfigPath -SetReleaseChannel Beta -ReleaseChannel Stable } | Should -Throw -ExpectedMessage '*standalone operating mode*'
+    }
+
+    It 'Rejects persistent selection combined with update' {
+        { & $UpdaterPath -ConfigPath $Environment.ConfigPath -SetReleaseChannel Beta -Update } | Should -Throw -ExpectedMessage '*standalone operating mode*'
+    }
+
+    It 'Rejects temporary selection without a check or update mode' {
+        { & $UpdaterPath -ConfigPath $Environment.ConfigPath -ReleaseChannel Beta } | Should -Throw -ExpectedMessage '*requires CheckOnly or Update*'
+    }
+
+    It 'Rejects an invalid channel value' {
+        { & $UpdaterPath -ConfigPath $Environment.ConfigPath -SetReleaseChannel Invalid } | Should -Throw
+    }
+
+    It 'Does not persist a temporary override when a check cannot proceed' {
+        $OriginalHash = (Get-FileHash -LiteralPath $Environment.ConfigPath).Hash
+        { & $UpdaterPath -ConfigPath $Environment.ConfigPath -CheckOnly -ReleaseChannel Beta } | Should -Throw -ExpectedMessage '*Required command not found*'
+        (Get-FileHash -LiteralPath $Environment.ConfigPath).Hash | Should -BeExactly $OriginalHash
+    }
+}
