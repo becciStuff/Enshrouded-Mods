@@ -92,6 +92,21 @@ foreach ($key in $containers.Keys | Sort-Object) {
         'UpgradeStorage.increaseSizeConfig.recipeReference' = $zero
         'UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate' = $zero
     }
+    # Explicit enlargement recipes are optional; validate the target and derive its references.
+    $enlargeKey = "$key-enlarge"
+    if ($recipes.ContainsKey($enlargeKey)) {
+        $enlarge = $recipes[$enlargeKey].Block
+        $targetKey = [string]$enlarge.output
+        if (-not $containers.ContainsKey($targetKey) -or $enlarge.station -ne '0xfd28ca06' -or $enlarge.identity -or $enlarge.was) {
+            throw "Invalid enlargement recipe: $enlargeKey"
+        }
+        $target = $containers[$targetKey].Block
+        if ($target.was -or $target.slots -le $block.slots -or $target.visual.like -ne $block.visual.like -or $target.craftingStock -ne $block.craftingStock) {
+            throw "Invalid enlargement target: $targetKey"
+        }
+        $expected['UpgradeStorage.increaseSizeConfig.recipeReference'] = Get-BlockGuid 'recipe' "recipes/$enlargeKey"
+        $expected['UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate'] = "$modId.$targetKey.prop"
+    }
     if ($null -eq $block.tweakPlaced) {
         $block | Add-Member -NotePropertyName tweakPlaced -NotePropertyValue ([pscustomobject]@{}) -Force
     }
