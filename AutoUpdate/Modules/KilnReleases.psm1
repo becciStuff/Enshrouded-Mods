@@ -13,40 +13,82 @@ function Invoke-KilnGitHubCommand {
     return $Output
 }
 
+function Get-KilnManifestResponse {
+    param([Parameter(Mandatory)][string]$Uri)
+
+    try {
+        $Manifest = Invoke-RestMethod -Uri $Uri -TimeoutSec 30 -ErrorAction Stop
+        return [PSCustomObject]@{ Status = 'OK'; Manifest = $Manifest; Error = $null }
+    }
+    catch {
+        if ($_.Exception.Response -and [int]$_.Exception.Response.StatusCode -eq 404) {
+            return [PSCustomObject]@{ Status = 'NotFound'; Manifest = $null; Error = $null }
+        }
+        return [PSCustomObject]@{ Status = 'Failed'; Manifest = $null; Error = $_.Exception.Message }
+    }
+}
+
+function Get-KilnChannelVersion {
+    param(
+        [Parameter(Mandatory)][ValidateSet('stable','dev')][string]$Channel,
+        [Parameter(Mandatory)][string]$Repository
+    )
+
+    $Primary = "https://frostdev.io/kiln/updates/$Channel/latest.json"
+    if ($Channel -eq 'stable') {
+        $Backup = "https://github.com/$Repository/releases/latest/download/latest.json"
+        $Pattern = '^\d+\.\d+\.\d+$'
+    }
+    else {
+        $Backup = "https://github.com/$Repository/releases/download/updates-dev/latest.json"
+        $Pattern = '^\d+\.\d+\.\d+(-dev\.\d+(\.\d+)*)?$'
+    }
+
+    $Missing = 0
+    $Failures = @()
+    foreach ($Uri in @($Primary, $Backup)) {
+        $Response = Get-KilnManifestResponse -Uri $Uri
+        if ($Response.Status -eq 'NotFound') {
+            $Missing++
+            continue
+        }
+        if ($Response.Status -ne 'OK') {
+            $Failures += ('{0}: {1}' -f $Uri, $Response.Error)
+            continue
+        }
+
+        $Manifest = $Response.Manifest
+        if ($Manifest.version -is [string] -and
+            $Manifest.version -cmatch $Pattern -and
+            $Manifest.kiln.channel -ceq $Channel) {
+            return $Manifest.version
+        }
+        $Failures += ('{0}: Invalid version or channel in manifest.' -f $Uri)
+    }
+
+    if ($Missing -eq 2) {
+        return $null
+    }
+    throw "Could not resolve Kiln $Channel channel: $($Failures -join '; ')"
+}
+
 function Get-KilnLatestRelease {
     param(
         [Parameter(Mandatory)]
         [string]$Repository
     )
 
-    $ReleaseJson = Invoke-KilnGitHubCommand -Arguments @(
-        'release',
-        'list',
-        '-R', $Repository,
-        '--limit', '30',
-        '--json', 'tagName,isDraft,isPrerelease,publishedAt'
-    )
-
-    try {
-        $Releases = @((($ReleaseJson -join [Environment]::NewLine) | ConvertFrom-Json -ErrorAction Stop))
-    }
-    catch {
-        throw "Could not parse Kiln release information: $_"
+    $Version = Get-KilnChannelVersion -Channel stable -Repository $Repository
+    if ($Version) {
+        return $Version
     }
 
-    $Latest = $Releases |
-    Where-Object {
-        -not $_.isDraft -and
-        $_.tagName -match '^v?\d+\.\d+\.\d+'
-    } |
-    Sort-Object publishedAt -Descending |
-    Select-Object -First 1
-
-    if (-not $Latest) {
-        throw 'No suitable Kiln release found.'
+    $Version = Get-KilnChannelVersion -Channel dev -Repository $Repository
+    if ($Version) {
+        return $Version
     }
 
-    return ($Latest.tagName -replace '^v', '')
+    throw 'No public Kiln release manifest found.'
 }
 
 function Get-KilnVsCodeReleaseAsset {
