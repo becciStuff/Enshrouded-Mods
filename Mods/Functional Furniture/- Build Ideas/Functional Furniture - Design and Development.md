@@ -97,7 +97,7 @@ The 33.41 release notes document removal of incompatible starter animations when
 ### Other open technical questions
 
 - Can furniture-specific interaction points and bounds be defined?
-- Can storage be restricted to particular item categories?
+- Can storage be restricted to particular item categories? Deferred pending KilnBot clarification; see Section 5.
 - Can an existing placed container be upgraded without losing its inventory? Verified for the cabinet in 0.1.3 single-player testing; multiplayer remains open.
 - Can magical crafting access and quick-stack behaviour be configured independently?
 - Can stored contents drive visible model changes, and how would these changes synchronise in multiplayer?
@@ -121,7 +121,17 @@ The following is an exploratory list. Only the large cabinet's 48-slot capacity 
 | Bedside cabinet | Small personal inventory | TBD |
 | Decorative shelves | Display and specialised storage | TBD |
 
-Storage capacity should reflect furniture size and progression. The intended uses above do not necessarily imply enforced item restrictions; whether such restrictions are possible or desirable remains undecided.
+Storage capacity should reflect furniture size and progression. The intended uses above do not currently imply enforced item restrictions.
+
+### Specialised storage restrictions — incomplete / deferred
+
+Desired feature: restrict placed furniture to appropriate item categories or specific item IDs (for example, bookcases accepting books and scrolls, and potion cabinets accepting potions).
+
+Investigation on 31 December 2026 using the installed Kiln 33.45 SDK confirmed that `StorageFilter` supports categories, item IDs and catalogue-based predicates, with native inventory transaction filtering for player storage. No supported way to attach this filter to placed furniture containers has been established. Catalogue inspection did not identify an applicable inventory filter field.
+
+Becci has asked KilnBot whether placed containers can use these filters, ideally through JSON, or whether a new Kiln feature is needed. Await clarification before implementing restrictions. When resumed, verify manual transfers, quick-stack and area deposit where applicable, including safe rejection of unsuitable items.
+
+This feature is not a blocker for expanding general-purpose functional furniture. No filtering workaround has been approved or implemented.
 
 ## 6. Magical furniture and enchanting
 
@@ -228,7 +238,7 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 - [ ] Select the next furniture types after the cabinet works reliably.
 - [ ] Balance recipes, capacities and progression.
-- [ ] Investigate specialised storage without committing to restrictions prematurely.
+- [ ] Investigate specialised storage without committing to restrictions prematurely. (Deferred pending KilnBot clarification; see Section 5. Does not block furniture expansion.)
 
 ### Phase 4 — Magical upgrades
 
