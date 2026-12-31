@@ -2,7 +2,7 @@
 
 **Game:** Enshrouded  
 **Modding framework:** Kiln  
-**Status:** Development version 0.1.16; three furniture types, automatic functional recipe discovery and native enchanting verified in single-player; enchanting reference generation and deployment integration verified on existing furniture. A new furniture type in one deployment remains to be tested. Magical pricing, progression and multiplayer remain outstanding.
+**Status:** Development version 0.1.17; four furniture types, automatic functional recipe discovery, native enchanting and single-deployment reference automation verified in single-player. Magical pricing, progression and multiplayer remain outstanding.
 
 ## 1. Purpose
 
@@ -409,7 +409,7 @@ Proposed implementation: use native named template references and calculate reci
 - Generated JSON inspected: original enchant recipe GUID, named magical template and both zero enlargement references confirmed.
 - User confirmed all seven in-game checks: Enchant appears, Enlarge absent, appearance preserved, contents retained, 24 slots retained, magical crafting access works, and magical cabinet has neither upgrade button.
 - `45768fe`: two-space JSON formatting with serialized-data round-trip validation; user confirmed successful formatting in PowerShell 5.1. `61ed2fe`: tested project version and generated JSON committed and pushed.
-- Remaining automation acceptance: add a fourth furniture type without manually supplied enchanting references and verify it in one deployment, including regression of existing furniture. Conflict and missing-pair failure paths remain untested. Direct packaging uses committed generated JSON; it does not invoke the deployment preparation hook.
+- **0.1.17 single-deployment acceptance passed:** Crude Wooden Cabinet (`Prop_Decoration_T0_Cabinet_Roughwood`, `0x24e63adb`), 16 slots, added via `f801a1a` and `ea6022e` with no manual enchanting references. Preparation validated all four types and generated recipe GUID `4e8600c9-5dd1-5356-b799-dcd18bf5ea71`. One hot-reload deployment succeeded in 5.2 seconds. User reported all 14 checks passed: both menu entries, original cabinet + 5 logs + 10 string, appearance/placement/collision, 16 slots, ordinary crafting exclusion, Enchant present, Enlarge absent, consumption of 3 shroud particles + 1 alchemical base, preserved appearance and contents, magical capacity and crafting access, no magical upgrade buttons, existing three types functional. Capacity and magical costs remain provisional. Generated JSON and version awaiting local commit. Conflict and missing-pair failure paths remain untested. Direct packaging uses committed generated JSON; it does not invoke the deployment preparation hook.
 
 Magical pricing requirement: match the vanilla magical chest upgrade cost for equivalent storage capacity in both crafting and in-place enchanting. Investigate deriving this automatically. Capacities without exact equivalents require an agreed rule. Existing costs remain provisional; magical pricing has not been changed by the automation work.
 
@@ -448,7 +448,7 @@ Agreed prerequisite: establish the furniture construction process using the exis
 - [x] Establish modular JSON architecture before catalogue expansion (0.1.5; cross-file references, nine single-player checks and twelve existing identities verified; Section 6B).
 - [ ] Investigate and implement configurable costs and an option to omit the decorative ingredient; keep magical crafting and enchanting material costs consistent. Configuration mechanism and final balance remain undecided.
 - [x] Remove per-furniture hard-coded functional recipe mappings from `FunctionalFurnitureMod.cs`. Automatic discovery verified with two existing types, startup, live configuration, hot reload and a third JSON-only furniture type (Sections 6C–6D). Missing/ambiguous recipe handling remains untested.
-- [ ] Automate native enchanting references before wider furniture expansion (Section 6D). Named template references and deterministic recipe derivation identified (Section 6D); verify identities, review deployment/packaging integration, implement and test one new furniture type and existing furniture regression.
+- [x] Automate native enchanting references before wider furniture expansion (Section 6D). Existing identities validated, preparation integrated, named references verified in 0.1.16, new furniture and existing regression passed in one deployment in 0.1.17.
 - [ ] Investigate whether Kiln can inherit or reproduce the original decorative furniture recipe's unlock conditions for its functional and magical conversion recipes. Avoid showing conversion recipes before the original furniture is unlocked, where supported. Verify that disabling the decorative ingredient through configuration does not bypass vanilla progression; preserve equivalent unlock requirements independently of ingredient costs. Leave vanilla recipes unchanged.
 - [x] Verify the construction process and existing storage behaviour in single-player (all ten 0.1.4 tests passed; multiplayer remains outstanding).
 
