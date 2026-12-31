@@ -197,7 +197,7 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 - [ ] Preserve existing configuration files without rewriting them merely to apply defaults. Persist explicit channel changes using existing safe configuration-saving mechanisms.
 - [ ] Display selected channel in main menu and configuration view; use option 7 for channel management. Keep explicit specific-version checks available.
 - [ ] Normalise beta manifest identifiers to tag/download identifiers; handle final release offers on the beta channel according to documented semantics. Prevent unintended channel switches or downgrades.
-- [ ] Keep beta installation blocked until component distribution is verified in Stage 3. Add targeted regression coverage for configuration defaults, partial overrides, invalid settings, selection and persistence, channel routing and update safeguards; run full suite and live read-only checks.
+- [ ] Keep beta installation blocked; installation support is explicitly deferred under section 12. Add targeted regression coverage for configuration defaults, partial overrides, invalid settings, selection and persistence, channel routing and update safeguards; run full suite and live read-only checks.
 - [ ] Stage 3: make GitHub repository, NuGet feed and SDK download URL patterns configurable separately from release discovery; verify component availability before mutation.
 
 **Stage 2 implementation checkpoint:** configuration defaults/validation `3c9e433`, channel discovery `28dc5cd`, menu and beta installation block `f82138a`, targeted tests `cd315fe`. Expected targeted 20 and full 134 tests; pending local verification. URL overrides are editable in JSON; menu option 7 selects channel. Numeric comparison, downgrade/channel-switch safeguards, explicit tag-pattern fallback, persistence workflow regression and live checks remain outstanding. Do not attempt installations until safeguards and distribution verification are complete.
@@ -218,7 +218,12 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 
 **Explicit tag discovery verified:** configuration `ffaa39b`, discovery `9f3ab99`, integration `d5c9bdd`, tests `fa6bae2`, PowerShell 5.1 JSON array correction `571c342`. Optional `releaseDiscovery.method` defaults to `manifest`; explicit `tags` uses configurable `tagPatterns.stable`, `.dev`, `.beta`, paginated GitHub releases and numeric ordering, excludes drafts and enforces version-family boundaries independently of regex. Release prefers stable then dev; explicit beta tags select beta builds only (unlike beta manifests which can offer final builds). Becci verified 52/52 targeted tests (404 ms), 178/178 full regression tests (19 files, 5.71 seconds), and live production-module GitHub queries returning release `0.2.0-dev.33.44` and beta `1.0.1-beta.1`. No configuration changes or installations required for the live module checks. Next: Stage 3 distribution settings and component availability verification; beta installation remains blocked.
 
-**Stage 3 checkpoint:** distribution configuration and integration through `302ca47` verified by Becci (57/57 targeted, 183/183 full regression, 5.84 seconds). Live HEAD checks returned HTTP 200 for beta `1.0.1-beta.1` hosted kiln.exe, all four SDK packages and feed, and public `0.2.0-dev.33.44` hosted kiln.exe, templates and feed. Hosted CLI configuration `6c5b14b` and installation changes `3dca8ed` passed 183/183 existing regression tests (19 files, 5.98 seconds). Actual download, executable version, template installation and rollback remain unverified; beta installation remains blocked. Next: isolated live CLI installation and verification before enabling beta updates. Template recovery remains version-only; cryptographic integrity verification is not implemented.
+**Stage 3 checkpoint:** distribution configuration and integration through `302ca47` verified by Becci (57/57 targeted, 183/183 full regression, 5.84 seconds). Live HEAD checks returned HTTP 200 for beta `1.0.1-beta.1` hosted kiln.exe, all four SDK packages and feed, and public `0.2.0-dev.33.44` hosted kiln.exe, templates and feed. Hosted CLI configuration `6c5b14b` and installation changes `3dca8ed` passed 183/183 existing regression tests (19 files, 5.98 seconds). Actual download, executable version, template installation and rollback remain unverified; beta installation remains blocked. Next: controlled public Release installation verification; Beta installation is deferred under section 12. Template recovery remains version-only; cryptographic integrity verification is not implemented.
+
+**Agreed scope adjustment (31 December 2026):** Becci explicitly paused Beta installation work to finish the public Release path and return to the refactoring MVP. Preserve Beta discovery, configuration, check-only support and the existing installation guard. Live temporary downloads of both executables succeeded: public `0.2.0-dev.33.44` reports `kiln 0.2.0-dev.33.44`; Beta `1.0.1-beta.1` reports `kiln 1.0.1`; both exit 0. Exact Beta identity cannot be established from that output alone. Do not weaken version verification or remove the guard.
+
+- [ ] Verify the public Release CLI and template download/install path with controlled execution, observing section 11.4 safety boundaries before any mutating test.
+- [ ] Record public Release verification and remaining limitations, then close the Release scope of 11.2a and resume 11.3. Deferred Beta installation is not a prerequisite.
 
 ### 11.3 Extract component and project updates
 
@@ -268,6 +273,15 @@ Do not start these unless Becci explicitly changes the MVP scope or a specific t
 - Unrelated updater features or defects.
 
 These may be worthwhile later. They must not delay completion of the agreed MVP.
+
+### Agreed follow-up — Beta installation (incomplete, deferred)
+
+- [ ] Establish whether Kiln provides an official receipt, manifest or checksum for identifying exact installed standalone Beta builds.
+- [ ] If necessary, design hash-bound distribution-version metadata and include it in backup/restoration; do not assume the reported base version uniquely identifies a Beta.
+- [ ] Verify Beta CLI and template installation, exact version identification, subsequent update decisions, intentional channel switches and recovery.
+- [ ] Remove the Beta installation guard only after these requirements are satisfied.
+
+Existing Beta discovery and read-only checks remain supported. Hosted Beta endpoints and temporary executable execution were verified, but installation was not. This follow-up must not delay public Release verification or the remaining refactoring MVP.
 
 ### Agreed follow-up — VS Code extension update detection
 
