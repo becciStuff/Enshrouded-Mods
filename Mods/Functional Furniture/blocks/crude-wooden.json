@@ -28,6 +28,12 @@
           "Material_T1_Wood_Logs": 5,
           "Material_T1_String": 10
         }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "4e8600c9-5dd1-5356-b799-dcd18bf5ea71",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
       }
     },
     "crude-wooden-cabinet-magical": {
