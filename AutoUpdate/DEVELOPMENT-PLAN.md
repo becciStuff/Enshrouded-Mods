@@ -214,6 +214,8 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 
 **Transition safety checkpoint:** `e7f2ed9` classifies transitions, `d019769` adds pre-mutation authorisation prompts and operation-only `-AllowDowngrade` / `-AllowChannelSwitch` switches, `eed378f` adds 11 classification tests. Becci verified 45/45 targeted (347 ms) and 166/166 full regression tests (18 files, 5.24 seconds). Intentional downgrades and beta/public switches are supported by explicit consent, subject to distribution support. Actual authorisation/cancellation workflow tests and safe execution boundaries remain outstanding; beta installation remains blocked. No installation attempted.
 
+**Authorisation workflow verification:** Live read-only checks confirmed downgrade warnings for 33.42 to 33.39 and channel-switch warnings for 33.42 to 1.0.1-beta.1 across CLI, templates and BecciSigns. Isolated workflow tests (`ea4b7d9`, mock correction `0119789`) passed 5/5 in 477 ms; full regression passed 171/171 across 19 files in 5.54 seconds on PowerShell 5.1 / Pester 6.3.0. Cancellation and independent permissions verified through the pre-mutation feed boundary. Actual installation and rollback remain untested. Next: explicitly selected configurable tag-pattern fallback, then distribution support.
+
 ### 11.3 Extract component and project updates
 
 - [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
