@@ -417,7 +417,7 @@ Use vanilla chest construction and enchanting recipes as the pricing baseline fo
 
 - By default, craft the original decorative furniture first, then convert it at the Furniture Workbench using the full ordinary vanilla chest construction materials for the assigned capacity. The original furniture supplies the appearance; the chest materials pay for storage functionality.
 - Retain `RequireOriginalFurniture`, proposed default ON under this revised approach. OFF omits only the decorative ingredient, not the equivalent chest materials.
-- Retain `ConversionCostPercentage` at 100% by default, applied to equivalent ordinary chest materials rather than the original decorative recipe. Preserve existing rounding behaviour and optional original-item quantity of one.
+- Remove `ConversionCostPercentage` and do not introduce upgrade cost percentages (agreed 1 January 2027). Copy exact equivalent vanilla ingredient quantities and categories; retain only the optional original decorative item (quantity one).
 - Magical crafting consumes one functional furniture item plus the equivalent vanilla enchanting materials. Native in-place enchanting uses the same magical materials without a separate furniture input.
 - All furniture should start at 24 slots, with native enlargement through equivalent vanilla capacity tiers. Ordinary and magical enlargement preserve appearance and contents; enchanting preserves capacity. Clear enlargement references only at the terminal implemented tier. This supersedes the earlier fixed-capacity decision.
 - Match standard vanilla capacity tiers and their respective ordinary and magical enlargement recipes. Do not interpolate enchanting prices or silently select a different tier.
@@ -465,6 +465,10 @@ Implementation commits: `62924fa` (preparation automation) and `64d7cc2` (magica
 - [x] Existing ordinary enlargement and enchanting still work.
 
 Both native upgrade routes are now verified for the small carved cabinet. Generated JSON and project version await local commit. Wider rollout, further tiers, revised starting capacities, chest-equivalent construction and enchant pricing, automatic pricing derivation and multiplayer remain outstanding. Do not reduce existing capacities without migration safety checks.
+
+### Pricing configuration simplification (1 January 2027)
+
+Agreed: remove the conversion percentage setting; no upgrade percentage settings. Retain `RequireOriginalFurniture` (default true). First isolate the removal from chest-equivalent pricing: current functional recipes copy exact original decorative recipe ingredient stacks, with the optional original item. Chest-equivalent pricing remains the next implementation task. Existing configuration-file compatibility, build and in-game checks remain to be verified.
 
 ## 7. Furniture that visibly reflects its contents
 
