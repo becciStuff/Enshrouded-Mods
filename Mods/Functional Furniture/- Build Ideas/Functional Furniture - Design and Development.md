@@ -97,7 +97,7 @@ The 33.41 release notes document removal of incompatible starter animations when
 ### Other open technical questions
 
 - Can furniture-specific interaction points and bounds be defined?
-- Can storage be restricted to particular item categories? Deferred pending KilnBot clarification; see Section 5.
+- Can storage be restricted to particular item categories? Deferred until stable Kiln 1.0 and migration testing; see Section 5.
 - Can an existing placed container be upgraded without losing its inventory? Verified for the cabinet in 0.1.3 single-player testing; multiplayer remains open.
 - Can magical crafting access and quick-stack behaviour be configured independently?
 - Can stored contents drive visible model changes, and how would these changes synchronise in multiplayer?
@@ -129,7 +129,7 @@ Desired feature: restrict placed furniture to appropriate item categories or spe
 
 Investigation on 31 December 2026 using the installed Kiln 33.45 SDK confirmed that `StorageFilter` supports categories, item IDs and catalogue-based predicates, with native inventory transaction filtering for player storage. No supported way to attach this filter to placed furniture containers has been established. Catalogue inspection did not identify an applicable inventory filter field.
 
-Becci has asked KilnBot whether placed containers can use these filters, ideally through JSON, or whether a new Kiln feature is needed. Await clarification before implementing restrictions. When resumed, verify manual transfers, quick-stack and area deposit where applicable, including safe rejection of unsuitable items.
+KilnBot confirmed that container blocks support `accepts` in JSON from Kiln 1.0 (reported beta 1.0.2-beta.1). Examples: `{ "where": { "equipSlot": "ring" } }`, `"game:consumable_potion_*"`, and `{ "where": { "equipSlot": "spell" } }`. Lists are supported; books require explicit item IDs. KilnBot reports filtering covers dragging, swaps, move all, quick-stack and area deposits; without the mod, containers accept anything. This is not yet tested by us. Becci decided to remain on 33.x until 1.0 is stable; no beta dependency. Back up worlds and verify migration and handling of existing nonmatching contents before enabling restrictions. When resumed, verify manual transfers, quick-stack and area deposit where applicable, including safe rejection of unsuitable items.
 
 This feature is not a blocker for expanding general-purpose functional furniture. No filtering workaround has been approved or implemented.
 
@@ -236,9 +236,16 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 ### Phase 3 — Expand furniture range
 
+Agreed prerequisite: establish the furniture construction process using the existing cabinet before expanding the catalogue.
+
+- [ ] Create a dedicated Furniture Workbench using the existing Decorative Bench model and the proven BecciSigns workshop approach. Carpenter crafts the bench; custom model deferred. Verify recipe, crafting, placement, interaction and menu before changing cabinet recipes.
+- [ ] Move functional and magical crafting recipes to the Furniture Workbench; organise menu categories and preserve native in-place enchanting and existing identities.
+- [ ] Implement decorative-to-functional conversion requiring the original decorative item plus additional materials by default. Investigate configurable costs and an option to omit the decorative ingredient; keep magical crafting and enchanting material costs consistent. Exact costs and configuration mechanism remain undecided.
+- [ ] Verify the construction process and existing storage behaviour before catalogue expansion.
+
 - [ ] Select the next furniture types after the cabinet works reliably.
 - [ ] Balance recipes, capacities and progression.
-- [ ] Investigate specialised storage without committing to restrictions prematurely. (Deferred pending KilnBot clarification; see Section 5. Does not block furniture expansion.)
+- [ ] Investigate specialised storage without committing to restrictions prematurely. (Deferred until stable Kiln 1.0 and migration testing; see Section 5. Does not block furniture expansion.)
 
 ### Phase 4 — Magical upgrades
 
