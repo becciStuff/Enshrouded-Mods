@@ -40,7 +40,7 @@ public sealed class FunctionalFurnitureMod : Mod
             DiscoverFurniture();
 
             ApplyFurnitureCosts(config.Value);
-            ApplyCabinetEnchantCosts();
+            ApplyCabinetUpgradeCosts();
         });
 
         config.Changed += e =>
@@ -188,9 +188,9 @@ public sealed class FunctionalFurnitureMod : Mod
             $"{furnitureRecipes.Count} functional recipes.");
     }
 
-    // Isolated enchanting prototype: identify our registered recipes
+    // Isolated upgrade pricing prototype: identify our registered recipes
     // by their output and route, not by hardcoded material quantities.
-    private void ApplyCabinetEnchantCosts()
+    private void ApplyCabinetUpgradeCosts()
     {
         if (!Capabilities.Is("content.new"))
             return;
@@ -219,6 +219,13 @@ public sealed class FunctionalFurnitureMod : Mod
             else if (output == ModId + ".carved-cabinet-32-magical" &&
                 definition.Id == 0xf1449909u)
                 reference = "Prop_Storage_Enchant_to_32_T2";
+            else if (output == ModId + ".carved-cabinet-32" &&
+                definition.Id == 0x95977b78u)
+                reference = "Prop_Storage_Upgrade_to_32_T2";
+            else if (output == ModId + ".carved-cabinet-32-magical" &&
+                definition.Id == BlockIds.Fnv(BlockIds.Derive(
+                    ModId, "recipe", "recipes/carved-cabinet-magical-enlarge")))
+                reference = "Prop_Storage_Upgrade_to_32_T2_Magic";
             else
                 continue;
 
@@ -226,7 +233,7 @@ public sealed class FunctionalFurnitureMod : Mod
             var target = Content.Recipes.Get(definition.Id);
             if (source == null || target == null)
             {
-                Log.Warn($"{definition.Name}: enchant pricing lookup failed.");
+                Log.Warn($"{definition.Name}: upgrade pricing lookup failed.");
                 continue;
             }
 
@@ -237,7 +244,7 @@ public sealed class FunctionalFurnitureMod : Mod
 
             if (ingredients.Count == 0)
             {
-                Log.Warn($"{definition.Name}: empty enchant pricing reference.");
+                Log.Warn($"{definition.Name}: empty upgrade pricing reference.");
                 continue;
             }
 
@@ -245,7 +252,7 @@ public sealed class FunctionalFurnitureMod : Mod
                 ingredients.Insert(0, RecipeStack.Of(ModId + ".carved-cabinet", 1));
 
             target.SetInputs(ingredients);
-            Log.Info($"{definition.Name}: enchant pricing copied from {reference}.");
+            Log.Info($"{definition.Name}: upgrade pricing copied from {reference}.");
         }
     }
 
