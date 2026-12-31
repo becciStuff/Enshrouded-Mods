@@ -1,11 +1,25 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Text.Json;
 using Kiln;
 
 namespace FunctionalFurniture;
 
 public sealed class FunctionalFurnitureMod : Mod
 {
+    private const string ModId = "becci-functional-furniture";
+
+    private const string FurnitureWorkbench =
+        ModId + ".furniture-workbench";
+
+    private sealed record FurnitureRecipe(
+        string Name,
+        string OriginalItem,
+        uint OriginalRecipeId,
+        uint FunctionalRecipeId);
+
+    private readonly List<FurnitureRecipe> furnitureRecipes = new();
+
     public override void OnLoad()
     {
         var config = Config.Register<FurnitureConfig>(
@@ -22,6 +36,9 @@ public sealed class FunctionalFurnitureMod : Mod
         Content.OnReady(_ =>
         {
             Log.Info("Applying initial furniture configuration.");
+
+            DiscoverFurniture();
+
             ApplyFurnitureCosts(config.Value);
         });
 
@@ -36,26 +53,211 @@ public sealed class FunctionalFurnitureMod : Mod
         };
     }
 
+    private void DiscoverFurniture()
+    {
+        furnitureRecipes.Clear();
+
+        if (!Capabilities.Is("content.new"))
+        {
+            Log.Warn("Furniture discovery: content.new unavailable.");
+            return;
+        }
+
+        Log.Info("Starting automatic furniture discovery.");
+
+        var items = new Dictionary<string, string>();
+        var recipes = new List<(uint Id, string Name, string Json)>();
+        var customRecipeIds = new HashSet<uint>();
+
+        // Collect registered item and recipe definitions.
+        foreach (var definition in NewContent.Definitions())
+        {
+            if (definition.Kind == ContentKind.Recipes)
+                customRecipeIds.Add(definition.Id);
+
+            if (definition.Mod != ModId ||
+                definition.State != "registered")
+                continue;
+
+            var definitionJson = definition.DefinitionJson;
+
+            if (string.IsNullOrWhiteSpace(definitionJson))
+            {
+                Log.Warn(
+                    $"Missing definition JSON: {definition.Name}");
+
+                continue;
+            }
+
+            if (definition.Kind == ContentKind.Items)
+            {
+                using var document = JsonDocument.Parse(
+                    definitionJson);
+
+                var root = document.RootElement;
+
+                if (root.TryGetProperty("base", out var baseItem))
+                {
+                    var originalItem = baseItem.GetString();
+
+                    if (!string.IsNullOrWhiteSpace(originalItem))
+                        items[definition.Name] = originalItem;
+                }
+            }
+
+            if (definition.Kind == ContentKind.Recipes)
+            {
+                recipes.Add((
+                    definition.Id,
+                    definition.Name,
+                    definitionJson));
+            }
+        }
+
+        // Find functional furniture conversion recipes.
+        foreach (var recipe in recipes)
+        {
+            using var document = JsonDocument.Parse(recipe.Json);
+            var root = document.RootElement;
+
+            if (!root.TryGetProperty("stationItem", out var station) ||
+                station.GetString() != FurnitureWorkbench)
+                continue;
+
+            if (!root.TryGetProperty("outputs", out var outputs) ||
+                outputs.GetArrayLength() != 1)
+                continue;
+
+            var outputName = outputs[0]
+                .GetProperty("item")
+                .GetString();
+
+            if (outputName == null ||
+                !items.TryGetValue(outputName, out var originalItem))
+                continue;
+
+            if (!root.TryGetProperty("inputs", out var inputs))
+                continue;
+
+            // A functional conversion requires its original
+            // decorative item in the registered recipe definition.
+            bool requiresDecorativeItem = false;
+
+            foreach (var input in inputs.EnumerateArray())
+            {
+                if (input.GetProperty("item").GetString() ==
+                    originalItem)
+                {
+                    requiresDecorativeItem = true;
+                    break;
+                }
+            }
+
+            if (!requiresDecorativeItem)
+                continue;
+
+            var originalRecipe = FindOriginalRecipe(
+                originalItem,
+                customRecipeIds);
+
+            if (originalRecipe == null)
+                continue;
+
+            furnitureRecipes.Add(new FurnitureRecipe(
+                outputName,
+                originalItem,
+                originalRecipe.Id,
+                recipe.Id));
+
+            Log.Info(
+                $"Furniture discovered: {outputName} | " +
+                $"Original item: {originalItem} | " +
+                $"Original recipe: 0x{originalRecipe.Id:x8} | " +
+                $"Functional recipe: 0x{recipe.Id:x8}");
+        }
+
+        Log.Info(
+            $"Furniture discovery complete: " +
+            $"{furnitureRecipes.Count} functional recipes.");
+    }
+
+    private ContentEntry? FindOriginalRecipe(
+        string originalItem,
+        HashSet<uint> customRecipeIds)
+    {
+        RecipeStack originalStack;
+
+        try
+        {
+            originalStack = RecipeStack.Of(originalItem, 1);
+        }
+        catch (ArgumentException)
+        {
+            Log.Warn(
+                $"Original furniture item not found: {originalItem}");
+
+            return null;
+        }
+
+        ContentEntry? match = null;
+
+        foreach (var recipe in Content.Recipes)
+        {
+            // Exclude recipes registered by mods.
+            if (customRecipeIds.Contains(recipe.Id))
+                continue;
+
+            foreach (var output in recipe.Outputs)
+            {
+                if (!output.Item.Equals(originalStack.Item))
+                    continue;
+
+                if (match != null)
+                {
+                    Log.Warn(
+                        $"Multiple original recipes found for " +
+                        $"{originalItem}. Recipe left unchanged.");
+
+                    return null;
+                }
+
+                if (output.Count != 1)
+                {
+                    Log.Warn(
+                        $"Unsupported output quantity for " +
+                        $"{originalItem}. Recipe left unchanged.");
+
+                    return null;
+                }
+
+                match = recipe;
+                break;
+            }
+        }
+
+        if (match == null)
+        {
+            Log.Warn(
+                $"No original recipe found for {originalItem}.");
+        }
+
+        return match;
+    }
+
     private void ApplyFurnitureCosts(FurnitureConfig settings)
     {
         if (!Content.Ready)
             return;
 
-        // Carved Wooden furniture
-        ApplyRecipeCost(
-            settings,
-            "Large Carved Wooden Cabinet",
-            "Prop_Decoration_T1_Cabinet_Carved_Wooden_Large",
-            0x0f11b46au,
-            0x02811481u);
-
-        // Primitive Stone furniture
-        ApplyRecipeCost(
-            settings,
-            "Primitive Stone Shelf",
-            "Prop_Decoration_T3_Cabinet_Primitive",
-            0xc6102684u,
-            0x66be8eb5u);
+        foreach (var furniture in furnitureRecipes)
+        {
+            ApplyRecipeCost(
+                settings,
+                furniture.Name,
+                furniture.OriginalItem,
+                furniture.OriginalRecipeId,
+                furniture.FunctionalRecipeId);
+        }
     }
 
     private void ApplyRecipeCost(
@@ -111,7 +313,8 @@ public sealed class FunctionalFurnitureMod : Mod
 
         foreach (var ingredient in functional.Inputs)
         {
-            Log.Info($"{furnitureName}: configured ingredient: {ingredient}");
+            Log.Info(
+                $"{furnitureName}: configured ingredient: {ingredient}");
         }
     }
 }
