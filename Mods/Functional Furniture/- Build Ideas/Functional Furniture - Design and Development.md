@@ -508,6 +508,19 @@ Implementation commit: `90b6241`. Native and Furniture Workbench enchanting copy
 
 The cabinet-specific selection and explicit 32-slot enchant recipe ID are temporary. Automatic enlargement pricing and reusable capacity-based recipe selection remain outstanding. The tested project version awaits local commit.
 
+### Automatic enlargement pricing prototype — 0.1.23 (1 January 2027)
+
+Implementation commit: `a227c14`. The cabinet upgrade pricing method now also copies the live ingredient stacks from `Prop_Storage_Upgrade_to_32_T2` and `Prop_Storage_Upgrade_to_32_T2_Magic`. All four user acceptance checks passed:
+
+- [x] Ordinary enlargement displays correct costs.
+- [x] Ordinary enlargement succeeds.
+- [x] Magical enlargement displays correct costs.
+- [x] Magical enlargement succeeds.
+
+Because the JSON fallback quantities already match vanilla, these gameplay checks establish correct behaviour but do not independently distinguish successful runtime copying from fallback pricing. Verify the existing upgrade-pricing log messages before marking dynamic enlargement lookup independently confirmed. No additional diagnostic code is required.
+
+Next: consolidate the pricing mechanisms into reusable capacity-based selection, preserving the optional decorative-item requirement and existing furniture capacities until migration is agreed. The tested project version awaits local commit.
+
 ## 7. Furniture that visibly reflects its contents
 
 A longer-term idea is for furniture to look occupied according to what it contains. An empty bookshelf might have empty shelves, then gradually show books and scrolls as items are added. Potion racks could display bottles, and kitchen cupboards could show appropriate kitchen items.
