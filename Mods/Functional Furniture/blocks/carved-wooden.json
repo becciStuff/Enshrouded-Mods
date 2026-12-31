@@ -94,9 +94,7 @@
       },
       "tweakPlaced": {
         "UpgradeStorage.enchantConfig.recipeReference": "c636282e-d5e5-55ca-80af-bd9f1855f190",
-        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.carved-cabinet-magical.prop",
-        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
-        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.carved-cabinet-magical.prop"
       }
     },
     "carved-cabinet-magical": {
@@ -126,6 +124,42 @@
           "Material_T3_Alchemical_Base": 1
         }
       }
+    },
+    "carved-cabinet-32": {
+      "name": "Carved Wooden Cabinet (Functional) (32 slots)",
+      "description": "A carved wooden cabinet providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden"
+      },
+      "slots": 32,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Carved Wooden Cabinet",
+      "lid": {
+        "moves": false
+      }
+    },
+    "carved-cabinet-32-magical": {
+      "name": "Carved Wooden Cabinet (Magical) (32 slots)",
+      "description": "An enchanted wooden cabinet that makes its stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden"
+      },
+      "slots": 32,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Carved Wooden Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      }
     }
   },
   "recipes": {
@@ -144,6 +178,23 @@
         "Material_T3_Alchemical_Base": 1
       },
       "output": "carved-cabinet-magical"
+    },
+    "carved-cabinet-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 2,
+        "Material_T2_Wood_Planks": 2,
+        "Material_T1_Metal_Sheets": 1
+      },
+      "output": "carved-cabinet-32"
+    },
+    "carved-cabinet-32-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Goo": 2
+      },
+      "output": "carved-cabinet-32-magical"
     }
   }
 }
