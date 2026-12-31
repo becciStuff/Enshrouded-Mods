@@ -2,7 +2,7 @@
 
 **Game:** Enshrouded  
 **Modding framework:** Kiln  
-**Status:** Development version 0.1.17; four furniture types, automatic functional recipe discovery, native enchanting and single-deployment reference automation verified in single-player. Magical pricing, progression and multiplayer remain outstanding.
+**Status:** Development version 0.1.18; ordinary 24-to-32-slot enlargement and subsequent enchanting verified for the Carved Wooden Cabinet in single-player. Magical pricing, progression and multiplayer remain outstanding.
 
 ## 1. Purpose
 
@@ -419,8 +419,8 @@ Use vanilla chest construction and enchanting recipes as the pricing baseline fo
 - Retain `RequireOriginalFurniture`, proposed default ON under this revised approach. OFF omits only the decorative ingredient, not the equivalent chest materials.
 - Retain `ConversionCostPercentage` at 100% by default, applied to equivalent ordinary chest materials rather than the original decorative recipe. Preserve existing rounding behaviour and optional original-item quantity of one.
 - Magical crafting consumes one functional furniture item plus the equivalent vanilla enchanting materials. Native in-place enchanting uses the same magical materials without a separate furniture input.
-- Functional and magical variants have the same fixed capacity. No enlargement or capacity upgrade routes; preserve cleared enlargement references.
-- Match standard vanilla capacity tiers. Assign furniture capacities deliberately, considering physical size and progression. Do not interpolate enchanting prices or silently select a different tier.
+- All furniture should start at 24 slots, with native enlargement through equivalent vanilla capacity tiers. Ordinary and magical enlargement preserve appearance and contents; enchanting preserves capacity. Clear enlargement references only at the terminal implemented tier. This supersedes the earlier fixed-capacity decision.
+- Match standard vanilla capacity tiers and their respective ordinary and magical enlargement recipes. Do not interpolate enchanting prices or silently select a different tier.
 - Investigate automatic derivation of ordinary and magical prices from the equivalent vanilla recipes using supported Kiln 0.2.0-dev.33.45 functionality. Preserve original decorative recipe discovery where needed for identity and unlock requirements. Do not modify vanilla recipes.
 
 Reference recipes extracted from the local client catalogue generated 22 December 2026:
@@ -434,16 +434,18 @@ Reference recipes extracted from the local client catalogue generated 22 Decembe
 
 The 24-slot construction recipe uses catalogue category `0xee5ae93f`; preserve its category semantics rather than assuming a single wood item. Ordinary recipe names: `Prop_Storage_24_T1`, `Prop_Storage_32_T2`, `Prop_Storage_40_T3`, `Prop_Storage_56_T4`. Native enchanting recipe names: `Prop_Storage_Enchant_to_24_T1`, `Prop_Storage_Enchant_to_32_T2`, `Prop_Storage_Enchant_to_40_T3`, `Prop_Storage_Enchant_to_56_T4`. The 72-slot magical enlargement recipe is not a standalone enchanting reference and is outside this balancing scope.
 
-Illustrative assignments, pending explicit capacity approval:
+All four existing furniture types are intended to start at 24 slots in the revised design; existing capacities have not yet been migrated. Before reducing any capacity, establish safe handling of existing inventories. Initial construction pricing and automatic price derivation remain outstanding.
 
-| Furniture | Current slots | Proposed slots |
-|---|---:|---:|
-| Crude Wooden Cabinet | 16 | 24 |
-| Carved Wooden Cabinet | 24 | 32 |
-| Large Carved Wooden Cabinet | 48 | 40 |
-| Primitive Stone Shelf | 16 | 24 |
+### Native enlargement prototype — 0.1.18 (1 January 2027)
 
-Before implementation, verify exact recipe unlock requirements and supported recipe/category APIs in the pinned Kiln version; agree final capacity assignments and magical percentage configuration behaviour. Before reducing any capacity, establish safe handling of existing inventories (including contents above the new capacity). Verify both crafting routes, native enchanting, default and changed configuration, restart/persistence, and no enlargement. Multiplayer remains outstanding. No code, recipe or capacity changes have been made as part of this design decision.
+- `ff7319e`: optional ordinary enlargement reference generation and target validation in Prepare-Mod.ps1.
+- `90f2dcf`: Carved Wooden Cabinet 24-to-32-slot prototype, with separate ordinary and magical 32-slot identities. Other furniture unchanged.
+- Deployment succeeded in 6.4 seconds; five ordinary container pairs validated.
+- Ordinary enlargement uses 2 Nails, 2 Wood Planks and 1 Metal Sheet, matching catalogue recipe `Prop_Storage_Upgrade_to_32_T2` (GUID 7763c855-7788-4562-92fb-16f609558cef).
+- User confirmed appearance, inventory, capacity, correct pickup identity and replacement persistence; subsequent enchanting works with 1 Shroud Core and 2 Goo.
+- Initially Enchant was absent even after restart. Acquiring the required materials made it appear; after removing them the screenshot showed 0/1 Shroud Core, 0/2 Goo and disabled Enchant action. Material discovery is the likely visibility condition, not independently proven. Check discovery before diagnosing upgrade references. No workaround required.
+- Magical enlargement next: vanilla `Prop_Storage_Upgrade_to_32_T2_Magic` (GUID 6f59e879-7891-4992-8b96-3c9d70c66f08) requires 8 Nails, 10 Wood Planks, 2 Metal Sheets, 2 Goo and 1 Shroud Core. Both enlargement recipes use workshop 0xfd28ca06. Test magical status, contents, appearance, capacity and pickup persistence. Further tiers and wider rollout deferred.
+- Multiplayer and migration remain untested.
 
 ## 7. Furniture that visibly reflects its contents
 
@@ -485,7 +487,7 @@ Agreed prerequisite: establish the furniture construction process using the exis
 - [x] Verify the construction process and existing storage behaviour in single-player (all ten 0.1.4 tests passed; multiplayer remains outstanding).
 
 - [ ] Select the next furniture types after the cabinet works reliably.
-- [ ] Balance recipes, capacities and progression using the agreed chest-equivalent pricing direction in Section 6D; final capacity assignments and implementation remain outstanding.
+- [ ] Balance recipes, capacities and progression using the agreed chest-equivalent pricing direction in Section 6D; 24-slot starting capacity agreed; migration and pricing implementation remain outstanding.
 - [ ] Investigate specialised storage without committing to restrictions prematurely. (Deferred until stable Kiln 1.0 and migration testing; see Section 5. Does not block furniture expansion.)
 
 ### Phase 4 — Magical upgrades
@@ -503,6 +505,6 @@ Agreed prerequisite: establish the furniture construction process using the exis
 
 ## 9. Scope and current status
 
-Enchanting reference automation is verified with four furniture types in single-player. The immediate objective is chest-equivalent pricing and capacity balancing (Section 6D), before wider furniture expansion. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 through 0.1.5 implementations passed their reported single-player tests. The modular JSON structure, Furniture Workbench and decorative conversion are verified; functional cost configuration and automatic discovery are verified; magical cost balancing and unlock conditions remain outstanding. Native enchanting works; further upgrade checks and multiplayer remain outstanding.
+Enchanting reference automation is verified with four furniture types in single-player. The immediate objective is native magical 24-to-32-slot enlargement, then chest-equivalent pricing and capacity balancing (Section 6D), before wider furniture expansion. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 through 0.1.5 implementations passed their reported single-player tests. The modular JSON structure, Furniture Workbench and decorative conversion are verified; functional cost configuration and automatic discovery are verified; magical cost balancing and unlock conditions remain outstanding. Native enchanting works; further upgrade checks and multiplayer remain outstanding.
 
 This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; single-player in-game validation was completed on the same date. The minimum documented feature version is 33.41; the actual PoC was built and tested with 33.45, not 33.41.
