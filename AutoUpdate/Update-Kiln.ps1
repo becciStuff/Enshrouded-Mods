@@ -59,6 +59,7 @@ $AutoDiscover = $Configuration.AutoDiscover
 $Registered = $Configuration.Registered
 $HasModRootOverride = $Configuration.HasModRootOverride
 $SearchRoots = $Configuration.SearchRoots
+$ReleaseDiscovery = $Configuration.ReleaseDiscovery
 
 function Resolve-ConfigPath {
     param([string]$Value)
@@ -120,6 +121,11 @@ function Show-Configuration {
     Write-Host "=== Configuration file ===" -ForegroundColor Cyan
     Write-Host "File: $ConfigPath"
     Write-Host "Schema version: $($Settings.schemaVersion)"
+    Write-Host "Release channel: $($ReleaseDiscovery.Channel)"
+    foreach ($name in @('stable', 'dev', 'beta')) {
+        Write-Host "$name primary: $($ReleaseDiscovery.Manifests[$name].primary)"
+        Write-Host "$name fallback: $($ReleaseDiscovery.Manifests[$name].fallback)"
+    }
     Write-Host ""
     Write-Host "=== Directories (resolved) ===" -ForegroundColor Cyan
     Write-Host "Mod root: $ModRoot"
@@ -543,6 +549,8 @@ if (-not $CheckOnly -and -not $Update) {
         Write-Host "Installed Kiln:       " -ForegroundColor White -NoNewline
         Write-Host $displayVersion -ForegroundColor $(if ($displayVersion -match '^\d+\.\d+\.\d+') { 'Green' } else { 'Yellow' })
 
+        $currentDiscovery = Resolve-KilnReleaseDiscovery $currentSettings.releaseDiscovery
+        Write-Host "Release channel:      $($currentDiscovery.Channel)"
         Write-Host "Registered projects:  " -ForegroundColor White -NoNewline
         Write-Host $count -ForegroundColor White
         Show-Separator
@@ -554,6 +562,7 @@ if (-not $CheckOnly -and -not $Update) {
         Show-MenuSection 'Configuration'
         Show-MenuOption 5 'View current configuration'
         Show-MenuOption 6 'Manage mod projects'
+        Show-MenuOption 7 'Manage release channel'
         Show-MenuSection 'Recovery'
         Show-MenuOption 8 'Update history and rollback'
         Show-MenuOption 9 'Verify restore point integrity'
@@ -609,6 +618,31 @@ if (-not $CheckOnly -and -not $Update) {
                     -HasModRootOverride $HasModRootOverride `
                     -ModRoot $ModRoot `
                     -UpdaterVersion $UpdaterVersion
+                continue
+            }
+            "7" {
+                Write-Host "Current channel: $($currentDiscovery.Channel)"
+                Show-MenuOption 1 'Release (automatic)'
+                Show-MenuOption 2 'Stable (production only)'
+                Show-MenuOption 3 'Beta (test builds; check only)'
+                Show-MenuOption 0 'Cancel'
+                $selectedChannel = switch (Read-Host 'Select release channel') {
+                    '1' { 'release' }
+                    '2' { 'stable' }
+                    '3' { 'beta' }
+                }
+                if ($selectedChannel -and $selectedChannel -ne $currentDiscovery.Channel) {
+                    try {
+                        if ($null -eq $currentSettings.releaseDiscovery) {
+                            $currentSettings | Add-Member -NotePropertyName releaseDiscovery -NotePropertyValue ([PSCustomObject]@{}) -Force
+                        }
+                        $currentSettings.releaseDiscovery | Add-Member -NotePropertyName channel -NotePropertyValue $selectedChannel -Force
+                        $null = Resolve-KilnReleaseDiscovery $currentSettings.releaseDiscovery
+                        Save-ProjectSettings -Draft $currentSettings -ConfigPath $ConfigPath -ConfigDirectory $ConfigDirectory
+                    }
+                    catch { Write-Warning $_ }
+                    Wait-ForContinue
+                }
                 continue
             }
             "8" {
@@ -696,12 +730,16 @@ foreach ($command in @("gh", "dotnet")) {
 Write-Section "Checking available releases"
 
 if (-not $Version) {
-    $Version = Get-KilnLatestRelease -Repository $Repository
+    $Version = Get-KilnLatestRelease -Repository $Repository -Channel $ReleaseDiscovery.Channel -Manifests $ReleaseDiscovery.Manifests
 }
 $Version = $Version -replace '^v', ''
 
 if ($Version -notmatch '^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$') {
     throw "Invalid version: $Version"
+}
+
+if ($Update -and ($ReleaseDiscovery.Channel -eq 'beta' -or $Version -match '-beta\.')) {
+    throw 'Beta installation is not yet supported. Use Check for updates or Check a specific version.'
 }
 
 $Tag = "v$Version"
