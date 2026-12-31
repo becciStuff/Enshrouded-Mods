@@ -1,6 +1,45 @@
 ﻿{
   "$schema": "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
   "format": 1,
+  "stations": {
+    "furniture-workbench": {
+      "name": "Furniture Workbench",
+      "kind": "carpenter",
+      "ownWorkshop": true,
+      "menu": {
+        "like": "workbench",
+        "tabs": [
+          {
+            "key": "functional",
+            "name": "Functional",
+            "iconFromTab": 0,
+            "sets": [
+              {
+                "key": "functional-storage",
+                "recipes": ["large-carved-cabinet"]
+              }
+            ]
+          },
+          {
+            "key": "magical",
+            "name": "Magical",
+            "iconFromTab": 0,
+            "sets": [
+              {
+                "key": "magical-storage",
+                "recipes": ["large-carved-cabinet-magical"]
+              }
+            ]
+          }
+        ]
+      },
+      "recipe": {
+        "station": "0xbddd74e6",
+        "sheltered": true,
+        "needs": { "Material_T1_Wood_Logs": 5 }
+      }
+    }
+  },
   "containers": {
     "large-carved-cabinet": {
       "name": "Large Carved Wooden Cabinet (Functional)",
@@ -19,11 +58,13 @@
       "windowTitle": "Large Carved Wooden Cabinet",
       "lid": { "moves": false },
       "recipe": {
-        "station": "0xbddd74e6",
-        "sheltered": true,
+        "station": "furniture-workbench",
+        "menuKey": "large-carved-cabinet",
+        "seconds": 1,
         "needs": {
-          "Material_T1_Wood_Logs": 10,
-          "Material_T1_Nails": 4,
+          "Prop_Decoration_T1_Cabinet_Carved_Wooden_Large": 1,
+          "Material_T1_Wood_Logs": 5,
+          "Material_T1_Nails": 2,
           "Material_T1_String": 10
         }
       }
@@ -39,8 +80,9 @@
       "windowTitle": "Large Carved Wooden Cabinet (Magical)",
       "lid": { "moves": false },
       "recipe": {
-        "station": "0xbddd74e6",
-        "sheltered": true,
+        "station": "furniture-workbench",
+        "menuKey": "large-carved-cabinet-magical",
+        "seconds": 1,
         "needs": {
           "large-carved-cabinet": 1,
           "Material_T3_Fog_Essence02_ShroudFragment": 10,
