@@ -21,6 +21,26 @@
           "Material_T1_String": 10
         }
       }
+    },
+    "large-carved-cabinet-magical": {
+      "name": "Large Carved Wooden Cabinet (Magical)",
+      "description": "An enchanted wooden cabinet that makes its stored materials available for crafting.",
+      "tweak": { "rarity": "Epic", "generateRarity": false },
+      "visual": { "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden_Large" },
+      "slots": 48,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Large Carved Wooden Cabinet (Magical)",
+      "lid": { "moves": false },
+      "recipe": {
+        "station": "0xbddd74e6",
+        "sheltered": true,
+        "needs": {
+          "large-carved-cabinet": 1,
+          "Material_T3_Fog_Essence02_ShroudFragment": 10,
+          "Material_T3_Alchemical_Base": 1
+        }
+      }
     }
   }
 }
