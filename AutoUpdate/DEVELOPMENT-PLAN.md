@@ -212,6 +212,8 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 
 **Numeric comparison verified:** Becci confirmed 34/34 targeted tests (327 ms) and 155/155 full regression tests (18 files, 5.11 seconds, PowerShell 5.1, Pester 6.3.0). Comparison function verified; integration into update decisions and channel-switch safeguards remain outstanding. No installation attempted.
 
+**Transition safety checkpoint:** `e7f2ed9` classifies transitions, `d019769` adds pre-mutation authorisation prompts and operation-only `-AllowDowngrade` / `-AllowChannelSwitch` switches, `eed378f` adds 11 classification tests. Becci verified 45/45 targeted (347 ms) and 166/166 full regression tests (18 files, 5.24 seconds). Intentional downgrades and beta/public switches are supported by explicit consent, subject to distribution support. Actual authorisation/cancellation workflow tests and safe execution boundaries remain outstanding; beta installation remains blocked. No installation attempted.
+
 ### 11.3 Extract component and project updates
 
 - [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
