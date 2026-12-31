@@ -190,6 +190,16 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 
 **Stage 1 complete (31 December 2026):** production manifest discovery `1080d6a`, regression changes `3227980`, checkpoint `b5a2f2f`. Becci verified 12/12 targeted tests and 126/126 full regression tests (18 files, 5.17 seconds, Windows PowerShell 5.1.26100.9711, Pester 6.3.0). Live menu option 1 selected `0.2.0-dev.33.44` from installed `0.2.0-dev.33.42`, displayed the corresponding SDK feed, reported VS Code 0.1.0 already up to date, discovered BecciSigns and reported no changes made. Both stable sources must return 404 before dev fallback; the individual live HTTP responses were not captured. Beta selection, configurable fallback, version comparison and SDK/component distribution verification remain outstanding. Next: Stage 2 channel selection; do not mark 11.2a complete or proceed to 11.3 yet.
 
+**Stage 2 agreed scope (31 December 2026):** implement configurable channel selection and manifest endpoints together.
+
+- [ ] Add optional `releaseDiscovery.channel` with values `release` (default; stable then dev only on confirmed absence), `stable` (production only; report absence without dev fallback), and `beta` (explicit test-build opt-in).
+- [ ] Add optional `releaseDiscovery.manifests.<channel>.primary` and `.fallback` for each of stable, dev and beta. Defaults are the six documented endpoints above. Support individual overrides and validate absolute HTTPS URLs; retain manifest identity/version validation for overrides.
+- [ ] Preserve existing configuration files without rewriting them merely to apply defaults. Persist explicit channel changes using existing safe configuration-saving mechanisms.
+- [ ] Display selected channel in main menu and configuration view; use option 7 for channel management. Keep explicit specific-version checks available.
+- [ ] Normalise beta manifest identifiers to tag/download identifiers; handle final release offers on the beta channel according to documented semantics. Prevent unintended channel switches or downgrades.
+- [ ] Keep beta installation blocked until component distribution is verified in Stage 3. Add targeted regression coverage for configuration defaults, partial overrides, invalid settings, selection and persistence, channel routing and update safeguards; run full suite and live read-only checks.
+- [ ] Stage 3: make GitHub repository, NuGet feed and SDK download URL patterns configurable separately from release discovery; verify component availability before mutation.
+
 ### 11.3 Extract component and project updates
 
 - [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
