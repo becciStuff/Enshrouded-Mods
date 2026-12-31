@@ -493,6 +493,21 @@ Implementation commit: `402a7ef`. The small Carved Wooden Cabinet reads live ing
 
 The explicit small-cabinet selection is temporary. Reusable capacity-based selection, automatic enchanting and enlargement pricing, and safe migration of existing capacities remain outstanding. The tested project version awaits local commit.
 
+### Automatic enchanting pricing prototype — 0.1.22 (1 January 2027)
+
+Implementation commit: `90b6241`. Native and Furniture Workbench enchanting copy live ingredient stacks from the equivalent vanilla enchant recipes. All eight user acceptance checks passed:
+
+- [x] 24-slot native Enchant requires 6 Shroud Spores.
+- [x] Furniture Workbench requires functional cabinet and 6 Shroud Spores.
+- [x] Native enchanting succeeds at the new cost.
+- [x] Workbench enchanting succeeds at the new cost.
+- [x] 32-slot enchanting still requires 1 Shroud Core and 2 Goo.
+- [x] Changing the decorative-item switch does not affect enchanting costs.
+- [x] Ordinary and magical enlargement costs remain unchanged.
+- [x] Other furniture enchanting costs remain unchanged.
+
+The cabinet-specific selection and explicit 32-slot enchant recipe ID are temporary. Automatic enlargement pricing and reusable capacity-based recipe selection remain outstanding. The tested project version awaits local commit.
+
 ## 7. Furniture that visibly reflects its contents
 
 A longer-term idea is for furniture to look occupied according to what it contains. An empty bookshelf might have empty shelves, then gradually show books and scrolls as items are added. Potion racks could display bottles, and kitchen cupboards could show appropriate kitchen items.
