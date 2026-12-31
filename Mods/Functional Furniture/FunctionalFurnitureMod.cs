@@ -37,10 +37,11 @@ public sealed class FunctionalFurnitureMod : Mod
         {
             Log.Info("Applying initial furniture configuration.");
 
+            LoadPricing();
             DiscoverFurniture();
 
             ApplyFurnitureCosts(config.Value);
-            ApplyCabinetUpgradeCosts();
+            ApplyUpgradeCosts();
         });
 
         config.Changed += e =>
@@ -157,11 +158,9 @@ public sealed class FunctionalFurnitureMod : Mod
             if (!requiresDecorativeItem)
                 continue;
 
-            // Isolated 24-slot chest pricing prototype.
-            // Other furniture retains its existing conversion pricing.
-            var originalRecipe = originalItem ==
-                "Prop_Decoration_T1_Cabinet_Carved_Wooden"
-                ? Content.Recipes.Get("Prop_Storage_24_T1")
+            var reference = PricingReference(outputName, "construction");
+            var originalRecipe = reference != null
+                ? Content.Recipes.Get(reference)
                 : FindOriginalRecipe(originalItem, customRecipeIds);
 
             if (originalRecipe == null)
@@ -188,9 +187,83 @@ public sealed class FunctionalFurnitureMod : Mod
             $"{furnitureRecipes.Count} functional recipes.");
     }
 
-    // Isolated upgrade pricing prototype: identify our registered recipes
-    // by their output and route, not by hardcoded material quantities.
-    private void ApplyCabinetUpgradeCosts()
+    private readonly Dictionary<string, int> capacities = new();
+    private readonly Dictionary<string, string> workbenchEnchantInputs = new();
+    private readonly Dictionary<uint, string> upgradeRoutes = new();
+    private Dictionary<string, Dictionary<string, string>> pricing = new();
+
+    private void LoadPricing()
+    {
+        capacities.Clear();
+        workbenchEnchantInputs.Clear();
+        upgradeRoutes.Clear();
+
+        var assembly = typeof(FunctionalFurnitureMod).Assembly;
+        using var pricingStream = assembly.GetManifestResourceStream("StoragePricing.json")
+            ?? throw new InvalidOperationException("StoragePricing.json missing.");
+        pricing = JsonSerializer.Deserialize<Dictionary<string, Dictionary<string, string>>>(pricingStream)
+            ?? throw new InvalidOperationException("StoragePricing.json empty.");
+
+        foreach (var resource in assembly.GetManifestResourceNames())
+        {
+            if (!resource.StartsWith("FurnitureBlocks.", StringComparison.Ordinal))
+                continue;
+
+            using var stream = assembly.GetManifestResourceStream(resource)!;
+            using var document = JsonDocument.Parse(stream);
+            if (!document.RootElement.TryGetProperty("containers", out var containers))
+                continue;
+
+            foreach (var container in containers.EnumerateObject())
+            {
+                var block = container.Value;
+                var name = ModId + "." + container.Name;
+                var slots = block.GetProperty("slots").GetInt32();
+                capacities[name] = slots;
+                bool magical = block.TryGetProperty("craftingStock", out var stock) && stock.GetBoolean();
+
+                if (magical && block.TryGetProperty("recipe", out var recipe) &&
+                    recipe.TryGetProperty("needs", out var needs))
+                {
+                    foreach (var ingredient in needs.EnumerateObject())
+                    {
+                        if (containers.TryGetProperty(ingredient.Name, out var donor) &&
+                            donor.GetProperty("slots").GetInt32() == slots &&
+                            donor.TryGetProperty("craftingStock", out var donorStock) &&
+                            !donorStock.GetBoolean())
+                            workbenchEnchantInputs[name] = ModId + "." + ingredient.Name;
+                    }
+                }
+
+                if (!block.TryGetProperty("tweakPlaced", out var tweaks))
+                    continue;
+
+                RegisterUpgrade(tweaks, "UpgradeStorage.enchantConfig.recipeReference", "enchant");
+                RegisterUpgrade(tweaks, "UpgradeStorage.increaseSizeConfig.recipeReference",
+                    magical ? "magicalEnlarge" : "enlarge");
+            }
+        }
+
+        Log.Info($"Storage pricing loaded: {pricing.Count} tiers, {capacities.Count} containers.");
+    }
+
+    private void RegisterUpgrade(JsonElement tweaks, string field, string route)
+    {
+        if (tweaks.TryGetProperty(field, out var value) &&
+            Guid.TryParse(value.GetString(), out var guid) && guid != Guid.Empty)
+            upgradeRoutes[BlockIds.Fnv(guid)] = route;
+    }
+
+    private string? PricingReference(string? output, string route)
+    {
+        if (output != null && capacities.TryGetValue(output, out var slots) &&
+            pricing.TryGetValue(slots.ToString(), out var tier) &&
+            tier.TryGetValue(route, out var reference))
+            return reference;
+        return null;
+    }
+
+    private void ApplyUpgradeCosts()
     {
         if (!Capabilities.Is("content.new"))
             return;
@@ -213,20 +286,15 @@ public sealed class FunctionalFurnitureMod : Mod
             bool workbench = root.TryGetProperty("stationItem", out var station)
                 && station.GetString() == FurnitureWorkbench;
 
-            string reference;
-            if (output == ModId + ".carved-cabinet-magical")
-                reference = "Prop_Storage_Enchant_to_24_T1";
-            else if (output == ModId + ".carved-cabinet-32-magical" &&
-                definition.Id == 0xf1449909u)
-                reference = "Prop_Storage_Enchant_to_32_T2";
-            else if (output == ModId + ".carved-cabinet-32" &&
-                definition.Id == 0x95977b78u)
-                reference = "Prop_Storage_Upgrade_to_32_T2";
-            else if (output == ModId + ".carved-cabinet-32-magical" &&
-                definition.Id == BlockIds.Fnv(BlockIds.Derive(
-                    ModId, "recipe", "recipes/carved-cabinet-magical-enlarge")))
-                reference = "Prop_Storage_Upgrade_to_32_T2_Magic";
-            else
+            string? donor = null;
+            string route;
+            if (workbench && output != null && workbenchEnchantInputs.TryGetValue(output, out donor))
+                route = "enchant";
+            else if (!upgradeRoutes.TryGetValue(definition.Id, out route))
+                continue;
+
+            var reference = PricingReference(output, route);
+            if (reference == null)
                 continue;
 
             var source = Content.Recipes.Get(reference);
@@ -248,8 +316,8 @@ public sealed class FunctionalFurnitureMod : Mod
                 continue;
             }
 
-            if (workbench)
-                ingredients.Insert(0, RecipeStack.Of(ModId + ".carved-cabinet", 1));
+            if (donor != null)
+                ingredients.Insert(0, RecipeStack.Of(donor, 1));
 
             target.SetInputs(ingredients);
             Log.Info($"{definition.Name}: upgrade pricing copied from {reference}.");
