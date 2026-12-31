@@ -67,7 +67,41 @@ foreach ($file in Get-ChildItem -LiteralPath (Join-Path $modPath 'blocks') -Filt
 }
 
 foreach ($key in $containers.Keys | Sort-Object) {
-    if ($key.EndsWith('-magical')) { continue }
+    if ($key.EndsWith('-magical')) {
+        $entry = $containers[$key]
+        $block = $entry.Block
+        $enlargeKey = "$key-enlarge"
+        if (-not $recipes.ContainsKey($enlargeKey)) { continue }
+        $enlarge = $recipes[$enlargeKey].Block
+        $targetKey = [string]$enlarge.output
+        if (-not $containers.ContainsKey($targetKey) -or $enlarge.station -ne '0xfd28ca06' -or $enlarge.identity -or $enlarge.was -or $block.was) {
+            throw "Invalid magical enlargement recipe: $enlargeKey"
+        }
+        $target = $containers[$targetKey].Block
+        if ($target.was -or $target.slots -le $block.slots -or $target.visual.like -ne $block.visual.like -or -not $target.craftingStock -or -not $block.craftingStock -or $target.areaDeposit -ne $block.areaDeposit -or -not $targetKey.EndsWith('-magical')) {
+            throw "Invalid magical enlargement target: $targetKey"
+        }
+        $expected = [ordered]@{
+            'UpgradeStorage.enchantConfig.recipeReference' = $zero
+            'UpgradeStorage.enchantConfig.upgradedEntityTemplate' = $zero
+            'UpgradeStorage.increaseSizeConfig.recipeReference' = Get-BlockGuid 'recipe' "recipes/$enlargeKey"
+            'UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate' = "$modId.$targetKey.prop"
+        }
+        if ($null -eq $block.tweakPlaced) {
+            $block | Add-Member -NotePropertyName tweakPlaced -NotePropertyValue ([pscustomobject]@{}) -Force
+        }
+        foreach ($field in $expected.Keys) {
+            $property = $block.tweakPlaced.PSObject.Properties[$field]
+            if ($null -eq $property) {
+                $block.tweakPlaced | Add-Member -NotePropertyName $field -NotePropertyValue $expected[$field]
+                $entry.Document.Changed = $true
+            } elseif ($property.Value -ne $expected[$field]) {
+                throw "Conflicting reference for ${key}: $field ($($property.Value))"
+            }
+        }
+        Write-Host "Validated magical enlargement references: $key"
+        continue
+    }
     $entry = $containers[$key]
     $block = $entry.Block
     $magicKey = "$key-magical"
