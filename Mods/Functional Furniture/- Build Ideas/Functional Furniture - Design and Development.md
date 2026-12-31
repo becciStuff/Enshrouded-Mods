@@ -2,7 +2,7 @@
 
 **Game:** Enshrouded  
 **Modding framework:** Kiln  
-**Status:** Working 0.1.3 functional and magical cabinets with native enchanting; further upgrade checks and multiplayer outstanding
+**Status:** Working 0.1.4 Furniture Workbench, decorative conversion and native enchanting; configuration, progression and multiplayer checks outstanding
 
 ## 1. Purpose
 
@@ -209,6 +209,43 @@ Open decisions:
 
 Cross-base shared storage is not an established requirement of this mod and is not assumed to follow from magical storage.
 
+### Magical appearance — deferred enhancement
+
+- [ ] Investigate distinctive magical materials, textures, subtle enchanted markings (such as softly glowing runes) or restrained magical effects on enchanted cabinets and other magical furniture.
+- Prefer reusing vanilla magical chest effects or materials where supported; preserve the original furniture model and decorative character. Avoid extravagant dragon-like styling and excessive particle effects. Verify performance, persistence and multiplayer appearance before wider use.
+
+No visual implementation or supported mechanism has yet been established.
+
+## 6A. Furniture Workbench and conversion — version 0.1.4 (verified)
+
+The pushed 0.1.4 project retains Kiln SDK 0.2.0-dev.33.45. The workbench uses the BecciSigns-style carpenter station with `ownWorkshop: true`, workbench menu inheritance and Functional and Magical tabs. The Carpenter crafts it for five Wood Logs (provisional cost), with a sheltered bed requirement. Vanilla decorative recipes remain unchanged.
+
+| Recipe | Station | Inputs |
+|---|---|---|
+| Furniture Workbench | Carpenter | 5 Wood Logs |
+| Functional cabinet | Furniture Workbench | 1 original Large Carved Wooden Cabinet, 5 Wood Logs, 2 Nails, 10 String |
+| Magical cabinet | Furniture Workbench | 1 functional cabinet, 10 Shroud Particles, 1 Alchemical Base |
+| In-place enchanting | Existing native upgrade workshop | 10 Shroud Particles, 1 Alchemical Base |
+
+Both conversion recipes explicitly specify `seconds: 1` and matching `menuKey` values. Runtime testing initially failed because custom workshops cannot inherit vanilla recipe crafting times; the missing recipes also produced a menu lookup error. Lint had not detected this. Adding explicit crafting times resolved the reported runtime errors. The inherited `sheltered: true` setting incorrectly displayed a Sheltered Bed requirement for the workbench itself; the pushed JSON removes it from both conversion recipes while retaining it for the Carpenter's workbench recipe. Existing container block keys and enchantment GUID references remain unchanged in source; runtime identity reinspection is not yet recorded.
+
+Lint passed with zero errors and warnings (licence information only); Release packaging built successfully. Becci reported all ten single-player acceptance tests passed:
+
+- [x] No Functional Furniture runtime errors.
+- [x] Furniture Workbench appears at Carpenter.
+- [x] Original decorative cabinet remains craftable at Carpenter.
+- [x] Workbench can be crafted, placed and opened.
+- [x] Functional and Magical categories appear correctly.
+- [x] Functional recipe requires the original cabinet and additional materials.
+- [x] Functional cabinet can be crafted.
+- [x] Magical cabinet can be crafted at the workbench.
+- [x] Native in-place enchanting still works.
+- [x] Previously placed cabinets retain stored items.
+
+### Workbench appearance — deferred enhancement
+
+- [ ] Investigate a distinctive new Furniture Workbench model, preferably reusing a suitable existing game model before considering custom modelling. Retain the working Decorative Bench appearance until a replacement is proven. Verify collision, placement, interaction and icon.
+
 ## 7. Furniture that visibly reflects its contents
 
 A longer-term idea is for furniture to look occupied according to what it contains. An empty bookshelf might have empty shelves, then gradually show books and scrolls as items are added. Potion racks could display bottles, and kitchen cupboards could show appropriate kitchen items.
@@ -238,11 +275,12 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 Agreed prerequisite: establish the furniture construction process using the existing cabinet before expanding the catalogue.
 
-- [ ] Create a dedicated Furniture Workbench using the existing Decorative Bench model and the proven BecciSigns workshop approach. Carpenter crafts the bench; custom model deferred. Verify recipe, crafting, placement, interaction and menu before changing cabinet recipes.
-- [ ] Move functional and magical crafting recipes to the Furniture Workbench; organise menu categories and preserve native in-place enchanting and existing identities.
-- [ ] Implement decorative-to-functional conversion requiring the original decorative item plus additional materials by default. Investigate configurable costs and an option to omit the decorative ingredient; keep magical crafting and enchanting material costs consistent. Exact costs and configuration mechanism remain undecided.
+- [x] Create a dedicated Furniture Workbench using the existing Decorative Bench model and proven BecciSigns workshop approach. Carpenter recipe, crafting, placement, interaction and menu verified in 0.1.4; alternative model deferred (Section 6A).
+- [x] Move functional and magical crafting recipes to the Furniture Workbench; organise menu categories and preserve native in-place enchanting and existing storage. Verified in 0.1.4; source identity keys unchanged.
+- [x] Implement decorative-to-functional conversion requiring the original decorative item plus additional materials by default (verified in 0.1.4).
+- [ ] Investigate and implement configurable costs and an option to omit the decorative ingredient; keep magical crafting and enchanting material costs consistent. Configuration mechanism and final balance remain undecided.
 - [ ] Investigate whether Kiln can inherit or reproduce the original decorative furniture recipe's unlock conditions for its functional and magical conversion recipes. Avoid showing conversion recipes before the original furniture is unlocked, where supported. Verify that disabling the decorative ingredient through configuration does not bypass vanilla progression; preserve equivalent unlock requirements independently of ingredient costs. Leave vanilla recipes unchanged.
-- [ ] Verify the construction process and existing storage behaviour before catalogue expansion.
+- [x] Verify the construction process and existing storage behaviour in single-player (all ten 0.1.4 tests passed; multiplayer remains outstanding).
 
 - [ ] Select the next furniture types after the cabinet works reliably.
 - [ ] Balance recipes, capacities and progression.
@@ -253,6 +291,7 @@ Agreed prerequisite: establish the furniture construction process using the exis
 - [x] Investigate safe enchanting or upgrade mechanics. (Native in-place enchanting and inherited enlargement fix verified in 0.1.3.)
 - [ ] Verify crafting access and inventory preservation. (Single-player enchanting passed; further upgrade checks and multiplayer outstanding.)
 - [ ] Balance upgrade materials and unlock requirements.
+- [ ] Investigate subtle magical materials, markings or visual effects for enchanted furniture (deferred; see Section 6).
 
 ### Phase 5 — Visual contents (exploratory)
 
@@ -262,6 +301,6 @@ Agreed prerequisite: establish the furniture construction process using the exis
 
 ## 9. Scope and current status
 
-The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0, 0.1.1, 0.1.2 and 0.1.3 implementations passed their reported single-player tests. Native enchanting works; further upgrade checks and multiplayer remain outstanding.
+The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 through 0.1.4 implementations passed their reported single-player tests. The Furniture Workbench and decorative conversion are verified; configurable costs and unlock conditions remain outstanding. Native enchanting works; further upgrade checks and multiplayer remain outstanding.
 
 This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; single-player in-game validation was completed on the same date. The minimum documented feature version is 33.41; the actual PoC was built and tested with 33.45, not 33.41.
