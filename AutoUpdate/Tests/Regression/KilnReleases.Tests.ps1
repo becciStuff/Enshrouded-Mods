@@ -301,3 +301,32 @@ Describe 'Explicit GitHub tag discovery' {
         { Resolve-KilnReleaseDiscovery @{ tagPatterns = @{ dev = '[' } } } | Should -Throw
     }
 }
+
+Describe 'Distribution configuration' {
+    BeforeAll {
+        Import-Module (Join-Path $PSScriptRoot '../../Modules/KilnConfiguration.psm1') -Force
+    }
+    It 'Preserves existing repository and feed defaults' {
+        $Distribution = Resolve-KilnDistribution
+        $Distribution.repository | Should -BeExactly 'Kiln-Team/kiln'
+        $Distribution.feedUrlPattern.Replace('{version}','0.2.0-dev.33.44') | Should -BeExactly 'https://frostdev.io/kiln/downloads/0.2.0-dev.33.44/sdk/feed/index.json'
+    }
+    It 'Resolves the documented beta template package URL' {
+        $Distribution = Resolve-KilnDistribution
+        $Distribution.sdkDownloadUrlPattern.Replace('{version}','1.0.1-beta.1').Replace('{package}','Kiln.Templates') | Should -BeExactly 'https://frostdev.io/kiln/downloads/1.0.1-beta.1/sdk/Kiln.Templates.1.0.1-beta.1.nupkg'
+    }
+    It 'Preserves individual distribution overrides' {
+        $Distribution = Resolve-KilnDistribution @{ repository = 'Example/Kiln'; feedUrlPattern = 'https://example.invalid/{version}/index.json' }
+        $Distribution.repository | Should -BeExactly 'Example/Kiln'
+        $Distribution.feedUrlPattern | Should -BeExactly 'https://example.invalid/{version}/index.json'
+        $Distribution.sdkDownloadUrlPattern | Should -Match 'frostdev'
+    }
+    It 'Rejects invalid repository and insecure URL' {
+        { Resolve-KilnDistribution @{ repository = 'https://example.invalid' } } | Should -Throw
+        { Resolve-KilnDistribution @{ feedUrlPattern = 'http://example.invalid/{version}' } } | Should -Throw
+    }
+    It 'Rejects missing or unknown placeholders' {
+        { Resolve-KilnDistribution @{ feedUrlPattern = 'https://example.invalid/index.json' } } | Should -Throw
+        { Resolve-KilnDistribution @{ sdkDownloadUrlPattern = 'https://example.invalid/{version}/{other}' } } | Should -Throw
+    }
+}
