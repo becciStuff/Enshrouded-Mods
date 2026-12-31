@@ -826,8 +826,12 @@ if ($LASTEXITCODE -ne 0) {
 
 $InstalledTemplates = "Not detected"
 
-if ($templateOutput -match 'Kiln\.Templates\s+Version:\s+([^\s]+)') {
-    $InstalledTemplates = $Matches[1]
+$TemplateVersions = @([regex]::Matches($templateOutput, 'Kiln\.Templates\s+Version:\s+([^\s]+)') | ForEach-Object { $_.Groups[1].Value })
+if ($TemplateVersions.Count -gt 1 -and $ComponentEnabled.templates) {
+    throw 'Multiple Kiln template packages detected. Resolve the conflicting installations before updating.'
+}
+if ($TemplateVersions.Count -eq 1) {
+    $InstalledTemplates = $TemplateVersions[0]
 }
 
 Write-Host "Installed: $InstalledTemplates"
@@ -1099,36 +1103,54 @@ try {
     }
     elseif (Confirm-Update "Update Kiln templates to ${Version}?") {
 
-        Write-Warning 'Template package recovery is not yet implemented; only version metadata will be recorded.'
-        if (Confirm-Update 'Proceed without a verified template backup?') {
-            $TemplateDirectory = Join-Path ([IO.Path]::GetTempPath()) ("kiln-templates-" + [guid]::NewGuid())
-            New-Item -ItemType Directory -Path $TemplateDirectory -ErrorAction Stop | Out-Null
-            try {
-                $TemplatePath = Join-Path $TemplateDirectory "Kiln.Templates.$Version.nupkg"
-                Invoke-WebRequest -Uri $TemplateDownloadUrl -OutFile $TemplatePath -UseBasicParsing -ErrorAction Stop
-                Add-Type -AssemblyName System.IO.Compression.FileSystem
-                $Archive = [IO.Compression.ZipFile]::OpenRead($TemplatePath)
+        $TemplateDirectory = Join-Path ([IO.Path]::GetTempPath()) ("kiln-templates-" + [guid]::NewGuid())
+        New-Item -ItemType Directory -Path $TemplateDirectory -ErrorAction Stop | Out-Null
+        try {
+            $TemplatePath = Join-Path $TemplateDirectory "Kiln.Templates.$Version.nupkg"
+            $Packages = @(@{ Version = $Version; Path = $TemplatePath; Url = $TemplateDownloadUrl })
+            $PreviousTemplatePath = $null
+            if ($InstalledTemplates -ne 'Not detected') {
+                New-Item -ItemType Directory -Path $BackupRoot -Force -ErrorAction Stop | Out-Null
+                $PreviousTemplatePath = Join-Path $BackupRoot "Kiln.Templates.$InstalledTemplates.nupkg"
+                $PreviousUrl = $Distribution.sdkDownloadUrlPattern.Replace('{version}', $InstalledTemplates).Replace('{package}', 'Kiln.Templates')
+                $Packages += @{ Version = $InstalledTemplates; Path = $PreviousTemplatePath; Url = $PreviousUrl }
+            }
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            foreach ($Package in $Packages) {
+                Invoke-WebRequest -Uri $Package.Url -OutFile $Package.Path -UseBasicParsing -ErrorAction Stop
+                $Archive = [IO.Compression.ZipFile]::OpenRead($Package.Path)
                 try {
                     $Specs = @($Archive.Entries | Where-Object { $_.FullName -match '^[^/]+\.nuspec$' })
                     if ($Specs.Count -ne 1) { throw 'Expected one package manifest.' }
                     $Reader = New-Object IO.StreamReader($Specs[0].Open())
                     try { [xml]$Spec = $Reader.ReadToEnd() } finally { $Reader.Dispose() }
-                    if ($Spec.package.metadata.id -ne 'Kiln.Templates' -or $Spec.package.metadata.version -ne $Version) {
+                    if ($Spec.package.metadata.id -ne 'Kiln.Templates' -or $Spec.package.metadata.version -ne $Package.Version) {
                         throw 'Downloaded template package identity verification failed.'
                     }
                 } finally { $Archive.Dispose() }
-                $entry = Add-RestoreEntry 'templates' $InstalledTemplates $Version @() 'VersionOnly'
+            }
+            $entry = Add-RestoreEntry 'templates' $InstalledTemplates $Version @() 'VersionOnly'
+            try {
+                if ($PreviousTemplatePath) {
+                    Invoke-Checked "dotnet" @("new", "uninstall", "Kiln.Templates")
+                }
                 Invoke-Checked "dotnet" @("new", "install", $TemplatePath, "--force")
                 $InstalledOutput = & dotnet new uninstall | Out-String
-                if ($LASTEXITCODE -ne 0 -or $InstalledOutput -notmatch 'Kiln\.Templates\s+Version:\s+([^\s]+)' -or $Matches[1] -ne $Version) {
+                $InstalledVersions = @([regex]::Matches($InstalledOutput, 'Kiln\.Templates\s+Version:\s+([^\s]+)') | ForEach-Object { $_.Groups[1].Value })
+                if ($LASTEXITCODE -ne 0 -or $InstalledVersions.Count -ne 1 -or $InstalledVersions[0] -ne $Version) {
                     throw 'Installed template version verification failed.'
                 }
                 Complete-RestoreEntry $entry
-            } finally {
-                Remove-Item -LiteralPath $TemplateDirectory -Recurse -Force -ErrorAction SilentlyContinue
+            } catch {
+                if ($PreviousTemplatePath) {
+                    Write-Warning "Template replacement failed. Previous version package retained at: $PreviousTemplatePath"
+                    Write-Warning 'Inspect installed templates before manually restoring the previous package.'
+                }
+                throw
             }
-            Write-Host "Templates updated successfully." `
-                -ForegroundColor Green
+            Write-Host "Templates updated successfully." -ForegroundColor Green
+        } finally {
+            Remove-Item -LiteralPath $TemplateDirectory -Recurse -Force -ErrorAction SilentlyContinue
         }
     }
 
