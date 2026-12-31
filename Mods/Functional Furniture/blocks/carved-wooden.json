@@ -122,8 +122,7 @@
         "seconds": 1,
         "needs": {
           "carved-cabinet": 1,
-          "Material_T3_Fog_Essence02_ShroudFragment": 5,
-          "Material_T3_Alchemical_Base": 1
+          "Material_T1_Fog_Essence01_ShroudSpores": 6
         }
       },
       "tweakPlaced": {
@@ -264,8 +263,7 @@
     "carved-cabinet-enchant": {
       "station": "0xfd28ca06",
       "needs": {
-        "Material_T3_Fog_Essence02_ShroudFragment": 5,
-        "Material_T3_Alchemical_Base": 1
+        "Material_T1_Fog_Essence01_ShroudSpores": 6
       },
       "output": "carved-cabinet-magical"
     },
@@ -309,7 +307,8 @@
       "station": "0xfd28ca06",
       "needs": {
         "Material_T1_Nails": 5,
-        "Material_T2_Wood_Planks": 3
+        "Material_T2_Wood_Planks": 3,
+        "Material_T3_Bronze_Bar": 1
       },
       "output": "carved-cabinet-40"
     },
@@ -319,7 +318,8 @@
         "Material_T1_Nails": 12,
         "Material_T2_Wood_Planks": 8,
         "Material_T3_Fog_Essence02_ShroudFragment": 10,
-        "Material_T3_Alchemical_Base": 1
+        "Material_T3_Alchemical_Base": 1,
+        "Material_T3_Bronze_Bar": 3
       },
       "output": "carved-cabinet-40-magical"
     },
@@ -335,7 +335,8 @@
       "station": "0xfd28ca06",
       "needs": {
         "Material_T1_Nails": 5,
-        "Material_T2_Wood_Planks": 15
+        "Material_T2_Wood_Planks": 15,
+        "Material_T4_Iron_Bar": 1
       },
       "output": "carved-cabinet-56"
     },
@@ -345,7 +346,8 @@
         "Material_T1_Nails": 16,
         "Material_T2_Wood_Planks": 20,
         "Material_T3_Fog_Core02_ShroudNexus": 1,
-        "Material_T4_Fog_Oil": 3
+        "Material_T4_Fog_Oil": 3,
+        "Material_T4_Iron_Bar": 2
       },
       "output": "carved-cabinet-56-magical"
     }
