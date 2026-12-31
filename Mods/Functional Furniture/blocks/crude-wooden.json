@@ -1,0 +1,72 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  "containers": {
+    "crude-wooden-cabinet": {
+      "name": "Crude Wooden Cabinet (Functional)",
+      "description": "A crude wooden cabinet providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T0_Cabinet_Roughwood"
+      },
+      "slots": 16,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Crude Wooden Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "crude-wooden-cabinet",
+        "seconds": 1,
+        "needs": {
+          "Prop_Decoration_T0_Cabinet_Roughwood": 1,
+          "Material_T1_Wood_Logs": 5,
+          "Material_T1_String": 10
+        }
+      }
+    },
+    "crude-wooden-cabinet-magical": {
+      "name": "Crude Wooden Cabinet (Magical)",
+      "description": "An enchanted wooden cabinet that makes its stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T0_Cabinet_Roughwood"
+      },
+      "slots": 16,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Crude Wooden Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "crude-wooden-cabinet-magical",
+        "seconds": 1,
+        "needs": {
+          "crude-wooden-cabinet": 1,
+          "Material_T3_Fog_Essence02_ShroudFragment": 3,
+          "Material_T3_Alchemical_Base": 1
+        }
+      }
+    }
+  },
+  "recipes": {
+    "crude-wooden-cabinet-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Essence02_ShroudFragment": 3,
+        "Material_T3_Alchemical_Base": 1
+      },
+      "output": "crude-wooden-cabinet-magical"
+    }
+  }
+}
