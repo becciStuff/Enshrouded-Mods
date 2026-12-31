@@ -12,7 +12,11 @@
           "sets": [
             {
               "key": "functional-storage",
-              "recipes": ["large-carved-cabinet", "primitive-stone-shelf"]
+              "recipes": [
+                "carved-cabinet",
+                "large-carved-cabinet",
+                "primitive-stone-shelf"
+              ]
             }
           ]
         },
@@ -24,6 +28,7 @@
             {
               "key": "magical-storage",
               "recipes": [
+                "carved-cabinet-magical",
                 "large-carved-cabinet-magical",
                 "primitive-stone-shelf-magical"
               ]
