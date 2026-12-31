@@ -2,7 +2,7 @@
 
 **Game:** Enshrouded  
 **Modding framework:** Kiln  
-**Status:** Development version 0.1.15; three furniture types, automatic functional recipe discovery and native enchanting verified in single-player; enchanting automation is the next task before wider expansion. Magical pricing, progression and multiplayer remain outstanding.
+**Status:** Development version 0.1.16; three furniture types, automatic functional recipe discovery and native enchanting verified in single-player; enchanting reference generation and deployment integration verified on existing furniture. A new furniture type in one deployment remains to be tested. Magical pricing, progression and multiplayer remain outstanding.
 
 ## 1. Purpose
 
@@ -399,9 +399,19 @@ Existing runtime reference values to verify against the derivation:
 | large-carved-cabinet | 399dfdce-283f-51ef-bbe9-e2e83acbd6ed | 9a0dda00-bd5e-5946-8a5f-ae5115898437 |
 | primitive-stone-shelf | 65298239-2898-5f5e-831f-3f57816c063c | 4b2a9ab5-fdc3-5799-b6cc-b49c21533bf2 |
 
-Proposed implementation: use native named template references and calculate recipe GUIDs before deployment, without new runtime C# or external dependencies. Review existing deployment and packaging paths before selecting the generation mechanism; release packages must work independently of the local VS Code task. Preserve zero enlargement references. Verify all six derived GUIDs against the recorded values, then test one new furniture type with one deployment, including native enchanting, stored contents, appearance, capacity, crafting access and regression of existing furniture. Named template references have not yet been tested in-game by us. Agreed integration: the shared Tools/Deploy-Mod.ps1 invokes an optional Build/Prepare-Mod.ps1 in the selected mod before incrementing its version. Preparation failure stops deployment. Functional Furniture owns its reference generation; other mods without a hook are unchanged. Generated JSON is committed so direct Kiln packaging requires no helper. Existing correct GUID references are preserved; missing references are generated, conflicts rejected. Explicit identity/was cases not yet supported by the helper must fail safely rather than guess. All six baseline UUIDv5 values were independently reproduced. PowerShell and in-game acceptance remain outstanding.
+Proposed implementation: use native named template references and calculate recipe GUIDs before deployment, without new runtime C# or external dependencies. Review existing deployment and packaging paths before selecting the generation mechanism; release packages must work independently of the local VS Code task. Preserve zero enlargement references. Verify all six derived GUIDs against the recorded values, then test one new furniture type with one deployment, including native enchanting, stored contents, appearance, capacity, crafting access and regression of existing furniture. Agreed integration: the shared Tools/Deploy-Mod.ps1 invokes an optional Build/Prepare-Mod.ps1 in the selected mod before incrementing its version. Preparation failure stops deployment. Functional Furniture owns its reference generation; other mods without a hook are unchanged. Generated JSON is committed so direct Kiln packaging requires no helper. Existing correct GUID references are preserved; missing references are generated, conflicts rejected. Explicit identity/was cases not yet supported by the helper must fail safely rather than guess. All six baseline UUIDv5 values were validated by the preparation script against existing references in Windows PowerShell 5.1.
 
-Magical pricing requirement: match the vanilla magical chest upgrade cost for equivalent storage capacity in both crafting and in-place enchanting. Investigate deriving this automatically. Capacities without exact equivalents require an agreed rule. Existing costs remain provisional and unchanged in 0.1.15.
+**Implementation and acceptance (0.1.16):**
+
+- `ce05bfc`: furniture preparation script; `bb3831e`: optional shared deployment hook.
+- Standalone preparation validated all three existing furniture types without rewriting files.
+- Removed the small carved cabinet's `tweakPlaced` section; deployment regenerated all four references, including the named magical template, before incrementing the version from 0.1.15 to 0.1.16. Build and deployment succeeded in 5.6 seconds.
+- Generated JSON inspected: original enchant recipe GUID, named magical template and both zero enlargement references confirmed.
+- User confirmed all seven in-game checks: Enchant appears, Enlarge absent, appearance preserved, contents retained, 24 slots retained, magical crafting access works, and magical cabinet has neither upgrade button.
+- `45768fe`: two-space JSON formatting with serialized-data round-trip validation; user confirmed successful formatting in PowerShell 5.1. `61ed2fe`: tested project version and generated JSON committed and pushed.
+- Remaining automation acceptance: add a fourth furniture type without manually supplied enchanting references and verify it in one deployment, including regression of existing furniture. Conflict and missing-pair failure paths remain untested. Direct packaging uses committed generated JSON; it does not invoke the deployment preparation hook.
+
+Magical pricing requirement: match the vanilla magical chest upgrade cost for equivalent storage capacity in both crafting and in-place enchanting. Investigate deriving this automatically. Capacities without exact equivalents require an agreed rule. Existing costs remain provisional; magical pricing has not been changed by the automation work.
 
 ## 7. Furniture that visibly reflects its contents
 
