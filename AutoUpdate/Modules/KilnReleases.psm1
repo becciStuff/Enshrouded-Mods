@@ -86,12 +86,50 @@ function Get-KilnChannelVersion {
     throw "Could not resolve Kiln $Channel channel: $($Failures -join '; ')"
 }
 
+function Get-KilnTagVersion {
+    param([string]$Repository, [string]$Channel, [hashtable]$TagPatterns)
+
+    $Json = Invoke-KilnGitHubCommand -Arguments @('api', '--paginate', "repos/$Repository/releases?per_page=100")
+    $Best = @{}
+    # gh emits one JSON array per page; parse each compact output line separately.
+    foreach ($Line in $Json) {
+        foreach ($Release in @($Line | ConvertFrom-Json -ErrorAction Stop)) {
+            if ($Release.draft -ne $false -or $Release.tag_name -isnot [string]) { continue }
+            $Tag = $Release.tag_name
+            if ($Tag -cnotmatch '^v\d+\.\d+\.\d+(-dev\.\d+(\.\d+)*)?(-beta\.\d+)?$') { continue }
+            $Version = $Tag.Substring(1)
+            $Parts = ConvertTo-KilnVersionParts $Version
+            $Kind = if ($Parts.IsBeta) { 'beta' } elseif ($Parts.IsDev) { 'dev' } else { 'stable' }
+            if (-not [regex]::IsMatch($Tag, $TagPatterns[$Kind], [System.Text.RegularExpressions.RegexOptions]::None, [TimeSpan]::FromSeconds(1))) { continue }
+            if (-not $Best.ContainsKey($Kind) -or (Compare-KilnVersion $Version $Best[$Kind]) -gt 0) {
+                $Best[$Kind] = $Version
+            }
+        }
+    }
+    $Order = switch ($Channel) {
+        'release' { 'stable'; 'dev' }
+        'stable' { 'stable' }
+        'beta' { 'beta' }
+    }
+    foreach ($Kind in $Order) {
+        if ($Best.ContainsKey($Kind)) { return $Best[$Kind] }
+    }
+    throw "No matching Kiln $Channel release tags found."
+}
+
 function Get-KilnLatestRelease {
     param(
         [Parameter(Mandatory)][string]$Repository,
         [ValidateSet('release','stable','beta')][string]$Channel = 'release',
-        $Manifests
+        $Manifests,
+        [ValidateSet('manifest','tags')][string]$Method = 'manifest',
+        [hashtable]$TagPatterns
     )
+
+    if ($Method -eq 'tags') {
+        if ($null -eq $TagPatterns) { throw 'Tag discovery requires configured channel patterns.' }
+        return Get-KilnTagVersion -Repository $Repository -Channel $Channel -TagPatterns $TagPatterns
+    }
 
     if ($Channel -eq 'beta') {
         $Version = Get-KilnChannelVersion -Channel beta -Repository $Repository -Manifests $Manifests
