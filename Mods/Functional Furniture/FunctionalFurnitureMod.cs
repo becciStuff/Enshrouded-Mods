@@ -40,6 +40,7 @@ public sealed class FunctionalFurnitureMod : Mod
             DiscoverFurniture();
 
             ApplyFurnitureCosts(config.Value);
+            ApplyCabinetEnchantCosts();
         });
 
         config.Changed += e =>
@@ -185,6 +186,67 @@ public sealed class FunctionalFurnitureMod : Mod
         Log.Info(
             $"Furniture discovery complete: " +
             $"{furnitureRecipes.Count} functional recipes.");
+    }
+
+    // Isolated enchanting prototype: identify our registered recipes
+    // by their output and route, not by hardcoded material quantities.
+    private void ApplyCabinetEnchantCosts()
+    {
+        if (!Capabilities.Is("content.new"))
+            return;
+
+        foreach (var definition in NewContent.Definitions())
+        {
+            if (definition.Mod != ModId ||
+                definition.Kind != ContentKind.Recipes ||
+                definition.State != "registered" ||
+                string.IsNullOrWhiteSpace(definition.DefinitionJson))
+                continue;
+
+            using var document = JsonDocument.Parse(definition.DefinitionJson);
+            var root = document.RootElement;
+            if (!root.TryGetProperty("outputs", out var outputs) ||
+                outputs.GetArrayLength() != 1)
+                continue;
+
+            var output = outputs[0].GetProperty("item").GetString();
+            bool workbench = root.TryGetProperty("stationItem", out var station)
+                && station.GetString() == FurnitureWorkbench;
+
+            string reference;
+            if (output == ModId + ".carved-cabinet-magical")
+                reference = "Prop_Storage_Enchant_to_24_T1";
+            else if (output == ModId + ".carved-cabinet-32-magical" &&
+                definition.Id == 0xf1449909u)
+                reference = "Prop_Storage_Enchant_to_32_T2";
+            else
+                continue;
+
+            var source = Content.Recipes.Get(reference);
+            var target = Content.Recipes.Get(definition.Id);
+            if (source == null || target == null)
+            {
+                Log.Warn($"{definition.Name}: enchant pricing lookup failed.");
+                continue;
+            }
+
+            var ingredients = new List<RecipeStack>();
+            foreach (var ingredient in source.Inputs)
+                if (ingredient.Count > 0)
+                    ingredients.Add(ingredient);
+
+            if (ingredients.Count == 0)
+            {
+                Log.Warn($"{definition.Name}: empty enchant pricing reference.");
+                continue;
+            }
+
+            if (workbench)
+                ingredients.Insert(0, RecipeStack.Of(ModId + ".carved-cabinet", 1));
+
+            target.SetInputs(ingredients);
+            Log.Info($"{definition.Name}: enchant pricing copied from {reference}.");
+        }
     }
 
     private ContentEntry? FindOriginalRecipe(
