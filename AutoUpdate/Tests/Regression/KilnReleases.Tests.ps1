@@ -188,3 +188,39 @@ Describe 'Release discovery configuration' {
         { Resolve-KilnReleaseDiscovery @{ manifests = @{ stable = @{ primary = 'http://example.org' } } } } | Should -Throw -ExpectedMessage '*absolute HTTPS URL*'
     }
 }
+
+
+Describe 'Numeric Kiln version comparison' {
+    It 'Orders versions numerically: <Older> before <Newer>' -TestCases @(
+        @{ Older = '0.2.0-dev.33.9'; Newer = '0.2.0-dev.33.44' }
+        @{ Older = '0.2.0-dev.33.44'; Newer = '0.2.0-dev.34.1' }
+        @{ Older = '0.2.0-dev.33'; Newer = '0.2.0-dev.33.1' }
+        @{ Older = '1.0.1-beta.2'; Newer = '1.0.1-beta.10' }
+        @{ Older = '1.0.1-beta.10'; Newer = '1.0.1' }
+        @{ Older = '0.2.0-dev.33.44'; Newer = '1.0.0' }
+        @{ Older = '0.2.0-dev.29+beta.3'; Newer = '0.2.0-dev.29' }
+        @{ Older = '0.2.0-dev.29'; Newer = '0.2.0-dev.30-beta.1' }
+        @{ Older = '0.2.0-dev.33.44'; Newer = '0.2.0' }
+        @{ Older = '1.0.9'; Newer = '1.0.10-beta.1' }
+    ) {
+        param($Older, $Newer)
+        Compare-KilnVersion -Left $Older -Right $Newer | Should -Be -1
+        Compare-KilnVersion -Left $Newer -Right $Older | Should -Be 1
+    }
+
+    It 'Treats manifest and download beta notation as equivalent' {
+        Compare-KilnVersion -Left '1.0.1+beta.1' -Right '1.0.1-beta.1' | Should -Be 0
+    }
+
+    It 'Accepts CLI output and GitHub tag prefixes' {
+        Compare-KilnVersion -Left 'kiln 0.2.0-dev.33.42' -Right 'v0.2.0-dev.33.42' | Should -Be 0
+    }
+
+    It 'Rejects unknown installed versions rather than guessing' {
+        { Compare-KilnVersion -Left 'Unknown' -Right '1.0.1' } | Should -Throw -ExpectedMessage '*Unrecognised Kiln version*'
+    }
+
+    It 'Rejects unsupported target suffixes' {
+        { Compare-KilnVersion -Left '1.0.1' -Right '1.0.2-rc.1' } | Should -Throw -ExpectedMessage '*Unrecognised Kiln version*'
+    }
+}
