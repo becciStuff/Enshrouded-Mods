@@ -32,13 +32,14 @@ This approach preserves decorative choices and reduces the risk of interfering w
 | Functional block | Independent `ContainerBlock` |
 | Capacity | 48 inventory slots |
 | Storage type | Standard, non-magical |
-| Proposed model reference | `item:Prop_Decoration_T1_Cabinet_Carved_Wooden_Large` |
+| Proposed visual inheritance | `Visual.Like = Prop_Decoration_T1_Cabinet_Carved_Wooden_Large` |
+| Minimum Kiln release for non-chest visual inheritance | `0.2.0-dev.33.41` (mod API `0.2.81`) |
 | Crafting stock | `false` |
 | Lid movement | Disabled (`Lid.Moves = false`) |
 | Inventory window title | Large Carved Wooden Cabinet |
 | Crafting | Own recipe and item identity; recipe and unlock requirements undecided |
 
-Catalog identifiers were recorded during earlier investigation; recheck them against the installed Kiln/game version before implementation. The model reference and settings above are proposed implementation details, not a complete validated definition.
+Catalog identifiers were recorded during earlier investigation; recheck them against the installed Kiln/game version before implementation. The visual inheritance reference and settings above are proposed implementation details, not a complete validated definition.
 
 ### Prototype acceptance criteria
 
@@ -57,15 +58,17 @@ The persistence, multiplayer and dismantling checks are proposed acceptance test
 
 ## 4. Technical investigation and blockers
 
-Earlier Kiln investigation indicated that independent container blocks can be defined, existing models can be referenced through `Visual.Model`, and lid movement can be disabled. These capabilities do not establish that a decorative cabinet will render or behave correctly as a container.
+Current Kiln documentation supports independent containers borrowing the appearance and collision of non-chest furniture through `Visual.Like`. This is the preferred prototype approach. The JSON form is `"visual": { "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden_Large" }` (no `item:` prefix). The specific cabinet identifier and actual behaviour still require validation.
+
+Sources checked 31 December 2026: [World Blocks API](https://frostdev.io/kiln/api/modding/world-blocks.html) and [Kiln 33.41 release notes](https://frostdev.io/kiln/announcements/dev-33-41).
 
 ### Rendering
 
-A previously identified Kiln issue involving the small chest lid-animation/model handling may prevent the cabinet from rendering correctly even with lid movement disabled. The earlier discussion indicated that a Kiln fix was needed before reliable in-game testing. No fix version or delivery date was confirmed.
+The 33.41 release notes document removal of incompatible starter animations when replacing container models. The earlier rendering blocker is therefore addressed by a documented mechanism; actual cabinet rendering remains untested. The preferred `Visual.Like` route also documents a non-moving lid for non-chest donors.
 
 ### Collision
 
-Even if the cabinet renders, the underlying container may retain the small chest collision shape. Rendering and collision are separate problems. Investigate whether Kiln permits suitable collision reuse or replacement; do not assume that changing the visual model changes collision.
+`Visual.Model` alone retains the starter collision. Since 33.41, `Visual.Like` supports non-chest donors; the current World Blocks reference documents inheritance of their collision. This provides a route around the original small-chest collision blocker. Physical collision, placement bounds and inventory interaction hitbox must still be tested separately in-game. The documentation does not establish that the interaction hitbox follows this particular cabinet.
 
 ### Other open technical questions
 
@@ -127,9 +130,10 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 ### Phase 1 — Resolve technical feasibility
 
-- [ ] Recheck current Kiln documentation and the earlier rendering issue.
+- [x] Recheck current Kiln documentation and the earlier rendering issue; non-chest `Visual.Like` is documented from 33.41.
 - [ ] Verify catalog identifiers and container/model configuration.
-- [ ] Establish whether appropriate cabinet collision can be achieved.
+- [x] Identify documented cabinet collision inheritance via `Visual.Like`.
+- [ ] Verify physical collision, placement bounds and interaction hitbox in-game.
 
 ### Phase 2 — Minimum working cabinet
 
@@ -157,6 +161,6 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 ## 9. Scope and current status
 
-The immediate objective is one reliable functional cabinet, not the complete furniture range. Rendering and collision are the principal known technical blockers from earlier discussions. Implementation and in-game validation were not established in the recovered material.
+The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. Implementation and in-game validation remain outstanding; the interaction hitbox is specifically unverified.
 
-This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. Current Kiln capabilities have not been independently rechecked during this consolidation.
+This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; no in-game validation has yet been performed.
