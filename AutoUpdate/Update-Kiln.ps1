@@ -10,11 +10,22 @@ param(
     [string]$ModRoot,
     [string]$CliDirectory,
     [switch]$ShowUpdaterVersion,
+    [ValidateSet('release','stable','beta')]
+    [string]$ReleaseChannel,
+    [ValidateSet('release','stable','beta')]
+    [string]$SetReleaseChannel,
     [string]$ConfigPath = (Join-Path $PSScriptRoot "config.json")
 )
 
 # Updater version (independent of the installed Kiln version)
 $UpdaterVersion = '0.4.4'
+
+if ($SetReleaseChannel -and ($ReleaseChannel -or $CheckOnly -or $Update -or $ViewConfiguration -or $History -or $Rollback -or $VerifyRestorePoint -or $Version -or $ShowUpdaterVersion)) {
+    throw 'SetReleaseChannel must be used as a standalone operating mode.'
+}
+if ($ReleaseChannel -and (-not ($CheckOnly -or $Update) -or $Version -or $ShowUpdaterVersion)) {
+    throw 'ReleaseChannel requires CheckOnly or Update without a specific Version.'
+}
 
 if ($ShowUpdaterVersion) {
     Write-Output $UpdaterVersion
@@ -60,6 +71,9 @@ $Registered = $Configuration.Registered
 $HasModRootOverride = $Configuration.HasModRootOverride
 $SearchRoots = $Configuration.SearchRoots
 $ReleaseDiscovery = $Configuration.ReleaseDiscovery
+if ($ReleaseChannel) {
+    $ReleaseDiscovery.Channel = $ReleaseChannel.ToLowerInvariant()
+}
 
 function Resolve-ConfigPath {
     param([string]$Value)
@@ -91,6 +105,28 @@ Import-Module (
 Import-Module (
     Join-Path $PSScriptRoot 'Modules\KilnProjectManagement.psm1'
 ) -Force -ErrorAction Stop
+
+function Set-ConfiguredReleaseChannel {
+    param($Draft, [string]$Channel)
+
+    $Channel = $Channel.ToLowerInvariant()
+    $Current = Resolve-KilnReleaseDiscovery $Draft.releaseDiscovery
+    if ($Current.Channel -eq $Channel) {
+        Write-Host "Release channel already set to $Channel."
+        return
+    }
+    if ($null -eq $Draft.releaseDiscovery) {
+        $Draft | Add-Member -NotePropertyName releaseDiscovery -NotePropertyValue ([PSCustomObject]@{}) -Force
+    }
+    $Draft.releaseDiscovery | Add-Member -NotePropertyName channel -NotePropertyValue $Channel -Force
+    $null = Resolve-KilnReleaseDiscovery $Draft.releaseDiscovery
+    Save-ProjectSettings -Draft $Draft -ConfigPath $ConfigPath -ConfigDirectory $ConfigDirectory
+}
+
+if ($SetReleaseChannel) {
+    Set-ConfiguredReleaseChannel -Draft $Settings -Channel $SetReleaseChannel
+    return
+}
 
 function Show-LocalInstallation {
     param([string]$Component)
@@ -633,12 +669,7 @@ if (-not $CheckOnly -and -not $Update) {
                 }
                 if ($selectedChannel -and $selectedChannel -ne $currentDiscovery.Channel) {
                     try {
-                        if ($null -eq $currentSettings.releaseDiscovery) {
-                            $currentSettings | Add-Member -NotePropertyName releaseDiscovery -NotePropertyValue ([PSCustomObject]@{}) -Force
-                        }
-                        $currentSettings.releaseDiscovery | Add-Member -NotePropertyName channel -NotePropertyValue $selectedChannel -Force
-                        $null = Resolve-KilnReleaseDiscovery $currentSettings.releaseDiscovery
-                        Save-ProjectSettings -Draft $currentSettings -ConfigPath $ConfigPath -ConfigDirectory $ConfigDirectory
+                        Set-ConfiguredReleaseChannel -Draft $currentSettings -Channel $selectedChannel
                     }
                     catch { Write-Warning $_ }
                     Wait-ForContinue
