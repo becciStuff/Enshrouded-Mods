@@ -202,6 +202,8 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 
 **Stage 2 implementation checkpoint:** configuration defaults/validation `3c9e433`, channel discovery `28dc5cd`, menu and beta installation block `f82138a`, targeted tests `cd315fe`. Expected targeted 20 and full 134 tests; pending local verification. URL overrides are editable in JSON; menu option 7 selects channel. Numeric comparison, downgrade/channel-switch safeguards, explicit tag-pattern fallback, persistence workflow regression and live checks remain outstanding. Do not attempt installations until safeguards and distribution verification are complete.
 
+**Stage 2 verification (31 December 2026):** repaired source replacement corruption in `7546e7b`; Becci verified 20/20 targeted tests (272 ms) and 134/134 full regression tests (18 files, 4.91 seconds, Windows PowerShell 5.1, Pester 6.3.0). Live option 7 saved channel selection with a configuration backup; main menu reflected selected channel. Option 1 on stable reported no stable manifest; beta selected `1.0.1-beta.1` and corresponding SDK feed URL, extension availability unknown; release selected `0.2.0-dev.33.44`, extension 0.1.0 up to date. Both successful checks reported no changes made. Restart persistence, custom endpoint live verification, numeric comparison, downgrade/channel-switch safeguards and automated persistence workflow coverage remain outstanding. No installation attempted; keep updates untested until safety and distribution work is complete.
+
 ### 11.3 Extract component and project updates
 
 - [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
