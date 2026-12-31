@@ -69,6 +69,45 @@ function Resolve-KilnReleaseDiscovery {
     return [PSCustomObject]@{ Channel = $Channel; Manifests = $Manifests; Method = $Method; TagPatterns = $Patterns }
 }
 
+function Resolve-KilnDistribution {
+    param($Settings)
+    if ($null -ne $Settings -and $Settings -isnot [PSCustomObject] -and $Settings -isnot [hashtable]) {
+        throw 'distribution must be an object.'
+    }
+    $Values = @{
+        repository = 'Kiln-Team/kiln'
+        feedUrlPattern = 'https://frostdev.io/kiln/downloads/{version}/sdk/feed/index.json'
+        sdkDownloadUrlPattern = 'https://frostdev.io/kiln/downloads/{version}/sdk/{package}.{version}.nupkg'
+    }
+    foreach ($Key in @('repository','feedUrlPattern','sdkDownloadUrlPattern')) {
+        if ($null -ne $Settings.$Key) {
+            if ($Settings.$Key -isnot [string] -or [string]::IsNullOrWhiteSpace($Settings.$Key)) {
+                throw "distribution.$Key must be a non-empty string."
+            }
+            $Values[$Key] = $Settings.$Key
+        }
+    }
+    if ($Values.repository -cnotmatch '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$') {
+        throw 'distribution.repository must be owner/repository.'
+    }
+    foreach ($Key in @('feedUrlPattern','sdkDownloadUrlPattern')) {
+        $Pattern = $Values[$Key]
+        if (-not $Pattern.Contains('{version}') -or ($Key -eq 'sdkDownloadUrlPattern' -and -not $Pattern.Contains('{package}'))) {
+            throw "distribution.$Key is missing a required placeholder."
+        }
+        $Expanded = $Pattern.Replace('{version}','1.0.1-beta.1').Replace('{package}','Kiln.Templates')
+        $Uri = $null
+        if ($Expanded -match '[{}]' -or -not [Uri]::TryCreate($Expanded,[UriKind]::Absolute,[ref]$Uri) -or
+            $Uri.Scheme -ne 'https' -or -not $Uri.Host -or $Uri.UserInfo) {
+            throw "distribution.$Key must resolve to an absolute HTTPS URL without credentials."
+        }
+        if ($Key -eq 'feedUrlPattern' -and $Pattern.Contains('{package}')) {
+            throw 'distribution.feedUrlPattern cannot contain a package placeholder.'
+        }
+    }
+    return [PSCustomObject]$Values
+}
+
 function Resolve-KilnConfigPath {
     param(
         [string]$Value,
@@ -208,11 +247,13 @@ function Read-KilnConfiguration {
         HasModRootOverride = $HasModRootOverride
         SearchRoots        = $SearchRoots
         ReleaseDiscovery   = Resolve-KilnReleaseDiscovery $Settings.releaseDiscovery
+        Distribution       = Resolve-KilnDistribution $Settings.distribution
     }
 }
 
 Export-ModuleMember -Function @(
     'Resolve-KilnReleaseDiscovery'
+    'Resolve-KilnDistribution'
     'Read-KilnConfiguration'
     'Resolve-KilnConfigPath'
 )
