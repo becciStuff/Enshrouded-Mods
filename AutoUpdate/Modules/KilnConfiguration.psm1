@@ -78,8 +78,9 @@ function Resolve-KilnDistribution {
         repository = 'Kiln-Team/kiln'
         feedUrlPattern = 'https://frostdev.io/kiln/downloads/{version}/sdk/feed/index.json'
         sdkDownloadUrlPattern = 'https://frostdev.io/kiln/downloads/{version}/sdk/{package}.{version}.nupkg'
+        cliDownloadUrlPattern = 'https://frostdev.io/kiln/downloads/{version}/sdk/kiln.exe'
     }
-    foreach ($Key in @('repository','feedUrlPattern','sdkDownloadUrlPattern')) {
+    foreach ($Key in @('repository','feedUrlPattern','sdkDownloadUrlPattern','cliDownloadUrlPattern')) {
         if ($null -ne $Settings.$Key) {
             if ($Settings.$Key -isnot [string] -or [string]::IsNullOrWhiteSpace($Settings.$Key)) {
                 throw "distribution.$Key must be a non-empty string."
@@ -90,7 +91,7 @@ function Resolve-KilnDistribution {
     if ($Values.repository -cnotmatch '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$') {
         throw 'distribution.repository must be owner/repository.'
     }
-    foreach ($Key in @('feedUrlPattern','sdkDownloadUrlPattern')) {
+    foreach ($Key in @('feedUrlPattern','sdkDownloadUrlPattern','cliDownloadUrlPattern')) {
         $Pattern = $Values[$Key]
         if (-not $Pattern.Contains('{version}') -or ($Key -eq 'sdkDownloadUrlPattern' -and -not $Pattern.Contains('{package}'))) {
             throw "distribution.$Key is missing a required placeholder."
@@ -101,8 +102,8 @@ function Resolve-KilnDistribution {
             $Uri.Scheme -ne 'https' -or -not $Uri.Host -or $Uri.UserInfo) {
             throw "distribution.$Key must resolve to an absolute HTTPS URL without credentials."
         }
-        if ($Key -eq 'feedUrlPattern' -and $Pattern.Contains('{package}')) {
-            throw 'distribution.feedUrlPattern cannot contain a package placeholder.'
+        if ($Key -ne 'sdkDownloadUrlPattern' -and $Pattern.Contains('{package}')) {
+            throw 'distribution.$Key cannot contain a package placeholder.'
         }
     }
     return [PSCustomObject]$Values
