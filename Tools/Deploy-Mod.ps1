@@ -34,6 +34,12 @@ if ($projects.Count -ne 1) {
 
 $project = $projects[0].FullName
 
+$prepare = Join-Path $modPath 'Build\Prepare-Mod.ps1'
+if (Test-Path -LiteralPath $prepare -PathType Leaf) {
+    Write-Host "Preparing mod: $Mod" -ForegroundColor Cyan
+    & $prepare
+}
+
 $original = [System.IO.File]::ReadAllText($project)
 
 $match = [regex]::Match(
