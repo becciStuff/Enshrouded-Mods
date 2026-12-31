@@ -479,6 +479,20 @@ Agreed: remove the conversion percentage setting; no upgrade percentage settings
 
 The tested project version awaits local commit. Chest-equivalent pricing is not yet implemented.
 
+### Chest-equivalent construction pricing prototype — 0.1.21 (1 January 2027)
+
+Implementation commit: `402a7ef`. The small Carved Wooden Cabinet reads live ingredient stacks from `Prop_Storage_24_T1`, retaining the optional decorative item. All seven user acceptance checks passed:
+
+- [x] Small cabinet requires 6 Wood and 3 String.
+- [x] Wood accepts the same ingredient category as the vanilla Small Chest.
+- [x] Switch ON requires the original decorative cabinet.
+- [x] Switch OFF removes the decorative cabinet requirement.
+- [x] Cabinet crafts successfully with the new ingredients.
+- [x] Other furniture construction costs remain unchanged.
+- [x] Existing enchanting and enlargement remain functional.
+
+The explicit small-cabinet selection is temporary. Reusable capacity-based selection, automatic enchanting and enlargement pricing, and safe migration of existing capacities remain outstanding. The tested project version awaits local commit.
+
 ## 7. Furniture that visibly reflects its contents
 
 A longer-term idea is for furniture to look occupied according to what it contains. An empty bookshelf might have empty shelves, then gradually show books and scrolls as items are added. Potion racks could display bottles, and kitchen cupboards could show appropriate kitchen items.
