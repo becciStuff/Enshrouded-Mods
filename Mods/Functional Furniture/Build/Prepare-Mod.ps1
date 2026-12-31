@@ -17,6 +17,39 @@ function Get-BlockGuid([string]$Kind, [string]$Name) {
     return ([guid]::ParseExact(([BitConverter]::ToString($hash, 0, 16).Replace('-', '')), 'N')).ToString()
 }
 
+# Format compact JSON without altering string contents or scalar values.
+function Format-BlockJson([string]$Json) {
+    $tokens = [regex]::Matches($Json, '"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:"]+')
+    $builder = New-Object System.Text.StringBuilder
+    $depth = 0
+    $newline = [Environment]::NewLine
+    for ($i = 0; $i -lt $tokens.Count; $i++) {
+        $token = $tokens[$i].Value
+        $previous = if ($i -gt 0) { $tokens[$i - 1].Value } else { '' }
+        $next = if ($i + 1 -lt $tokens.Count) { $tokens[$i + 1].Value } else { '' }
+        switch -CaseSensitive ($token) {
+            { $_ -eq '{' -or $_ -eq '[' } {
+                [void]$builder.Append($token)
+                $depth++
+                if ($next -ne '}' -and $next -ne ']') {
+                    [void]$builder.Append($newline + ('  ' * $depth))
+                }
+            }
+            { $_ -eq '}' -or $_ -eq ']' } {
+                $depth--
+                if ($previous -ne '{' -and $previous -ne '[') {
+                    [void]$builder.Append($newline + ('  ' * $depth))
+                }
+                [void]$builder.Append($token)
+            }
+            ',' { [void]$builder.Append(',' + $newline + ('  ' * $depth)) }
+            ':' { [void]$builder.Append(': ') }
+            default { [void]$builder.Append($token) }
+        }
+    }
+    return $builder.ToString()
+}
+
 $documents = @()
 $containers = @{}
 $recipes = @{}
@@ -77,7 +110,11 @@ foreach ($key in $containers.Keys | Sort-Object) {
 # Validate every block before writing any file. Unchanged files are untouched.
 foreach ($doc in $documents) {
     if ($doc.Changed) {
-        $json = $doc.Data | ConvertTo-Json -Depth 100
+        $compact = $doc.Data | ConvertTo-Json -Depth 100 -Compress
+        $json = Format-BlockJson $compact
+        # Verify formatting did not alter the serialized data.
+        $roundTrip = ($json | ConvertFrom-Json) | ConvertTo-Json -Depth 100 -Compress
+        if ($roundTrip -cne $compact) { throw "JSON formatting changed data: $($doc.Path)" }
         [IO.File]::WriteAllText($doc.Path, $json + [Environment]::NewLine, [Text.UTF8Encoding]::new($false))
         Write-Host "Prepared $($doc.Path)"
     }
