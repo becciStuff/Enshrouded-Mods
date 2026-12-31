@@ -287,10 +287,10 @@ public sealed class FunctionalFurnitureMod : Mod
                 && station.GetString() == FurnitureWorkbench;
 
             string? donor = null;
-            string route;
+            string? route;
             if (workbench && output != null && workbenchEnchantInputs.TryGetValue(output, out donor))
                 route = "enchant";
-            else if (!upgradeRoutes.TryGetValue(definition.Id, out route))
+            else if (!upgradeRoutes.TryGetValue(definition.Id, out route) || route == null)
                 continue;
 
             var reference = PricingReference(output, route);
