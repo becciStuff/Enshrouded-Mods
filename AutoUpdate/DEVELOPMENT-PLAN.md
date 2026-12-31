@@ -188,6 +188,8 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 
 **Evidence:** [Kiln launcher self-update documentation](https://github.com/Kiln-Team/kiln/blob/v1.0.1-beta.1/docs/kiln/launcher/releasing.md#the-self-update) documents channel feeds, GitHub backups, beta identifiers and update/switch rules. KilnBot reports dev `0.2.0-dev.33.44`, beta `1.0.1+beta.1`, stable HTTP 404. Live manifest responses, beta SDK availability and beta CLI distribution still require direct verification. The launcher feeds are documented for its own use, not guaranteed as a third-party API; retain configurable fallback settings. See also [beta SDK documentation](https://github.com/Kiln-Team/kiln/blob/v1.0.1-beta.1/docs/kiln/modding/mdk.md#a-test-builds-sdk).
 
+**Stage 1 checkpoint (31 December 2026):** production manifest discovery committed in `1080d6a`; regression changes in `3227980`. Existing public function interface and main updater unchanged. Four extension tests preserved; eight public manifest tests replace four old list-discovery tests (expected targeted 12, full 126). Pending Windows PowerShell 5.1 targeted/full regression and live read-only verification. Both stable sources must return 404 before dev fallback. Manifest version and channel are validated; actual live manifest schema and HTTP responses still need verification. Beta selection, configurable fallback, version comparison and SDK distribution verification remain outstanding. Do not mark 11.2a complete or proceed to 11.3 yet.
+
 ### 11.3 Extract component and project updates
 
 - [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
