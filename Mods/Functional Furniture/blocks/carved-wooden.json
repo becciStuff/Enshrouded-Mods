@@ -203,6 +203,17 @@
         "Material_T2_Goo": 2
       },
       "output": "carved-cabinet-32-magical"
+    },
+    "carved-cabinet-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 8,
+        "Material_T2_Goo": 2,
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Wood_Planks": 10,
+        "Material_T1_Metal_Sheets": 2
+      },
+      "output": "carved-cabinet-32-magical"
     }
   }
 }
