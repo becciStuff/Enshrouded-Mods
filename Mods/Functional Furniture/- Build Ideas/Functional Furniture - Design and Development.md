@@ -2,7 +2,7 @@
 
 **Game:** Enshrouded  
 **Modding framework:** Kiln  
-**Status:** Design and technical investigation; prototype not yet verified in-game
+**Status:** Working 0.1.0 PoC; single-player tests passed, multiplayer deferred
 
 ## 1. Purpose
 
@@ -39,38 +39,48 @@ This approach preserves decorative choices and reduces the risk of interfering w
 | Crafting stock | `false` |
 | Lid movement | Disabled (`Lid.Moves = false`) |
 | Inventory window title | Large Carved Wooden Cabinet |
-| Crafting | Own recipe and item identity; recipe and unlock requirements undecided |
+| Crafting | Carpenter (`0xbddd74e6`); 10 Wood Logs and 4 Nails in 0.1.0 |
 
-Catalog item and candidate template identifiers and item kind were verified on 31 December 2026 using Kiln 0.2.0-dev.33.45 and the current local client catalog. The template is in the Prop family and exposes model and static collider components. The catalog does not establish a direct item-to-template relationship. The proposed container configuration is ready for prototype implementation, but donor resolution, build validation and actual behaviour remain untested.
+Catalog item and candidate template identifiers and item kind were verified on 31 December 2026 using Kiln 0.2.0-dev.33.45 and the current local client catalog. The template is in the Prop family and exposes model and static collider components. The catalog does not establish a direct item-to-template relationship. The container configuration built, passed lint (0 errors, 0 warnings; licence info only), packaged and worked in-game on Kiln 0.2.0-dev.33.45. Baseline commit: `8baf97c`.
 
 ### Prototype acceptance criteria
 
-- [ ] Functional cabinet is separately craftable and placeable.
-- [ ] Correct cabinet model renders in-game.
-- [ ] Collision and interaction area suit the cabinet rather than the underlying chest.
-- [ ] Inventory opens and provides 48 usable slots.
-- [ ] Items can be deposited and retrieved, and survive saving and reloading.
-- [ ] Cabinet does not perform an inappropriate chest lid animation.
-- [ ] Original decorative cabinet remains available and unchanged.
-- [ ] Standard cabinet does not supply crafting stations as magical storage.
+- [x] Functional cabinet is separately craftable and placeable.
+- [x] Correct cabinet model renders in-game.
+- [x] Collision and interaction area suit the cabinet rather than the underlying chest.
+- [x] Inventory opens and provides 48 usable slots.
+- [x] Items can be deposited and retrieved, and survive saving and reloading.
+- [x] Cabinet does not perform an inappropriate chest lid animation.
+- [x] Original decorative cabinet remains available and unchanged.
+- [x] Standard cabinet does not supply crafting stations as magical storage.
 - [ ] Behaviour is verified in multiplayer, including shared access and inventory persistence.
-- [ ] Placement, dismantling and handling of stored contents are tested to prevent item loss.
+- [x] Placement, dismantling and handling of stored contents are tested to prevent item loss.
 
-The persistence, multiplayer and dismantling checks are proposed acceptance tests, not previously demonstrated capabilities.
+Single-player results reported by Becci on 31 December 2026: Carpenter recipe and costs, placement, collision, interaction, 48 slots, deposit/retrieval, save/reload, safe pickup/dismantling, original furniture unchanged and no crafting stock all passed. Screenshots also show decorative objects on shelves, custom naming and pickup blocked while storage contains items. Multiplayer is deferred until Gemma is available.
+
+### Agreed 0.1.1 refinements (pending)
+
+- Name: Large Carved Wooden Cabinet (Functional).
+- Rarity: Rare (blue).
+- Recipe: retain 10 Wood Logs and 4 Nails; add 10 String.
+- Require the Carpenter to have a sheltered bed; verify the exact Kiln mechanism before implementation.
+- Rebuild, lint, package and retest the changed properties.
+
+Future enhancement: investigate configurable crafting costs; keep fixed for the PoC.
 
 ## 4. Technical investigation and blockers
 
-Current Kiln documentation supports independent containers borrowing the appearance and collision of non-chest furniture through `Visual.Like`. This is the preferred prototype approach. The JSON form is `"visual": { "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden_Large" }` (no `item:` prefix). The specific cabinet identifier and actual behaviour still require validation.
+Current Kiln documentation supports independent containers borrowing the appearance and collision of non-chest furniture through `Visual.Like`. This is the preferred prototype approach. The JSON form is `"visual": { "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden_Large" }` (no `item:` prefix). The specific cabinet donor worked in the 0.1.0 in-game test.
 
 Sources checked 31 December 2026: [World Blocks API](https://frostdev.io/kiln/api/modding/world-blocks.html) and [Kiln 33.41 release notes](https://frostdev.io/kiln/announcements/dev-33-41).
 
 ### Rendering
 
-The 33.41 release notes document removal of incompatible starter animations when replacing container models. The earlier rendering blocker is therefore addressed by a documented mechanism; actual cabinet rendering remains untested. The preferred `Visual.Like` route also documents a non-moving lid for non-chest donors.
+The 33.41 release notes document removal of incompatible starter animations when replacing container models. The earlier rendering blocker is therefore addressed by a documented mechanism; cabinet rendering passed the 0.1.0 in-game test. The preferred `Visual.Like` route also documents a non-moving lid for non-chest donors.
 
 ### Collision
 
-`Visual.Model` alone retains the starter collision. Since 33.41, `Visual.Like` supports non-chest donors; the current World Blocks reference documents inheritance of their collision. This provides a route around the original small-chest collision blocker. Physical collision, placement bounds and inventory interaction hitbox must still be tested separately in-game. The documentation does not establish that the interaction hitbox follows this particular cabinet.
+`Visual.Model` alone retains the starter collision. Since 33.41, `Visual.Like` supports non-chest donors; the current World Blocks reference documents inheritance of their collision. This provides a route around the original small-chest collision blocker. Physical collision, placement and interaction hitbox passed the reported 0.1.0 in-game tests.
 
 ### Other open technical questions
 
@@ -105,7 +115,7 @@ Storage capacity should reflect furniture size and progression. The intended use
 
 The preferred longer-term design is to allow ordinary functional furniture to be upgraded or enchanted into magical storage, rather than make every cabinet magical by default.
 
-Magical variants should ideally behave like the game's magical chests, allowing crafting stations to use stored materials. Appropriate materials, progression requirements and recipes should make this an earned improvement.
+The magical version is an upgrade of the functional cabinet, not a replacement for the original decorative furniture. Magical variants should ideally behave like the game's magical chests, allowing crafting stations to use stored materials. Appropriate materials, progression requirements and recipes should make this an earned improvement.
 
 Open decisions:
 
@@ -133,14 +143,14 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 ### Phase 1 — Resolve technical feasibility
 
 - [x] Recheck current Kiln documentation and the earlier rendering issue; non-chest `Visual.Like` is documented from 33.41.
-- [x] Verify catalog identifiers and container/model configuration at the catalog and design level; build and runtime validation remain outstanding.
+- [x] Verify catalog identifiers and container/model configuration at the catalog and design level; build and runtime validation passed for 0.1.0.
 - [x] Identify documented cabinet collision inheritance via `Visual.Like`.
-- [ ] Verify physical collision, placement bounds and interaction hitbox in-game. (Requires the Phase 2 prototype; keep open until tested.)
+- [x] Verify physical collision, placement bounds and interaction hitbox in-game.
 
 ### Phase 2 — Minimum working cabinet
 
-- [ ] Create the independent 48-slot non-magical cabinet and recipe.
-- [ ] Test against the prototype acceptance criteria in Section 3.
+- [x] Create the independent 48-slot non-magical cabinet and recipe. (0.1.0 baseline; refinements pending.)
+- [ ] Test against the prototype acceptance criteria in Section 3. (Single-player passed; multiplayer deferred; retest 0.1.1 refinements.)
 - [ ] Document the required Kiln version and any remaining limitations.
 
 ### Phase 3 — Expand furniture range
@@ -163,6 +173,6 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 ## 9. Scope and current status
 
-The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. Implementation and in-game validation remain outstanding; the interaction hitbox is specifically unverified.
+The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 implementation and single-player validation passed. Multiplayer and agreed 0.1.1 refinements remain outstanding.
 
-This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; no in-game validation has yet been performed.
+This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; single-player in-game validation was completed on the same date. The minimum documented feature version is 33.41; the actual PoC was built and tested with 33.45, not 33.41.
