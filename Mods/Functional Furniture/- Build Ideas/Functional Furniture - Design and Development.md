@@ -468,7 +468,16 @@ Both native upgrade routes are now verified for the small carved cabinet. Genera
 
 ### Pricing configuration simplification (1 January 2027)
 
-Agreed: remove the conversion percentage setting; no upgrade percentage settings. Retain `RequireOriginalFurniture` (default true). First isolate the removal from chest-equivalent pricing: current functional recipes copy exact original decorative recipe ingredient stacks, with the optional original item. Chest-equivalent pricing remains the next implementation task. Existing configuration-file compatibility, build and in-game checks remain to be verified.
+Agreed: remove the conversion percentage setting; no upgrade percentage settings. Retain `RequireOriginalFurniture` (default true). First isolate the removal from chest-equivalent pricing: current functional recipes copy exact original decorative recipe ingredient stacks, with the optional original item. Chest-equivalent pricing remains the next implementation task. Version 0.1.20 acceptance: all six checks passed (1 January 2027):
+
+- [x] Configuration loads successfully.
+- [x] Percentage setting is no longer displayed.
+- [x] RequireOriginalFurniture remains available.
+- [x] Switch ON: original furniture plus normal material costs.
+- [x] Switch OFF: normal material costs only.
+- [x] Changing the switch updates recipes without restarting.
+
+The tested project version awaits local commit. Chest-equivalent pricing is not yet implemented.
 
 ## 7. Furniture that visibly reflects its contents
 
