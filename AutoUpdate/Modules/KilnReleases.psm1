@@ -36,17 +36,16 @@ function Get-KilnChannelVersion {
     )
 
     $Primary = "https://frostdev.io/kiln/updates/$Channel/latest.json"
+    $Backup = "https://github.com/$Repository/releases/download/updates-$Channel/latest.json"
     if ($Channel -eq 'stable') {
         $Backup = "https://github.com/$Repository/releases/latest/download/latest.json"
-        $Pattern = '^\d+\.\d+\.\d+$'
     }
-    else {
-        $Backup = "https://github.com/$Repository/releases/download/updates-dev/latest.json"
-        $Pattern = '^\d+\.\d+\.\d+(-dev\.\d+(\.\d+)*)?$'
+    if ($null -ne $Manifests) {
+        $Primary = $Manifests[$Channel].primary
+        $Backup = $Manifests[$Channel].fallback
     }
 
-    if ($Channel -eq 'beta') {
-        $Pattern = '^\d+\.\d+\.\d+(-dev\.\d+(\.\d+)*)?(\+beta\.\d+)?
+    $Missing = 0
     $Failures = @()
     foreach ($Uri in @($Primary, $Backup)) {
         $Response = Get-KilnManifestResponse -Uri $Uri
@@ -60,10 +59,24 @@ function Get-KilnChannelVersion {
         }
 
         $Manifest = $Response.Manifest
-        if ($Manifest.version -is [string] -and $Manifest.version -cmatch $Pattern) {
-            $Version = $Manifest.version
-            $Identity = $Manifest.kiln.channel
-            if ($Version -cmatch '\+beta\.(\d+)
+        $Version = $Manifest.version
+        $Identity = $Manifest.kiln.channel
+        if ($Version -is [string]) {
+            if ($Version -cmatch '^\d+\.\d+\.\d+(-dev\.\d+(\.\d+)*)?\+beta\.(\d+)$') {
+                if ($Channel -eq 'beta' -and $Identity -ceq 'beta' -and
+                    [string]$Manifest.kiln.beta -ceq $Matches[3]) {
+                    return ($Version -replace '\+beta\.', '-beta.')
+                }
+            }
+            elseif ($Version -cmatch '^\d+\.\d+\.\d+-dev\.\d+(\.\d+)*$') {
+                if ($Channel -in @('dev','beta') -and $Identity -ceq 'dev') {
+                    return $Version
+                }
+            }
+            elseif ($Version -cmatch '^\d+\.\d+\.\d+$' -and $Identity -ceq 'stable') {
+                return $Version
+            }
+        }
         $Failures += ('{0}: Invalid version or channel in manifest.' -f $Uri)
     }
 
@@ -92,322 +105,6 @@ function Get-KilnLatestRelease {
 
     $Version = Get-KilnChannelVersion -Channel dev -Repository $Repository -Manifests $Manifests
     if ($Version) { return $Version }
-    throw 'No public Kiln release manifest found.'
-}
-
-function Get-KilnVsCodeReleaseAsset {
-    param(
-        [Parameter(Mandatory)]
-        [string]$Tag,
-
-        [Parameter(Mandatory)]
-        [string]$Repository
-    )
-
-    $AssetJson = Invoke-KilnGitHubCommand -Arguments @(
-        'release',
-        'view',
-        $Tag,
-        '-R', $Repository,
-        '--json', 'assets'
-    )
-
-    try {
-        $Release = ($AssetJson -join [Environment]::NewLine) | ConvertFrom-Json -ErrorAction Stop
-    }
-    catch {
-        throw "Could not parse Kiln release assets: $_"
-    }
-
-    $ExtensionAssets = @(
-        $Release.assets |
-        Where-Object {
-            $_.name -match '^kiln-vscode-.+\.vsix$'
-        }
-    )
-
-    $AssetName = $null
-    $ExtensionVersion = 'Unknown'
-
-    if ($ExtensionAssets.Count -eq 1) {
-        $AssetName = $ExtensionAssets[0].name
-
-        if ($AssetName -match '^kiln-vscode-(.+)\.vsix$') {
-            $ExtensionVersion = $Matches[1]
-        }
-    }
-    elseif ($ExtensionAssets.Count -gt 1) {
-        Write-Warning 'Multiple VS Code extension assets found.'
-    }
-
-    [PSCustomObject]@{
-        AssetName = $AssetName
-        Version   = $ExtensionVersion
-    }
-}
-
-Export-ModuleMember -Function @(
-    'Get-KilnLatestRelease'
-    'Get-KilnVsCodeReleaseAsset'
-)
-
-    }
-    if ($null -ne $Manifests) {
-        $Primary = $Manifests[$Channel].primary
-        $Backup = $Manifests[$Channel].fallback
-    }
-
-    $Missing = 0
-    $Failures = @()
-    foreach ($Uri in @($Primary, $Backup)) {
-        $Response = Get-KilnManifestResponse -Uri $Uri
-        if ($Response.Status -eq 'NotFound') {
-            $Missing++
-            continue
-        }
-        if ($Response.Status -ne 'OK') {
-            $Failures += ('{0}: {1}' -f $Uri, $Response.Error)
-            continue
-        }
-
-        $Manifest = $Response.Manifest
-        if ($Manifest.version -is [string] -and
-            $Manifest.version -cmatch $Pattern -and
-            $Manifest.kiln.channel -ceq $Channel) {
-            return $Manifest.version
-        }
-        $Failures += ('{0}: Invalid version or channel in manifest.' -f $Uri)
-    }
-
-    if ($Missing -eq 2) {
-        return $null
-    }
-    throw "Could not resolve Kiln $Channel channel: $($Failures -join '; ')"
-}
-
-function Get-KilnLatestRelease {
-    param(
-        [Parameter(Mandatory)]
-        [string]$Repository
-    )
-
-    $Version = Get-KilnChannelVersion -Channel stable -Repository $Repository
-    if ($Version) {
-        return $Version
-    }
-
-    $Version = Get-KilnChannelVersion -Channel dev -Repository $Repository
-    if ($Version) {
-        return $Version
-    }
-
-    throw 'No public Kiln release manifest found.'
-}
-
-function Get-KilnVsCodeReleaseAsset {
-    param(
-        [Parameter(Mandatory)]
-        [string]$Tag,
-
-        [Parameter(Mandatory)]
-        [string]$Repository
-    )
-
-    $AssetJson = Invoke-KilnGitHubCommand -Arguments @(
-        'release',
-        'view',
-        $Tag,
-        '-R', $Repository,
-        '--json', 'assets'
-    )
-
-    try {
-        $Release = ($AssetJson -join [Environment]::NewLine) | ConvertFrom-Json -ErrorAction Stop
-    }
-    catch {
-        throw "Could not parse Kiln release assets: $_"
-    }
-
-    $ExtensionAssets = @(
-        $Release.assets |
-        Where-Object {
-            $_.name -match '^kiln-vscode-.+\.vsix$'
-        }
-    )
-
-    $AssetName = $null
-    $ExtensionVersion = 'Unknown'
-
-    if ($ExtensionAssets.Count -eq 1) {
-        $AssetName = $ExtensionAssets[0].name
-
-        if ($AssetName -match '^kiln-vscode-(.+)\.vsix$') {
-            $ExtensionVersion = $Matches[1]
-        }
-    }
-    elseif ($ExtensionAssets.Count -gt 1) {
-        Write-Warning 'Multiple VS Code extension assets found.'
-    }
-
-    [PSCustomObject]@{
-        AssetName = $AssetName
-        Version   = $ExtensionVersion
-    }
-}
-
-Export-ModuleMember -Function @(
-    'Get-KilnLatestRelease'
-    'Get-KilnVsCodeReleaseAsset'
-)
-) {
-                if ($Channel -eq 'beta' -and $Identity -ceq 'beta' -and
-                    [string]$Manifest.kiln.beta -ceq $Matches[1]) {
-                    return ($Version -replace '\+beta\.', '-beta.')
-                }
-            }
-            elseif ($Version -cmatch '-dev\.') {
-                if ($Channel -in @('dev','beta') -and $Identity -ceq 'dev') {
-                    return $Version
-                }
-            }
-            elseif ($Identity -ceq 'stable') {
-                return $Version
-            }
-        }
-        $Failures += ('{0}: Invalid version or channel in manifest.' -f $Uri)
-    }
-
-    if ($Missing -eq 2) {
-        return $null
-    }
-    throw "Could not resolve Kiln $Channel channel: $($Failures -join '; ')"
-}
-
-function Get-KilnLatestRelease {
-    param(
-        [Parameter(Mandatory)]
-        [string]$Repository
-    )
-
-    $Version = Get-KilnChannelVersion -Channel stable -Repository $Repository
-    if ($Version) {
-        return $Version
-    }
-
-    $Version = Get-KilnChannelVersion -Channel dev -Repository $Repository
-    if ($Version) {
-        return $Version
-    }
-
-    throw 'No public Kiln release manifest found.'
-}
-
-function Get-KilnVsCodeReleaseAsset {
-    param(
-        [Parameter(Mandatory)]
-        [string]$Tag,
-
-        [Parameter(Mandatory)]
-        [string]$Repository
-    )
-
-    $AssetJson = Invoke-KilnGitHubCommand -Arguments @(
-        'release',
-        'view',
-        $Tag,
-        '-R', $Repository,
-        '--json', 'assets'
-    )
-
-    try {
-        $Release = ($AssetJson -join [Environment]::NewLine) | ConvertFrom-Json -ErrorAction Stop
-    }
-    catch {
-        throw "Could not parse Kiln release assets: $_"
-    }
-
-    $ExtensionAssets = @(
-        $Release.assets |
-        Where-Object {
-            $_.name -match '^kiln-vscode-.+\.vsix$'
-        }
-    )
-
-    $AssetName = $null
-    $ExtensionVersion = 'Unknown'
-
-    if ($ExtensionAssets.Count -eq 1) {
-        $AssetName = $ExtensionAssets[0].name
-
-        if ($AssetName -match '^kiln-vscode-(.+)\.vsix$') {
-            $ExtensionVersion = $Matches[1]
-        }
-    }
-    elseif ($ExtensionAssets.Count -gt 1) {
-        Write-Warning 'Multiple VS Code extension assets found.'
-    }
-
-    [PSCustomObject]@{
-        AssetName = $AssetName
-        Version   = $ExtensionVersion
-    }
-}
-
-Export-ModuleMember -Function @(
-    'Get-KilnLatestRelease'
-    'Get-KilnVsCodeReleaseAsset'
-)
-
-    }
-    if ($null -ne $Manifests) {
-        $Primary = $Manifests[$Channel].primary
-        $Backup = $Manifests[$Channel].fallback
-    }
-
-    $Missing = 0
-    $Failures = @()
-    foreach ($Uri in @($Primary, $Backup)) {
-        $Response = Get-KilnManifestResponse -Uri $Uri
-        if ($Response.Status -eq 'NotFound') {
-            $Missing++
-            continue
-        }
-        if ($Response.Status -ne 'OK') {
-            $Failures += ('{0}: {1}' -f $Uri, $Response.Error)
-            continue
-        }
-
-        $Manifest = $Response.Manifest
-        if ($Manifest.version -is [string] -and
-            $Manifest.version -cmatch $Pattern -and
-            $Manifest.kiln.channel -ceq $Channel) {
-            return $Manifest.version
-        }
-        $Failures += ('{0}: Invalid version or channel in manifest.' -f $Uri)
-    }
-
-    if ($Missing -eq 2) {
-        return $null
-    }
-    throw "Could not resolve Kiln $Channel channel: $($Failures -join '; ')"
-}
-
-function Get-KilnLatestRelease {
-    param(
-        [Parameter(Mandatory)]
-        [string]$Repository
-    )
-
-    $Version = Get-KilnChannelVersion -Channel stable -Repository $Repository
-    if ($Version) {
-        return $Version
-    }
-
-    $Version = Get-KilnChannelVersion -Channel dev -Repository $Repository
-    if ($Version) {
-        return $Version
-    }
-
     throw 'No public Kiln release manifest found.'
 }
 
