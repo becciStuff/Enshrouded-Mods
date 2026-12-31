@@ -241,6 +241,7 @@ Agreed prerequisite: establish the furniture construction process using the exis
 - [ ] Create a dedicated Furniture Workbench using the existing Decorative Bench model and the proven BecciSigns workshop approach. Carpenter crafts the bench; custom model deferred. Verify recipe, crafting, placement, interaction and menu before changing cabinet recipes.
 - [ ] Move functional and magical crafting recipes to the Furniture Workbench; organise menu categories and preserve native in-place enchanting and existing identities.
 - [ ] Implement decorative-to-functional conversion requiring the original decorative item plus additional materials by default. Investigate configurable costs and an option to omit the decorative ingredient; keep magical crafting and enchanting material costs consistent. Exact costs and configuration mechanism remain undecided.
+- [ ] Investigate whether Kiln can inherit or reproduce the original decorative furniture recipe's unlock conditions for its functional and magical conversion recipes. Avoid showing conversion recipes before the original furniture is unlocked, where supported. Verify that disabling the decorative ingredient through configuration does not bypass vanilla progression; preserve equivalent unlock requirements independently of ingredient costs. Leave vanilla recipes unchanged.
 - [ ] Verify the construction process and existing storage behaviour before catalogue expansion.
 
 - [ ] Select the next furniture types after the cabinet works reliably.
