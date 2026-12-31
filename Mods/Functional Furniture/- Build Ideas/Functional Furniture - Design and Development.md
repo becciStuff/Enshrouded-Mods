@@ -517,7 +517,7 @@ Implementation commit: `a227c14`. The cabinet upgrade pricing method now also co
 - [x] Magical enlargement displays correct costs.
 - [x] Magical enlargement succeeds.
 
-Because the JSON fallback quantities already match vanilla, these gameplay checks establish correct behaviour but do not independently distinguish successful runtime copying from fallback pricing. Verify the existing upgrade-pricing log messages before marking dynamic enlargement lookup independently confirmed. No additional diagnostic code is required.
+Runtime copying independently confirmed by user-provided kiln.log lines 4890–4894 (12:31:35.768): all five cabinet upgrade recipes logged successful copying from the correct vanilla references, including both 32-slot enlargement routes. The gameplay checks and logs together verify dynamic upgrade pricing for the prototype. No additional diagnostic code is required.
 
 Next: consolidate the pricing mechanisms into reusable capacity-based selection, preserving the optional decorative-item requirement and existing furniture capacities until migration is agreed. The tested project version awaits local commit.
 
