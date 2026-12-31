@@ -125,6 +125,12 @@
           "Material_T3_Fog_Essence02_ShroudFragment": 5,
           "Material_T3_Alchemical_Base": 1
         }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "31fa14a4-31d0-5914-b5d7-a27b1d2a427d",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.carved-cabinet-32-magical.prop"
       }
     },
     "carved-cabinet-32": {
