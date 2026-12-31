@@ -210,6 +210,8 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 
 **Numeric comparison implementation checkpoint:** `612cd1b` adds exported `Compare-KilnVersion` to KilnReleases; `b939899` adds 14 targeted cases. Compare numeric base, dev segments and beta counters; final supersedes beta of the same base/build. For equal numeric base, non-dev supersedes dev; longer equal-prefix dev segment sequences sort later (local ordering decisions). Accept CLI/tag prefixes and both beta notations; reject unsupported versions. Pending local verification: 34 targeted and 155 full regression tests expected. Comparison is not yet wired into installation decisions; downgrade/channel-switch safeguards remain next. No installation attempted.
 
+**Numeric comparison verified:** Becci confirmed 34/34 targeted tests (327 ms) and 155/155 full regression tests (18 files, 5.11 seconds, PowerShell 5.1, Pester 6.3.0). Comparison function verified; integration into update decisions and channel-switch safeguards remain outstanding. No installation attempted.
+
 ### 11.3 Extract component and project updates
 
 - [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
