@@ -7,6 +7,12 @@
       "description": "A carved wooden cabinet providing practical household storage.",
       "tweak": { "rarity": "Rare", "generateRarity": false },
       "visual": { "like": "Prop_Decoration_T1_Cabinet_Carved_Wooden_Large" },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "399dfdce-283f-51ef-bbe9-e2e83acbd6ed",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "9a0dda00-bd5e-5946-8a5f-ae5115898437",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
+      },
       "slots": 48,
       "craftingStock": false,
       "areaDeposit": false,
@@ -41,6 +47,16 @@
           "Material_T3_Alchemical_Base": 1
         }
       }
+    }
+  },
+  "recipes": {
+    "large-carved-cabinet-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1
+      },
+      "output": "large-carved-cabinet-magical"
     }
   }
 }
