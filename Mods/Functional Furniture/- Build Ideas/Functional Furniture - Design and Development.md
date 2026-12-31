@@ -2,7 +2,7 @@
 
 **Game:** Enshrouded  
 **Modding framework:** Kiln  
-**Status:** Working 0.1.5 modular JSON architecture, Furniture Workbench, decorative conversion and native enchanting; configuration, progression and multiplayer checks outstanding
+**Status:** Development version 0.1.13; modular JSON, Furniture Workbench, decorative conversion, native enchanting, configurable functional costs and initial automatic recipe discovery implemented; deployment automation verified for Functional Furniture; remaining acceptance, progression and multiplayer checks outstanding
 
 ## 1. Purpose
 
@@ -346,20 +346,27 @@ Remaining checks: actual shelf enchanting and material consumption, preservation
 
 These observations describe local development testing, not a claim that versions 0.1.6–0.1.9 have been committed or released.
 
-### Deployment automation — planned tooling task
+### Deployment automation — implemented, initial verification passed
 
-Agreed 1 January 2027: increment the patch version in the mod's `.csproj` once before every development deployment, including small fixes (e.g. 0.1.11 → 0.1.12). Verify the Game folder entry in Kiln's Mods list, not the older overridden `.kiln` package. The 0.1.11 Game folder entry was confirmed in-game.
+Agreed 1 January 2027: increment the patch version in the mod's `.csproj` once before every development deployment, including small fixes. Verify the Game folder entry in Kiln's Mods list, not the older overridden package.
 
-- [ ] Review BecciSigns `build-mod.ps1` for reusable functionality.
-- [ ] Create a reusable Kiln deployment mechanism, compatible with Windows PowerShell 5.1.
-- [ ] Automatically increment the patch version before each deployment.
-- [ ] Integrate with VS Code Tasks (`tasks.json`) for convenient execution.
-- [ ] Allow selection of the mod to deploy.
-- [ ] Report build errors, warnings, deployment result and version.
-- [ ] Retain command-line support independent of VS Code.
-- [ ] Verify version increments, deployment and hot reload.
+- [x] Review BecciSigns `build-mod.ps1` for reusable functionality.
+- [x] Create reusable Kiln deployment mechanism in `Tools/Deploy-Mod.ps1`, tested with Windows PowerShell 5.1.
+- [x] Automatically increment the patch version before each deployment.
+- [x] Integrate with VS Code Tasks (`.vscode/tasks.json`).
+- [x] Allow selection of the mod to deploy (static picker: Functional Furniture and BecciSigns; only Functional Furniture tested).
+- [x] Report build output, deployment result and version; explicitly display the hot reload request.
+- [ ] Verify standalone command-line invocation (implemented but not independently tested).
+- [x] Verify version increments, deployment and hot reload in Functional Furniture.
+- [ ] Verify failure handling and deployment of another mod.
 
-Preferred approach: reuse a PowerShell script underneath VS Code Tasks rather than introduce npm or another build system. Review existing tooling before choosing the implementation. This is a planned tooling improvement, not a prerequisite for completing the current furniture acceptance tests. No automation implemented yet.
+Use Terminal > Run Task > Kiln: Deploy Mod, or Ctrl+Shift+B. Select the mod and confirm the game directory. The script calls Kiln deploy with --reload; no separate pack/import required. Two successful deployments incremented 0.1.11 to 0.1.12 and then 0.1.13, taking 4.1 and 3.4 seconds respectively. The Game folder entry displayed 0.1.13 in the running game. Source files verified on the pushed branch through commit 287fe75. Existing BecciSigns packaging script remains unchanged. The script retains the incremented version on deployment failure to avoid reusing a potentially partially deployed version; failure behaviour is untested. The Tools directory is ignored, so the script was explicitly force-staged; CLI binaries remain ignored. The task's default game path is Becci's local installation, editable at the prompt.
+
+### Automatic recipe discovery — 0.1.11–0.1.13 progress
+
+The pushed implementation through commit 287fe75 removes per-furniture C# mappings. It reads registered definitions owned by this mod, identifies Furniture Workbench conversion recipes whose output item's base matches an original decorative ingredient in the registered definition, and resolves the original recipe by output item, excluding custom recipe IDs. Missing or ambiguous original recipes and unsupported output quantities are skipped with warnings. Costs are applied only to discovered functional recipes, using the original recipe's live inputs, the configured percentage rounded up, and the optional decorative ingredient. The original relationship is derived from registered definitions rather than modified live inputs.
+
+Initial hot-reload logs identified both the Large Carved Wooden Cabinet (original recipe 0x0f11b46a, functional 0x02811481) and Primitive Stone Shelf (original 0xc6102684, functional 0x66be8eb5), and reported both configured. Build succeeded. Full restart, live configuration regression, actual ingredient quantities, magical recipe regression and a third furniture type without C# changes remain outstanding. Missing/ambiguous recipe handling is implemented but not runtime-tested. Do not mark the Phase 3 discovery task complete yet.
 
 ## 7. Furniture that visibly reflects its contents
 
@@ -395,7 +402,7 @@ Agreed prerequisite: establish the furniture construction process using the exis
 - [x] Implement decorative-to-functional conversion requiring the original decorative item plus additional materials by default (verified in 0.1.4).
 - [x] Establish modular JSON architecture before catalogue expansion (0.1.5; cross-file references, nine single-player checks and twelve existing identities verified; Section 6B).
 - [ ] Investigate and implement configurable costs and an option to omit the decorative ingredient; keep magical crafting and enchanting material costs consistent. Configuration mechanism and final balance remain undecided.
-- [ ] Remove per-furniture hard-coded recipe mappings from `FunctionalFurnitureMod.cs` before wider catalogue expansion. The local 0.1.9 implementation uses a shared `ApplyRecipeCost` method but still requires one call per furniture item. Investigate automatic discovery through the version-specific Kiln Content API: enumerate and identify only this mod's functional conversion recipes, resolve their original decorative items and original recipes, and preserve the original relationship independently of live ingredient edits (including when the decorative ingredient is disabled). Handle missing or ambiguous original recipes safely; never modify vanilla or magical recipes through the functional-cost calculation. Prefer discovery from existing furniture definitions without duplicated metadata; if unsupported, consider a separate data mapping file rather than growing C# lists. Verify both existing furniture types, startup, live configuration, hot reload and adding a third item without C# changes. No discovery mechanism is yet verified or selected.
+- [ ] Remove per-furniture hard-coded recipe mappings from `FunctionalFurnitureMod.cs` before wider catalogue expansion. The local 0.1.9 implementation uses a shared `ApplyRecipeCost` method but still requires one call per furniture item. Investigate automatic discovery through the version-specific Kiln Content API: enumerate and identify only this mod's functional conversion recipes, resolve their original decorative items and original recipes, and preserve the original relationship independently of live ingredient edits (including when the decorative ingredient is disabled). Handle missing or ambiguous original recipes safely; never modify vanilla or magical recipes through the functional-cost calculation. Prefer discovery from existing furniture definitions without duplicated metadata; if unsupported, consider a separate data mapping file rather than growing C# lists. Verify both existing furniture types, startup, live configuration, hot reload and adding a third item without C# changes. Automatic discovery is implemented and initial two-item hot reload verified in 0.1.11–0.1.13; remaining acceptance tests are recorded in Section 6C.
 - [ ] Investigate whether Kiln can inherit or reproduce the original decorative furniture recipe's unlock conditions for its functional and magical conversion recipes. Avoid showing conversion recipes before the original furniture is unlocked, where supported. Verify that disabling the decorative ingredient through configuration does not bypass vanilla progression; preserve equivalent unlock requirements independently of ingredient costs. Leave vanilla recipes unchanged.
 - [x] Verify the construction process and existing storage behaviour in single-player (all ten 0.1.4 tests passed; multiplayer remains outstanding).
 
