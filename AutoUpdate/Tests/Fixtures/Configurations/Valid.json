@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "paths": {
+    "modRoot": "Mods",
+    "cliDirectory": "CLI",
+    "backupDirectory": "Backups"
+  },
+  "components": { "cli": false, "templates": false, "vscodeExtension": false },
+  "projects": {
+    "autoDiscover": false,
+    "searchDirectories": ["Mods"],
+    "registered": []
+  }
+}

@@ -1,4 +1,4 @@
-﻿<Project Sdk="Kiln.Sdk/0.2.0-dev.33.42">
+﻿<Project Sdk="Kiln.Sdk/0.2.0-dev.33.45">
   <PropertyGroup>
     <KilnModId>becci-signs</KilnModId>
     <KilnModName>BecciSigns</KilnModName>

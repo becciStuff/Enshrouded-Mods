@@ -1,7 +1,9 @@
-﻿param(
+param(
     [switch]$CheckOnly,
     [switch]$ViewConfiguration,
     [switch]$Update,
+    [switch]$AllowDowngrade,
+    [switch]$AllowChannelSwitch,
     [switch]$History,
     [switch]$Rollback,
     [switch]$VerifyRestorePoint,
@@ -10,11 +12,26 @@
     [string]$ModRoot,
     [string]$CliDirectory,
     [switch]$ShowUpdaterVersion,
+    [ValidateSet('release','stable','beta')]
+    [string]$ReleaseChannel,
+    [ValidateSet('release','stable','beta')]
+    [string]$SetReleaseChannel,
     [string]$ConfigPath = (Join-Path $PSScriptRoot "config.json")
 )
 
 # Updater version (independent of the installed Kiln version)
 $UpdaterVersion = '0.4.4'
+
+if (($AllowDowngrade -or $AllowChannelSwitch) -and (-not $Update -or $CheckOnly -or $ShowUpdaterVersion)) {
+    throw 'Update authorisation switches require Update mode.'
+}
+
+if ($SetReleaseChannel -and ($ReleaseChannel -or $CheckOnly -or $Update -or $ViewConfiguration -or $History -or $Rollback -or $VerifyRestorePoint -or $Version -or $ShowUpdaterVersion)) {
+    throw 'SetReleaseChannel must be used as a standalone operating mode.'
+}
+if ($ReleaseChannel -and (-not ($CheckOnly -or $Update) -or $Version -or $ShowUpdaterVersion)) {
+    throw 'ReleaseChannel requires CheckOnly or Update without a specific Version.'
+}
 
 if ($ShowUpdaterVersion) {
     Write-Output $UpdaterVersion
@@ -29,150 +46,114 @@ if (@($CheckOnly, $Update, $ViewConfiguration, $History, $Rollback, $VerifyResto
     throw "Choose only one operating mode."
 }
 
-
-
 # Load configuration without modifying it.
-$ConfigPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ConfigPath)
-if (-not (Test-Path -LiteralPath $ConfigPath -PathType Leaf)) {
-    throw "Configuration not found: $ConfigPath"
+Import-Module (
+    Join-Path $PSScriptRoot 'Modules\KilnConfiguration.psm1'
+) -Force -ErrorAction Stop
+
+$ConfigurationParams = @{
+    ConfigPath = $ConfigPath
 }
-$Settings = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($Settings.schemaVersion -ne 1) { throw "Unsupported configuration schema version." }
-$ConfigDirectory = Split-Path -Parent $ConfigPath
+
+if ($PSBoundParameters.ContainsKey('ModRoot')) {
+    $ConfigurationParams.ModRoot = $ModRoot
+}
+
+if ($PSBoundParameters.ContainsKey('CliDirectory')) {
+    $ConfigurationParams.CliDirectory = $CliDirectory
+}
+
+$Configuration = Read-KilnConfiguration @ConfigurationParams
+
+$ConfigPath = $Configuration.ConfigPath
+$ConfigDirectory = $Configuration.ConfigDirectory
+$Settings = $Configuration.Settings
+$ModRoot = $Configuration.ModRoot
+$CliDirectory = $Configuration.CliDirectory
+$BackupDirectory = $Configuration.BackupDirectory
+$ComponentEnabled = $Configuration.ComponentEnabled
+$AutoDiscover = $Configuration.AutoDiscover
+$Registered = $Configuration.Registered
+$HasModRootOverride = $Configuration.HasModRootOverride
+$SearchRoots = $Configuration.SearchRoots
+$ReleaseDiscovery = $Configuration.ReleaseDiscovery
+$Distribution = $Configuration.Distribution
+if ($ReleaseChannel) {
+    $ReleaseDiscovery.Channel = $ReleaseChannel.ToLowerInvariant()
+}
+
 function Resolve-ConfigPath {
     param([string]$Value)
-    if ([string]::IsNullOrWhiteSpace($Value)) { throw "Configuration path must not be empty." }
-    if (-not [System.IO.Path]::IsPathRooted($Value)) {
-        $Value = Join-Path $ConfigDirectory $Value
-    }
-    return [System.IO.Path]::GetFullPath($Value)
-}
-if (-not $PSBoundParameters.ContainsKey('ModRoot')) {
-    $ModRoot = Resolve-ConfigPath $Settings.paths.modRoot
-}
-else {
-    $ModRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($ModRoot)
-}
-if (-not $PSBoundParameters.ContainsKey('CliDirectory')) {
-    $CliDirectory = Resolve-ConfigPath $Settings.paths.cliDirectory
-}
-else {
-    $CliDirectory = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($CliDirectory)
-}
-$BackupDirectory = Resolve-ConfigPath $Settings.paths.backupDirectory
-if (-not (Test-Path -LiteralPath $ModRoot -PathType Container)) {
-    throw "Mod root directory not found: $ModRoot"
-}
-if (Test-Path -LiteralPath $CliDirectory -PathType Leaf) { throw "CLI directory points to a file: $CliDirectory" }
-if (Test-Path -LiteralPath $BackupDirectory -PathType Leaf) { throw "Backup directory points to a file: $BackupDirectory" }
 
-# Optional settings; older configuration files retain previous behaviour.
-$ComponentEnabled = @{}
-foreach ($key in @('cli', 'templates', 'vscodeExtension')) {
-    $value = $Settings.components.$key
-    if ($null -ne $value -and $value -isnot [bool]) { throw "components.$key must be a boolean." }
-    $ComponentEnabled[$key] = ($null -eq $value -or $value)
+    Resolve-KilnConfigPath $Value $ConfigDirectory
 }
-$AutoDiscover = $true
-if ($null -ne $Settings.projects.autoDiscover) {
-    if ($Settings.projects.autoDiscover -isnot [bool]) { throw 'projects.autoDiscover must be a boolean.' }
-    $AutoDiscover = $Settings.projects.autoDiscover
-}
-$Registered = @{}
-foreach ($entry in $Settings.projects.registered) {
-    if ($null -eq $entry) { continue }
-    if ($entry.enabled -isnot [bool] -or $entry.automaticUpdate -isnot [bool]) {
-        throw 'Registered projects require boolean enabled and automaticUpdate settings.'
-    }
-    $path = Resolve-ConfigPath $entry.path
-    if ([IO.Path]::GetExtension($path) -ne '.csproj') { throw "Not a csproj path: $path" }
-    if ($Registered.ContainsKey($path)) { throw "Duplicate registered project: $path" }
-    $Registered[$path] = $entry
-}
-$HasModRootOverride = $PSBoundParameters.ContainsKey('ModRoot')
-$SearchRoots = @($ModRoot)
-if ($null -ne $Settings.projects.searchDirectories -and -not $PSBoundParameters.ContainsKey('ModRoot')) {
-    $SearchRoots = @($Settings.projects.searchDirectories | ForEach-Object { Resolve-ConfigPath $_ })
-}
+Import-Module (
+    Join-Path $PSScriptRoot 'Modules\KilnConsole.psm1'
+) -Force -ErrorAction Stop
 
-function Show-Separator {
-    $width = 64
-
-    if ($Host.Name -notlike '*ISE*') {
-        try {
-            $windowWidth = $Host.UI.RawUI.WindowSize.Width
-
-            if ($windowWidth -gt 0) {
-                $width = [Math]::Max(
-                    1, [Math]::Min(76, $windowWidth - 2)
-                )
-            }
-        }
-        catch {}
-    }
-
-    Write-Host ('-' * $width) -ForegroundColor Gray
-}
 function Show-Header {
     param([string]$Screen)
-    Write-Host ''
-    Write-Host "KILN DEVELOPMENT UPDATER - v$UpdaterVersion" -ForegroundColor Cyan
-    Write-Host $Screen -ForegroundColor Gray
-    Show-Separator
+
+    Show-KilnHeader -Screen $Screen -UpdaterVersion $UpdaterVersion
 }
-function Show-MenuSection {
-    param([string]$Label)
-    Write-Host ''
-    Write-Host $Label -ForegroundColor Cyan
-}
-function Show-MenuOption {
-    param([string]$Key, [string]$Label)
-    Write-Host "  [$Key] " -ForegroundColor Cyan -NoNewline
-    Write-Host $Label -ForegroundColor White
-}
-function Wait-ForContinue {
-    Write-Host ''
-    Read-Host 'Press Enter to continue' | Out-Null
-}
-# Local inspection only; a failed probe must not prevent other checks.
-function Get-LocalVersionOutput {
-    param([string]$Command, [string[]]$Arguments)
-    try {
-        $output = & $Command @Arguments 2>&1 | Out-String
-        if ($LASTEXITCODE -ne 0) { return $null }
-        return $output.Trim()
+
+Import-Module (
+    Join-Path $PSScriptRoot 'Modules\KilnInstallation.psm1'
+) -Force -ErrorAction Stop
+
+Import-Module (
+    Join-Path $PSScriptRoot 'Modules\KilnProjects.psm1'
+) -Force -ErrorAction Stop
+
+Import-Module (
+    Join-Path $PSScriptRoot 'Modules\KilnReleases.psm1'
+) -Force -ErrorAction Stop
+
+Import-Module (
+    Join-Path $PSScriptRoot 'Modules\KilnProjectManagement.psm1'
+) -Force -ErrorAction Stop
+
+function Set-ConfiguredReleaseChannel {
+    param($Draft, [string]$Channel)
+
+    $Channel = $Channel.ToLowerInvariant()
+    $Current = Resolve-KilnReleaseDiscovery $Draft.releaseDiscovery
+    if ($Current.Channel -eq $Channel) {
+        Write-Host "Release channel already set to $Channel."
+        return
     }
-    catch { return $null }
+    if ($null -eq $Draft.releaseDiscovery) {
+        $Draft | Add-Member -NotePropertyName releaseDiscovery -NotePropertyValue ([PSCustomObject]@{}) -Force
+    }
+    $Draft.releaseDiscovery | Add-Member -NotePropertyName channel -NotePropertyValue $Channel -Force
+    $null = Resolve-KilnReleaseDiscovery $Draft.releaseDiscovery
+    Save-ProjectSettings -Draft $Draft -ConfigPath $ConfigPath -ConfigDirectory $ConfigDirectory
+}
+
+if ($SetReleaseChannel) {
+    Set-ConfiguredReleaseChannel -Draft $Settings -Channel $SetReleaseChannel
+    return
 }
 
 function Show-LocalInstallation {
     param([string]$Component)
+
+    $CommandAvailable = $true
+
     switch ($Component) {
-        'cli' {
-            $exe = Join-Path $CliDirectory 'kiln.exe'
-            Write-Host "  Executable: $exe"
-            if (Test-Path -LiteralPath $exe -PathType Leaf) {
-                $v = Get-LocalVersionOutput $exe @('--version')
-                if ($v) { Write-Host "  Installed: $v" } else { Write-Host '  Executable exists; version check failed.' -ForegroundColor Yellow }
-            }
-            else { Write-Host '  Not found at configured path.' -ForegroundColor Yellow }
-        }
         'templates' {
-            if (-not (Get-Command dotnet -ErrorAction SilentlyContinue)) { Write-Host '  Unknown: dotnet unavailable.'; return }
-            $v = Get-LocalVersionOutput 'dotnet' @('new', 'uninstall')
-            if (-not $v) { Write-Host '  Unknown: template inspection failed.' }
-            elseif ($v -match 'Kiln\.Templates\s+Version:\s+([^\s]+)') { Write-Host "  Installed: $($Matches[1])" }
-            elseif ($v -match 'Kiln\.Templates') { Write-Host '  Package detected; version not recognised.' }
-            else { Write-Host '  Not detected in template listing.' }
+            $CommandAvailable = [bool](Get-Command dotnet -ErrorAction SilentlyContinue)
         }
+
         'vscodeExtension' {
-            if (-not (Get-Command code -ErrorAction SilentlyContinue)) { Write-Host '  Unknown: VS Code CLI unavailable.'; return }
-            $v = Get-LocalVersionOutput 'code' @('--list-extensions', '--show-versions')
-            if ($null -eq $v) { Write-Host '  Unknown: extension inspection failed.' }
-            elseif ($v -match '(?m)^kiln\.kiln-vscode@([^\r\n]+)') { Write-Host "  Installed: $($Matches[1])" }
-            else { Write-Host '  Not detected in VS Code extension listing.' }
+            $CommandAvailable = [bool](Get-Command code -ErrorAction SilentlyContinue)
         }
     }
+
+    Show-KilnLocalInstallation `
+        -Component $Component `
+        -CliDirectory $CliDirectory `
+        -CommandAvailable $CommandAvailable
 }
 
 # Read-only configuration overview (local tool checks only).
@@ -183,6 +164,19 @@ function Show-Configuration {
     Write-Host "=== Configuration file ===" -ForegroundColor Cyan
     Write-Host "File: $ConfigPath"
     Write-Host "Schema version: $($Settings.schemaVersion)"
+    Write-Host "Release channel: $($ReleaseDiscovery.Channel)"
+    Write-Host "Discovery method: $($ReleaseDiscovery.Method)"
+    Write-Host "Distribution repository: $($Distribution.repository)"
+    Write-Host "NuGet feed pattern: $($Distribution.feedUrlPattern)"
+    Write-Host "SDK download pattern: $($Distribution.sdkDownloadUrlPattern)"
+    Write-Host "CLI download pattern: $($Distribution.cliDownloadUrlPattern)"
+    foreach ($name in @('stable','dev','beta')) {
+        Write-Host "$name tag pattern: $($ReleaseDiscovery.TagPatterns[$name])"
+    }
+    foreach ($name in @('stable', 'dev', 'beta')) {
+        Write-Host "$name primary: $($ReleaseDiscovery.Manifests[$name].primary)"
+        Write-Host "$name fallback: $($ReleaseDiscovery.Manifests[$name].fallback)"
+    }
     Write-Host ""
     Write-Host "=== Directories (resolved) ===" -ForegroundColor Cyan
     Write-Host "Mod root: $ModRoot"
@@ -261,343 +255,7 @@ function Show-Configuration {
 
 if ($ViewConfiguration) { Show-Configuration; return }
 
-# Format serialized JSON without modifying quoted strings or escaped characters.
-function Format-ConfigurationJson {
-    param([string]$Json)
-    $tokens = [regex]::Matches($Json, '"(?:\\.|[^"\\])*"|[{}\[\],:]|[^\s{}\[\],:"]+')
-    $result = New-Object System.Text.StringBuilder
-    $depth = 0
-    for ($i = 0; $i -lt $tokens.Count; $i++) {
-        $token = $tokens[$i].Value
-        $next = if ($i + 1 -lt $tokens.Count) { $tokens[$i + 1].Value } else { '' }
-        $previous = if ($i -gt 0) { $tokens[$i - 1].Value } else { '' }
-        switch -CaseSensitive ($token) {
-            { $_ -eq '{' -or $_ -eq '[' } {
-                [void]$result.Append($token)
-                $depth++
-                if ($next -ne '}' -and $next -ne ']') { [void]$result.Append("`n" + ('  ' * $depth)) }
-            }
-            { $_ -eq '}' -or $_ -eq ']' } {
-                $depth--
-                if ($previous -ne '{' -and $previous -ne '[') { [void]$result.Append("`n" + ('  ' * $depth)) }
-                [void]$result.Append($token)
-            }
-            ',' { [void]$result.Append(",`n" + ('  ' * $depth)) }
-            ':' { [void]$result.Append(': ') }
-            default { [void]$result.Append($token) }
-        }
-    }
-    return ($result.ToString() + "`n")
-}
-
-function Get-ConfiguredSearchRoots {
-    param($Draft)
-    if ($HasModRootOverride) { return $ModRoot }
-    if ($null -eq $Draft.projects.searchDirectories) { return $ModRoot }
-    foreach ($directory in $Draft.projects.searchDirectories) { Resolve-ConfigPath $directory }
-}
-
-function Show-SearchDirectoryManager {
-    param($Draft)
-    while ($true) {
-        $directories = if ($null -eq $Draft.projects.searchDirectories) { @($Draft.paths.modRoot) } else { @($Draft.projects.searchDirectories) }
-        $directories = @($directories | Where-Object { $null -ne $_ })
-        Clear-Host
-        Show-Header 'Search Directories'
-        Show-MenuSection "Configured search directories ($($directories.Count))"
-
-        if ($HasModRootOverride) {
-            Write-Warning "Current session uses ModRoot override: $ModRoot. Saved changes apply when no override is supplied."
-        }
-
-        if ($directories.Count -eq 0) {
-            Write-Host '  No search directories configured.' -ForegroundColor Gray
-        }
-
-        for ($i = 0; $i -lt $directories.Count; $i++) {
-            $resolved = Resolve-ConfigPath $directories[$i]
-            $folderName = Split-Path -Path $resolved -Leaf
-
-            if (-not $folderName) {
-                $folderName = $resolved
-            }
-
-            $status = if (Test-Path -LiteralPath $resolved -PathType Container) {
-                'Available'
-            }
-            else {
-                'Missing'
-            }
-
-            Write-Host "  [$($i + 1)] $folderName" -ForegroundColor Cyan
-            Write-Host "      $resolved" -ForegroundColor Gray
-
-            if (-not [IO.Path]::IsPathRooted($directories[$i])) {
-                Write-Host "      Relative path: $($directories[$i])" -ForegroundColor Gray
-            }
-
-            $color = if ($status -eq 'Available') { 'Green' } else { 'Yellow' }
-            Write-Host "      $status" -ForegroundColor $color
-
-            if ($i -lt ($directories.Count - 1)) {
-                Write-Host ''
-            }
-        }
-
-        Show-Separator
-        Show-MenuSection 'Directory actions'
-        Show-MenuOption A 'Add search directory'
-        Show-MenuOption R 'Remove search directory'
-        Show-Separator
-        Show-MenuOption 0 'Return to project management'
-        Write-Host ''
-        $choice = Read-Host 'Select an option'
-        if ($choice -eq '0') { return }
-        try {
-            if ($choice -eq 'A') {
-                $value = (Read-Host 'Directory path (relative to config or absolute; blank cancels)').Trim().Trim('"')
-                if (-not $value) { continue }
-                $resolved = Resolve-ConfigPath $value
-                if (-not (Test-Path -LiteralPath $resolved -PathType Container)) { throw 'Select an existing directory.' }
-                if (@($directories | ForEach-Object { (Resolve-ConfigPath $_).TrimEnd([char[]]@('\', '/')) }) -contains $resolved.TrimEnd([char[]]@('\', '/'))) { throw 'Directory is already configured.' }
-                $directories += $value
-            }
-            elseif ($choice -eq 'R') {
-                $pick = Read-Host 'Directory number to remove (0 cancels)'
-                if ($pick -eq '0') { continue }
-                $n = 0
-                if (-not [int]::TryParse($pick, [ref]$n) -or $n -lt 1 -or $n -gt $directories.Count) { throw 'Invalid directory selection.' }
-                if ((Read-Host 'Remove search directory? Registered projects and files are not removed. [y/N]') -notmatch '^(y|yes)$') { continue }
-                $directories = @(for ($j = 0; $j -lt $directories.Count; $j++) { if ($j -ne ($n - 1)) { $directories[$j] } })
-            }
-            else { throw 'Invalid selection.' }
-            $Draft.projects | Add-Member -NotePropertyName searchDirectories -NotePropertyValue @($directories) -Force
-            Save-ProjectSettings $Draft
-        }
-        catch {
-            Write-Host $_.Exception.Message -ForegroundColor Red
-            $Draft = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
-        }
-        Wait-ForContinue
-    }
-}
-
 # Project configuration editor. Save atomically and keep the previous JSON.
-function Save-ProjectSettings {
-    param($Draft)
-    $temp = Join-Path $ConfigDirectory ('.kiln-config-' + [guid]::NewGuid() + '.tmp')
-    $backup = "$ConfigPath.$([guid]::NewGuid()).backup"
-    try {
-        $original = $Draft | ConvertTo-Json -Depth 20 -Compress
-        $json = Format-ConfigurationJson $original
-        $roundTrip = $json | ConvertFrom-Json | ConvertTo-Json -Depth 20 -Compress
-        if ($roundTrip -cne $original) { throw "Configuration formatting validation failed; original file retained." }
-        [IO.File]::WriteAllText($temp, $json, [Text.UTF8Encoding]::new($false))
-        [IO.File]::Replace($temp, $ConfigPath, $backup)
-        Write-Host "Configuration saved. Backup: $backup" -ForegroundColor Green
-    }
-    finally {
-        if (Test-Path -LiteralPath $temp) { Remove-Item -LiteralPath $temp -Force }
-    }
-}
-function Test-NewProjectPath {
-    param([string]$InputPath, $Entries, [int]$IgnoreIndex = -1)
-    $path = Resolve-ConfigPath ($InputPath.Trim().Trim('"'))
-    if ([IO.Path]::GetExtension($path) -ne '.csproj' -or -not (Test-Path -LiteralPath $path -PathType Leaf)) { throw 'Select an existing .csproj file.' }
-    if ((Get-Content -LiteralPath $path -Raw) -notmatch 'Sdk\s*=\s*"Kiln\.Sdk/([^"]+)"') { throw 'Project does not contain a supported Kiln SDK reference.' }
-    for ($i = 0; $i -lt $Entries.Count; $i++) {
-        if ($i -ne $IgnoreIndex -and (Resolve-ConfigPath $Entries[$i].path) -eq $path) { throw 'Project is already registered.' }
-    }
-    return $path
-}
-function Request-ProjectSearchDirectory {
-    param($Draft, [string]$ProjectPath)
-    $folder = Split-Path -Parent $ProjectPath
-    $directories = if ($null -eq $Draft.projects.searchDirectories) { @($Draft.paths.modRoot) } else { @($Draft.projects.searchDirectories) }
-    $directories = @($directories | Where-Object { $null -ne $_ })
-    foreach ($directory in $directories) {
-        $root = (Resolve-ConfigPath $directory).TrimEnd([char[]]@('\', '/'))
-        if ($folder.Equals($root, [StringComparison]::OrdinalIgnoreCase) -or $folder.StartsWith($root + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { return }
-    }
-    Write-Host ''
-    Write-Host 'This project is outside the configured search directories.' -ForegroundColor Yellow
-    Write-Host "  $folder" -ForegroundColor Gray
-    if ((Read-Host 'Add this directory to automatic discovery? [y/N]') -match '^(y|yes)$') {
-        $Draft.projects | Add-Member -NotePropertyName searchDirectories -NotePropertyValue @($directories + $folder) -Force
-        Write-Host 'Search directory selected; will be saved with the project.' -ForegroundColor Green
-        if ($HasModRootOverride) { Write-Warning 'The current ModRoot override takes precedence over saved search directories.' }
-    }
-}
-function Show-ProjectManager {
-    while ($true) {
-        $draft = Get-Content -LiteralPath $ConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
-        if ($null -eq $draft.projects) { $draft | Add-Member -NotePropertyName projects -NotePropertyValue ([pscustomobject]@{}) -Force }
-        if ($null -eq $draft.projects.autoDiscover) { $draft.projects | Add-Member -NotePropertyName autoDiscover -NotePropertyValue $true -Force }
-        $entries = @($draft.projects.registered | Where-Object { $null -ne $_ })
-        Clear-Host
-        Show-Header 'Project Management'
-        $missingCount = @($entries | Where-Object { -not (Test-Path -LiteralPath (Resolve-ConfigPath $_.path) -PathType Leaf) }).Count
-        Show-MenuSection "Registered projects ($($entries.Count) registered, $missingCount missing)"
-        if ($entries.Count -eq 0) { Write-Host '  No registered projects.' -ForegroundColor Gray }
-        for ($i = 0; $i -lt $entries.Count; $i++) {
-            $e = $entries[$i]
-            $mode = if (-not $e.enabled) { 'Disabled' } elseif ($e.automaticUpdate) { 'Automatic' } else { 'Ask first' }
-            $exists = Test-Path -LiteralPath (Resolve-ConfigPath $e.path) -PathType Leaf
-            Show-MenuOption ($i + 1) $e.name
-            Write-Host "      $mode | " -ForegroundColor Gray -NoNewline
-            if ($exists) { Write-Host 'Available' -ForegroundColor Green } else { Write-Host 'Missing' -ForegroundColor Yellow }
-            if ($i -lt ($entries.Count - 1)) { Write-Host '' }
-        }
-        Write-Host ''
-        Write-Host '  Select a project number to manage its settings.' -ForegroundColor Gray
-        Show-Separator
-        Show-MenuSection 'Project actions'
-        Show-MenuOption A 'Add project manually'
-        Show-MenuOption R 'Remove registered project'
-        Show-MenuOption S 'Scan for projects'
-        Show-MenuSection 'Discovery settings'
-        Show-MenuOption P 'Manage search directories'
-        $discovery = if ($draft.projects.autoDiscover) { 'Enabled' } else { 'Disabled' }
-        Show-MenuOption D "Automatic discovery: $discovery"
-        Show-Separator
-        Show-MenuOption 0 'Return to main menu'
-        Write-Host ''
-        $choice = Read-Host 'Select an option'
-        if ($choice -eq '0') { return }
-        try {
-            $changed = $false
-            if ($choice -eq 'P') {
-                Show-SearchDirectoryManager $draft
-                continue
-            }
-            elseif ($choice -eq 'R') {
-                if ($entries.Count -eq 0) { Write-Host 'No registered projects to remove.' -ForegroundColor Yellow }
-                else {
-                    $pick = Read-Host 'Project number to remove (0 cancels)'
-                    if ($pick -eq '0') { continue }
-                    $n = 0
-                    if (-not [int]::TryParse($pick, [ref]$n) -or $n -lt 1 -or $n -gt $entries.Count) { throw 'Invalid project selection.' }
-                    Write-Host "Selected: $($entries[$n-1].name)" -ForegroundColor Yellow
-                    Write-Host 'Files and search directories will not be deleted. Discovery may find this project again; disable it instead to exclude it.' -ForegroundColor Gray
-                    if ((Read-Host 'Remove registration? [y/N]') -match '^(y|yes)$') {
-                        $entries = @(for ($j = 0; $j -lt $entries.Count; $j++) { if ($j -ne ($n - 1)) { $entries[$j] } })
-                        $changed = $true
-                    }
-                }
-            }
-            elseif ($choice -eq 'D') {
-                $draft.projects.autoDiscover = -not $draft.projects.autoDiscover
-                $changed = $true
-            }
-            elseif ($choice -eq 'A' -or $choice -eq 'S') {
-                $inputPath = ''
-                if ($choice -eq 'A') { $inputPath = Read-Host 'Enter .csproj path (relative to config or absolute; blank cancels)' }
-                else {
-                    $missing = @($entries | Where-Object { -not (Test-Path -LiteralPath (Resolve-ConfigPath $_.path) -PathType Leaf) })
-                    Clear-Host
-                    Show-Header 'Project Scan Results'
-                    Write-Host "Available registrations: $($entries.Count - $missing.Count)" -ForegroundColor Green
-                    Write-Host "Missing registrations:   $($missing.Count)" -ForegroundColor $(if ($missing.Count) { 'Yellow' } else { 'Green' })
-                    if ($missing.Count -gt 0) {
-                        Show-MenuSection 'Missing projects'
-                        Write-Host "Missing registered projects: $($missing.Count)" -ForegroundColor Yellow
-                        foreach ($entry in $missing) { Write-Host "  $($entry.name): $(Resolve-ConfigPath $entry.path)" }
-                        Show-MenuOption 1 'Remove all missing registrations'
-                        Show-MenuOption 2 'Review missing projects individually'
-                        Show-MenuOption 0 'Keep existing registrations'
-                        $review = Read-Host 'Select an option'
-                        if ($review -eq '1' -and (Read-Host 'Remove missing registrations only (no files deleted)? [y/N]') -match '^(y|yes)$') {
-                            $entries = @($entries | Where-Object { $missing -notcontains $_ })
-                            $changed = $true
-                        }
-                        elseif ($review -eq '2') {
-                            foreach ($entry in $missing) {
-                                Write-Host "Missing: $($entry.name) - $($entry.path)"
-                                $action = Read-Host '[R] Remove registration, [P] Change path, [K] Keep (default)'
-                                if ($action -eq 'R' -and (Read-Host 'Remove registration only? [y/N]') -match '^(y|yes)$') {
-                                    $entries = @($entries | Where-Object { $_ -ne $entry })
-                                    $changed = $true
-                                }
-                                elseif ($action -eq 'P') {
-                                    $newPath = Read-Host 'New .csproj path (blank cancels)'
-                                    if (-not [string]::IsNullOrWhiteSpace($newPath)) {
-                                        try {
-                                            $index = [array]::IndexOf($entries, $entry)
-                                            $entry.path = Test-NewProjectPath $newPath $entries $index
-                                            Request-ProjectSearchDirectory $draft $entry.path
-                                            $changed = $true
-                                        }
-                                        catch { Write-Warning $_.Exception.Message }
-                                    }
-                                }
-                            }
-                        }
-                        if ($changed) {
-                            $draft.projects | Add-Member -NotePropertyName registered -NotePropertyValue @($entries) -Force
-                            Save-ProjectSettings $draft
-                            $changed = $false
-                        }
-                    }
-                    Show-MenuSection "Discovery results"
-                    $found = @{}
-                    foreach ($root in @(Get-ConfiguredSearchRoots $draft)) {
-                        Write-Host "Scanning: $root"
-                        if (-not (Test-Path -LiteralPath $root -PathType Container)) { Write-Warning "Missing search directory: $root"; continue }
-                        foreach ($file in (Get-ChildItem -LiteralPath $root -Recurse -File -Filter '*.csproj')) {
-                            if ($file.FullName -match '[\\/](bin|obj|\.git|node_modules|kiln-sdk|SDK|SDK Downloads|Tools|AutoUpdate|\.kiln-updater-backups)[\\/]' -or $file.FullName -match '[\\/][^\\/]*( - Copy| - Backup|\.backup)[^\\/]*[\\/]') { continue }
-                            try { $p = Test-NewProjectPath $file.FullName $entries; $found[$p] = $true } catch { continue }
-                        }
-                    }
-                    $paths = @($found.Keys | Sort-Object)
-                    Write-Host "New projects discovered: $($paths.Count)" -ForegroundColor Cyan
-                    if ($paths.Count -eq 0) { Write-Host 'No unregistered Kiln projects found.' }
-                    else {
-                        for ($i = 0; $i -lt $paths.Count; $i++) { Write-Host "[$($i + 1)] $($paths[$i])" }
-                        $pick = Read-Host 'Select a project to register (0 cancels)'
-                        $n = 0
-                        if ([int]::TryParse($pick, [ref]$n) -and $n -ge 1 -and $n -le $paths.Count) { $inputPath = $paths[$n - 1] }
-                    }
-                }
-                if (-not [string]::IsNullOrWhiteSpace($inputPath)) {
-                    $p = Test-NewProjectPath $inputPath $entries
-                    Request-ProjectSearchDirectory $draft $p
-                    $entries += [pscustomobject]@{name = [IO.Path]::GetFileNameWithoutExtension($p); path = $p; enabled = $true; automaticUpdate = $false }
-                    $changed = $true
-                }
-            }
-            else {
-                $n = 0
-                if (-not [int]::TryParse($choice, [ref]$n) -or $n -lt 1 -or $n -gt $entries.Count) { throw 'Invalid selection.' }
-                $index = $n - 1
-                $e = $entries[$index]
-                Clear-Host
-                Show-Header "Manage Project: $($e.name)"
-                Write-Host "Path: $($e.path)"
-                Show-MenuSection "Project settings"
-                Write-Host "[1] Toggle enabled (currently $($e.enabled))"
-                Write-Host "[2] Toggle automatic updates (currently $($e.automaticUpdate))"
-                Show-MenuOption 3 'Change project path'
-                Show-MenuOption 4 'Rename project'
-                Show-MenuOption R 'Remove registration'
-                Show-MenuOption 0 'Cancel'
-                switch (Read-Host 'Select an option') {
-                    '1' { $e.enabled = -not $e.enabled; $changed = $true }
-                    '2' { if ($e.automaticUpdate -or (Read-Host 'Allow updates without individual confirmation? [y/N]') -match '^(y|yes)$') { $e.automaticUpdate = -not $e.automaticUpdate; $changed = $true } }
-                    '3' { $p = Read-Host 'New .csproj path (blank cancels)'; if ($p.Trim()) { $e.path = Test-NewProjectPath $p $entries $index; Request-ProjectSearchDirectory $draft $e.path; $changed = $true } }
-                    '4' { $name = Read-Host 'New display name'; if ($name.Trim()) { $e.name = $name.Trim(); $changed = $true } }
-                    'R' { Write-Host 'Files will not be deleted. Automatic discovery may find this project again; disable it instead to exclude it.'; if ((Read-Host 'Remove registration? [y/N]') -match '^(y|yes)$') { $entries = @(for ($j = 0; $j -lt $entries.Count; $j++) { if ($j -ne $index) { $entries[$j] } }); $changed = $true } }
-                }
-            }
-            if ($changed) {
-                $draft.projects | Add-Member -NotePropertyName registered -NotePropertyValue @($entries) -Force
-                Save-ProjectSettings $draft
-            }
-        }
-        catch { Write-Host $_.Exception.Message -ForegroundColor Red }
-        Wait-ForContinue
-    }
-}
-
 # Interactive menu when no operating mode is specified
 
 function Save-RestoreManifest {
@@ -942,6 +600,8 @@ if (-not $CheckOnly -and -not $Update) {
         Write-Host "Installed Kiln:       " -ForegroundColor White -NoNewline
         Write-Host $displayVersion -ForegroundColor $(if ($displayVersion -match '^\d+\.\d+\.\d+') { 'Green' } else { 'Yellow' })
 
+        $currentDiscovery = Resolve-KilnReleaseDiscovery $currentSettings.releaseDiscovery
+        Write-Host "Release channel:      $($currentDiscovery.Channel)"
         Write-Host "Registered projects:  " -ForegroundColor White -NoNewline
         Write-Host $count -ForegroundColor White
         Show-Separator
@@ -953,6 +613,7 @@ if (-not $CheckOnly -and -not $Update) {
         Show-MenuSection 'Configuration'
         Show-MenuOption 5 'View current configuration'
         Show-MenuOption 6 'Manage mod projects'
+        Show-MenuOption 7 'Manage release channel'
         Show-MenuSection 'Recovery'
         Show-MenuOption 8 'Update history and rollback'
         Show-MenuOption 9 'Verify restore point integrity'
@@ -1002,7 +663,32 @@ if (-not $CheckOnly -and -not $Update) {
                 continue
             }
             "6" {
-                Show-ProjectManager
+                Show-ProjectManager `
+                    -ConfigPath $ConfigPath `
+                    -ConfigDirectory $ConfigDirectory `
+                    -HasModRootOverride $HasModRootOverride `
+                    -ModRoot $ModRoot `
+                    -UpdaterVersion $UpdaterVersion
+                continue
+            }
+            "7" {
+                Write-Host "Current channel: $($currentDiscovery.Channel)"
+                Show-MenuOption 1 'Release (automatic)'
+                Show-MenuOption 2 'Stable (production only)'
+                Show-MenuOption 3 'Beta (test builds; check only)'
+                Show-MenuOption 0 'Cancel'
+                $selectedChannel = switch (Read-Host 'Select release channel') {
+                    '1' { 'release' }
+                    '2' { 'stable' }
+                    '3' { 'beta' }
+                }
+                if ($selectedChannel -and $selectedChannel -ne $currentDiscovery.Channel) {
+                    try {
+                        Set-ConfiguredReleaseChannel -Draft $currentSettings -Channel $selectedChannel
+                    }
+                    catch { Write-Warning $_ }
+                    Wait-ForContinue
+                }
                 continue
             }
             "8" {
@@ -1043,7 +729,7 @@ if (-not $CheckOnly -and -not $Update) {
     }
 }
 
-$Repository = "Kiln-Team/kiln"
+$Repository = $Distribution.repository
 
 function Write-Section {
     param([string]$Message)
@@ -1090,40 +776,22 @@ foreach ($command in @("gh", "dotnet")) {
 Write-Section "Checking available releases"
 
 if (-not $Version) {
-    $releaseJson = & gh release list `
-        -R $Repository `
-        --limit 30 `
-        --json tagName, isDraft, isPrerelease, publishedAt
-
-    if ($LASTEXITCODE -ne 0) {
-        throw "Could not retrieve Kiln releases."
-    }
-
-    $releases = $releaseJson | ConvertFrom-Json
-
-    $latest = $releases |
-    Where-Object {
-        -not $_.isDraft -and
-        $_.tagName -match '^v?\d+\.\d+\.\d+'
-    } |
-    Sort-Object publishedAt -Descending |
-    Select-Object -First 1
-
-    if (-not $latest) {
-        throw "No suitable Kiln release found."
-    }
-
-    $Version = $latest.tagName -replace '^v', ''
+    $Version = Get-KilnLatestRelease -Repository $Repository -Channel $ReleaseDiscovery.Channel -Manifests $ReleaseDiscovery.Manifests -Method $ReleaseDiscovery.Method -TagPatterns $ReleaseDiscovery.TagPatterns
 }
-
 $Version = $Version -replace '^v', ''
 
 if ($Version -notmatch '^\d+\.\d+\.\d+(?:-[A-Za-z0-9.-]+)?$') {
     throw "Invalid version: $Version"
 }
 
+if ($Update -and ($ReleaseDiscovery.Channel -eq 'beta' -or $Version -match '-beta\.')) {
+    throw 'Beta installation is not yet supported. Use Check for updates or Check a specific version.'
+}
+
 $Tag = "v$Version"
-$Feed = "https://frostdev.io/kiln/downloads/$Version/sdk/feed/index.json"
+$Feed = $Distribution.feedUrlPattern.Replace('{version}', $Version)
+$CliDownloadUrl = $Distribution.cliDownloadUrlPattern.Replace('{version}', $Version)
+$TemplateDownloadUrl = $Distribution.sdkDownloadUrlPattern.Replace('{version}', $Version).Replace('{package}', 'Kiln.Templates')
 
 Write-Host "Target version: $Version" -ForegroundColor Green
 Write-Host "NuGet feed: $Feed"
@@ -1158,8 +826,12 @@ if ($LASTEXITCODE -ne 0) {
 
 $InstalledTemplates = "Not detected"
 
-if ($templateOutput -match 'Kiln\.Templates\s+Version:\s+([^\s]+)') {
-    $InstalledTemplates = $Matches[1]
+$TemplateVersions = @([regex]::Matches($templateOutput, 'Kiln\.Templates\s+Version:\s+([^\s]+)') | ForEach-Object { $_.Groups[1].Value })
+if ($TemplateVersions.Count -gt 1 -and $ComponentEnabled.templates) {
+    throw 'Multiple Kiln template packages detected. Resolve the conflicting installations before updating.'
+}
+if ($TemplateVersions.Count -eq 1) {
+    $InstalledTemplates = $TemplateVersions[0]
 }
 
 Write-Host "Installed: $InstalledTemplates"
@@ -1193,33 +865,9 @@ if ($VsCodeAvailable) {
         }
     }
 
-    $assetJson = & gh release view $Tag `
-        -R $Repository `
-        --json assets
-
-    if ($LASTEXITCODE -ne 0) {
-        throw "Unable to inspect Kiln release assets."
-    }
-
-    $releaseAssets = $assetJson | ConvertFrom-Json
-
-    $extensionAssets = @(
-        $releaseAssets.assets |
-        Where-Object {
-            $_.name -match '^kiln-vscode-.+\.vsix$'
-        }
-    )
-
-    if ($extensionAssets.Count -eq 1) {
-        $ExtensionAsset = $extensionAssets[0].name
-
-        if ($ExtensionAsset -match '^kiln-vscode-(.+)\.vsix$') {
-            $AvailableExtension = $Matches[1]
-        }
-    }
-    elseif ($extensionAssets.Count -gt 1) {
-        Write-Warning "Multiple VS Code extension assets found."
-    }
+    $ExtensionRelease = Get-KilnVsCodeReleaseAsset -Tag $Tag -Repository $Repository
+    $ExtensionAsset = $ExtensionRelease.AssetName
+    $AvailableExtension = $ExtensionRelease.Version
 
     Write-Host "Installed: $InstalledExtension"
     Write-Host "Available: $AvailableExtension"
@@ -1245,44 +893,11 @@ else {
 
 Write-Section "Discovering mod projects"
 
-$Candidates = @{}
-if ($AutoDiscover) {
-    foreach ($root in $SearchRoots) {
-        if (-not (Test-Path -LiteralPath $root -PathType Container)) { Write-Warning "Search directory not found: $root"; continue }
-        Get-ChildItem -LiteralPath $root -Recurse -File -Filter '*.csproj' |
-        Where-Object {
-            $_.FullName -notmatch '[\\/](bin|obj|\.git|node_modules|kiln-sdk|SDK|SDK Downloads|Tools|AutoUpdate|\.kiln-updater-backups)[\\/]' -and
-            $_.FullName -notmatch '[\\/][^\\/]*( - Copy| - Backup|\.backup)[^\\/]*[\\/]'
-        } | ForEach-Object { $Candidates[$_.FullName] = $_ }
-    }
-}
-foreach ($path in $Registered.Keys) {
-    if (-not $Registered[$path].enabled) { $Candidates.Remove($path); continue }
-    if (-not (Test-Path -LiteralPath $path -PathType Leaf)) { Write-Warning "Registered project not found; skipping: $path"; $Candidates.Remove($path); continue }
-    $Candidates[$path] = Get-Item -LiteralPath $path
-}
 $Projects = @(
-    foreach ($file in ($Candidates.Values | Sort-Object FullName)) {
-        $content = Get-Content -LiteralPath $file.FullName -Raw
-        if ($content -match 'Sdk\s*=\s*"Kiln\.Sdk/([^"]+)"') {
-            $projectVersion = $Matches[1]
-            $entry = $Registered[$file.FullName]
-            $automatic = ($null -ne $entry -and $entry.automaticUpdate)
-            $mode = if ($automatic) { 'Automatic' } elseif ($null -ne $entry) { 'Ask first' } else { 'Unregistered / ask' }
-            [PSCustomObject]@{
-                Name            = $file.BaseName
-                Path            = $file.FullName
-                Folder          = $file.DirectoryName
-                Version         = $projectVersion
-                Config          = Join-Path $file.DirectoryName 'nuget.config'
-                AutomaticUpdate = $automatic
-                Mode            = $mode
-            }
-        }
-        elseif ($Registered.ContainsKey($file.FullName)) {
-            throw "Registered project does not use Kiln.Sdk: $($file.FullName)"
-        }
-    }
+    Find-KilnProjects `
+        -AutoDiscover $AutoDiscover `
+        -SearchRoots $SearchRoots `
+        -Registered $Registered
 )
 
 if ($Projects.Count -eq 0) {
@@ -1294,6 +909,30 @@ else {
     Format-Table -AutoSize
 }
 
+# Evaluate all enabled Kiln components before any update mutation.
+$null = Compare-KilnVersion -Left $Version -Right $Version
+$Transitions = @()
+if ($ComponentEnabled.cli) {
+    $Transitions += [PSCustomObject]@{ Name = 'CLI'; Installed = $InstalledCli; Decision = (Get-KilnUpdateDecision -Installed $InstalledCli -Target $Version -NotInstalled:($InstalledCli -eq 'Not installed')) }
+}
+if ($ComponentEnabled.templates) {
+    # A package name without a recognised version is not a fresh installation.
+    $TemplatesAbsent = $InstalledTemplates -eq 'Not detected' -and $templateOutput -notmatch 'Kiln\.Templates'
+    $Transitions += [PSCustomObject]@{ Name = 'Templates'; Installed = $InstalledTemplates; Decision = (Get-KilnUpdateDecision -Installed $InstalledTemplates -Target $Version -NotInstalled:$TemplatesAbsent) }
+}
+foreach ($Project in $Projects) {
+    if (-not (Test-Path -LiteralPath $Project.Config)) { continue }
+    $Transitions += [PSCustomObject]@{ Name = $Project.Name; Installed = $Project.Version; Decision = (Get-KilnUpdateDecision -Installed $Project.Version -Target $Version) }
+}
+
+$Downgrades = @($Transitions | Where-Object { $_.Decision.Downgrade })
+$ChannelSwitches = @($Transitions | Where-Object { $_.Decision.ChannelSwitch })
+foreach ($Transition in $Transitions) {
+    if ($Transition.Decision.Downgrade -or $Transition.Decision.ChannelSwitch) {
+        Write-Warning "$($Transition.Name): $($Transition.Installed) -> $Version (downgrade: $($Transition.Decision.Downgrade), channel switch: $($Transition.Decision.ChannelSwitch))"
+    }
+}
+
 # Check-only mode stops here
 
 if ($CheckOnly) {
@@ -1301,6 +940,20 @@ if ($CheckOnly) {
     Write-Host "Check complete. No changes made." `
         -ForegroundColor Green
     return
+}
+
+# Authorise risky transitions before creating backups or changing components.
+if ($Downgrades.Count -gt 0 -and -not $AllowDowngrade) {
+    if (-not (Confirm-Update 'Authorise the listed downgrades?')) {
+        Write-Host 'Update cancelled. No changes made.'
+        return
+    }
+}
+if ($ChannelSwitches.Count -gt 0 -and -not $AllowChannelSwitch) {
+    if (-not (Confirm-Update 'Authorise the listed channel switches?')) {
+        Write-Host 'Update cancelled. No changes made.'
+        return
+    }
 }
 
 # Check package feed before making changes
@@ -1318,6 +971,18 @@ try {
 }
 catch {
     throw "Unable to access the target NuGet feed: $_"
+}
+
+# Check required hosted downloads before changing any component.
+$RequiredDownloads = @()
+if ($ComponentEnabled.cli -and ($InstalledCli -eq 'Not installed' -or (Compare-KilnVersion $InstalledCli $Version) -ne 0)) {
+    $RequiredDownloads += $CliDownloadUrl
+}
+if ($ComponentEnabled.templates -and ($InstalledTemplates -eq 'Not detected' -or (Compare-KilnVersion $InstalledTemplates $Version) -ne 0)) {
+    $RequiredDownloads += $TemplateDownloadUrl
+}
+foreach ($DownloadUrl in $RequiredDownloads) {
+    $null = Invoke-WebRequest -Uri $DownloadUrl -Method Head -UseBasicParsing -ErrorAction Stop
 }
 
 # Prepare backups
@@ -1343,7 +1008,7 @@ try {
     Write-Section "Update standalone CLI"
 
     if (-not $ComponentEnabled.cli) { Write-Host "CLI updates disabled in configuration." }
-    elseif ($InstalledCli -eq "kiln $Version") {
+    elseif ($InstalledCli -ne "Not installed" -and (Compare-KilnVersion -Left $InstalledCli -Right $Version) -eq 0) {
         Write-Host "CLI is already up to date." -ForegroundColor Green
     }
     elseif (Confirm-Update "Update standalone CLI to ${Version}?") {
@@ -1360,23 +1025,9 @@ try {
         $ReplacementStarted = $false
 
         try {
-            Invoke-Checked "gh" @(
-                "release", "download", $Tag,
-                "-R", $Repository,
-                "-D", $DownloadDirectory,
-                "-p", "kiln-0*.exe"
-            )
-
-            $DownloadedFiles = @(
-                Get-ChildItem $DownloadDirectory `
-                    -File -Filter "*windows-x86_64.exe"
-            )
-
-            if ($DownloadedFiles.Count -ne 1) {
-                throw "Expected exactly one Windows x86_64 CLI executable."
-            }
-
-            $DownloadedCli = $DownloadedFiles[0]
+            $DownloadedCliPath = Join-Path $DownloadDirectory 'kiln.exe'
+            Invoke-WebRequest -Uri $CliDownloadUrl -OutFile $DownloadedCliPath -UseBasicParsing -ErrorAction Stop
+            $DownloadedCli = Get-Item -LiteralPath $DownloadedCliPath -ErrorAction Stop
 
             $DownloadedVersion = (
                 & $DownloadedCli.FullName --version |
@@ -1385,7 +1036,7 @@ try {
 
             if (
                 $LASTEXITCODE -ne 0 -or
-                $DownloadedVersion -ne "kiln $Version"
+                (Compare-KilnVersion -Left $DownloadedVersion -Right $Version) -ne 0
             ) {
                 throw "Downloaded CLI version verification failed."
             }
@@ -1412,7 +1063,7 @@ try {
 
             if (
                 $LASTEXITCODE -ne 0 -or
-                $NewCliVersion -ne "kiln $Version"
+                (Compare-KilnVersion -Left $NewCliVersion -Right $Version) -ne 0
             ) {
                 throw "Installed CLI verification failed."
             }
@@ -1446,26 +1097,60 @@ try {
     Write-Section "Update templates"
 
     if (-not $ComponentEnabled.templates) { Write-Host "Template updates disabled in configuration." }
-    elseif ($InstalledTemplates -eq $Version) {
+    elseif ($InstalledTemplates -ne "Not detected" -and (Compare-KilnVersion -Left $InstalledTemplates -Right $Version) -eq 0) {
         Write-Host "Templates are already up to date." `
             -ForegroundColor Green
     }
     elseif (Confirm-Update "Update Kiln templates to ${Version}?") {
 
-        Write-Warning 'Template package recovery is not yet implemented; only version metadata will be recorded.'
-        if (Confirm-Update 'Proceed without a verified template backup?') {
+        $TemplateDirectory = Join-Path ([IO.Path]::GetTempPath()) ("kiln-templates-" + [guid]::NewGuid())
+        New-Item -ItemType Directory -Path $TemplateDirectory -ErrorAction Stop | Out-Null
+        try {
+            $TemplatePath = Join-Path $TemplateDirectory "Kiln.Templates.$Version.nupkg"
+            $Packages = @(@{ Version = $Version; Path = $TemplatePath; Url = $TemplateDownloadUrl })
+            $PreviousTemplatePath = $null
+            if ($InstalledTemplates -ne 'Not detected') {
+                New-Item -ItemType Directory -Path $BackupRoot -Force -ErrorAction Stop | Out-Null
+                $PreviousTemplatePath = Join-Path $BackupRoot "Kiln.Templates.$InstalledTemplates.nupkg"
+                $PreviousUrl = $Distribution.sdkDownloadUrlPattern.Replace('{version}', $InstalledTemplates).Replace('{package}', 'Kiln.Templates')
+                $Packages += @{ Version = $InstalledTemplates; Path = $PreviousTemplatePath; Url = $PreviousUrl }
+            }
+            Add-Type -AssemblyName System.IO.Compression.FileSystem
+            foreach ($Package in $Packages) {
+                Invoke-WebRequest -Uri $Package.Url -OutFile $Package.Path -UseBasicParsing -ErrorAction Stop
+                $Archive = [IO.Compression.ZipFile]::OpenRead($Package.Path)
+                try {
+                    $Specs = @($Archive.Entries | Where-Object { $_.FullName -match '^[^/]+\.nuspec$' })
+                    if ($Specs.Count -ne 1) { throw 'Expected one package manifest.' }
+                    $Reader = New-Object IO.StreamReader($Specs[0].Open())
+                    try { [xml]$Spec = $Reader.ReadToEnd() } finally { $Reader.Dispose() }
+                    if ($Spec.package.metadata.id -ne 'Kiln.Templates' -or $Spec.package.metadata.version -ne $Package.Version) {
+                        throw 'Downloaded template package identity verification failed.'
+                    }
+                } finally { $Archive.Dispose() }
+            }
             $entry = Add-RestoreEntry 'templates' $InstalledTemplates $Version @() 'VersionOnly'
-            Invoke-Checked "dotnet" @(
-                "new",
-                "install",
-                "Kiln.Templates@$Version",
-                "--add-source",
-                $Feed
-            )
-
-            Complete-RestoreEntry $entry
-            Write-Host "Templates updated successfully." `
-                -ForegroundColor Green
+            try {
+                if ($PreviousTemplatePath) {
+                    Invoke-Checked "dotnet" @("new", "uninstall", "Kiln.Templates")
+                }
+                Invoke-Checked "dotnet" @("new", "install", $TemplatePath, "--force")
+                $InstalledOutput = & dotnet new uninstall | Out-String
+                $InstalledVersions = @([regex]::Matches($InstalledOutput, 'Kiln\.Templates\s+Version:\s+([^\s]+)') | ForEach-Object { $_.Groups[1].Value })
+                if ($LASTEXITCODE -ne 0 -or $InstalledVersions.Count -ne 1 -or $InstalledVersions[0] -ne $Version) {
+                    throw 'Installed template version verification failed.'
+                }
+                Complete-RestoreEntry $entry
+            } catch {
+                if ($PreviousTemplatePath) {
+                    Write-Warning "Template replacement failed. Previous version package retained at: $PreviousTemplatePath"
+                    Write-Warning 'Inspect installed templates before manually restoring the previous package.'
+                }
+                throw
+            }
+            Write-Host "Templates updated successfully." -ForegroundColor Green
+        } finally {
+            Remove-Item -LiteralPath $TemplateDirectory -Recurse -Force -ErrorAction SilentlyContinue
         }
     }
 
@@ -1588,7 +1273,7 @@ try {
         }
 
         if (
-            $Project.Version -eq $Version -and
+            (Compare-KilnVersion -Left $Project.Version -Right $Version) -eq 0 -and
             $Source.GetAttribute("value") -eq $Feed
         ) {
             Write-Host "Project already configured for $Version." `
