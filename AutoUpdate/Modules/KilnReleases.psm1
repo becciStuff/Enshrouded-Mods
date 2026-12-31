@@ -93,7 +93,9 @@ function Get-KilnTagVersion {
     $Best = @{}
     # gh emits one JSON array per page; parse each compact output line separately.
     foreach ($Line in $Json) {
-        foreach ($Release in @($Line | ConvertFrom-Json -ErrorAction Stop)) {
+        # Windows PowerShell 5.1 emits a JSON array as a single pipeline object.
+        $Page = $Line | ConvertFrom-Json -ErrorAction Stop
+        foreach ($Release in $Page) {
             if ($Release.draft -ne $false -or $Release.tag_name -isnot [string]) { continue }
             $Tag = $Release.tag_name
             if ($Tag -cnotmatch '^v\d+\.\d+\.\d+(-dev\.\d+(\.\d+)*)?(-beta\.\d+)?$') { continue }
