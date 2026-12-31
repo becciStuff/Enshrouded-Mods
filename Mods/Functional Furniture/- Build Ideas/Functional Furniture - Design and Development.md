@@ -2,7 +2,7 @@
 
 **Game:** Enshrouded  
 **Modding framework:** Kiln  
-**Status:** Working 0.1.2 functional and magical cabinets; single-player tests passed, native enchanting and multiplayer outstanding
+**Status:** Working 0.1.3 functional and magical cabinets with native enchanting; further upgrade checks and multiplayer outstanding
 
 ## 1. Purpose
 
@@ -98,7 +98,7 @@ The 33.41 release notes document removal of incompatible starter animations when
 
 - Can furniture-specific interaction points and bounds be defined?
 - Can storage be restricted to particular item categories?
-- Can an existing placed container be upgraded without losing its inventory?
+- Can an existing placed container be upgraded without losing its inventory? Verified for the cabinet in 0.1.3 single-player testing; multiplayer remains open.
 - Can magical crafting access and quick-stack behaviour be configured independently?
 - Can stored contents drive visible model changes, and how would these changes synchronise in multiplayer?
 - Are custom models necessary for later visual-content features?
@@ -129,7 +129,7 @@ The preferred longer-term design is to allow ordinary functional furniture to be
 
 The magical version is an upgrade of the functional cabinet, not a replacement for the original decorative furniture. Magical variants should ideally behave like the game's magical chests, allowing crafting stations to use stored materials. Appropriate materials, progression requirements and recipes should make this an earned improvement.
 
-The installed 33.45 SDK documents `UpgradeStorage` through `PropBlock.TweakPlaced`, replacing a chest with the upgrade target. This is a candidate native mechanism, not yet implemented or tested for inventory preservation.
+The installed 33.45 SDK documents `UpgradeStorage` through `PropBlock.TweakPlaced`, replacing a chest with the upgrade target. This mechanism is implemented and verified for the cabinet in 0.1.3 single-player testing.
 
 ### Version 0.1.2 — independently craftable magical cabinet (verified)
 
@@ -147,7 +147,37 @@ Registered identities from the 0.1.2 runtime:
 | Crafting recipe ID | `0x02811481` | `0x29340c66` |
 | Crafting recipe GUID | `91b7290b-df58-54e5-abbd-fdd96782e348` | `b83d3ca2-fa39-5fb0-b463-63d3e56b2aa1` |
 
-The functional identities match the 0.1.1 runtime. The magical crafting recipe resolves the custom functional item correctly. Stability beyond these builds is not established. The separate native enchantment recipe has not yet been created.
+The functional identities match the 0.1.1 runtime. The magical crafting recipe resolves the custom functional item correctly. Stability beyond these builds is not established. The separate native enchantment recipe was subsequently registered in 0.1.3; see below.
+
+### Version 0.1.3 — native in-place enchanting (verified)
+
+Implementation commit: `01152d6`. Kiln 33.45 lint passed with zero errors and warnings (licence info only); build and packaging succeeded. No additional C# was required.
+
+The standalone recipe `large-carved-cabinet-enchant` registers on client and server at workshop `0xfd28ca06`, with ID `0x7f0e4ac9` and GUID `399dfdce-283f-51ef-bbe9-e2e83acbd6ed`. It requires 10 Shroud Particles and one Alchemical Base, outputs the magical cabinet, and has no separate cabinet input. All four earlier item/recipe identities remained unchanged in the 0.1.3 registration output.
+
+Verified ordinary cabinet configuration:
+
+```json
+"tweakPlaced": {
+  "UpgradeStorage.enchantConfig.recipeReference": "399dfdce-283f-51ef-bbe9-e2e83acbd6ed",
+  "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "9a0dda00-bd5e-5946-8a5f-ae5115898437",
+  "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+  "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
+}
+```
+
+The initial enchant-only configuration inherited the donor chest's enlargement upgrade: clicking Enlarge transformed the cabinet into a Medium Chest. Clearing both enlargement references with all-zero GUIDs resolved this bug. The magical cabinet has no `tweakPlaced` upgrade configuration.
+
+All six final single-player checks reported passed by Becci:
+
+- [x] Functional cabinet no longer displays Enlarge.
+- [x] Functional cabinet still displays Enchant.
+- [x] Enchanting retains cabinet appearance.
+- [x] Stored items survive enchantment.
+- [x] Magical cabinet displays neither Enlarge nor Enchant.
+- [x] Magical storage remains accessible for crafting.
+
+Remaining checks: save/reload after in-place enchanting, exact material consumption, custom name preservation and multiplayer. The independent magical crafting route remains available. GUID references and empty GUID clearing are verified for this configuration on 33.45; compatibility with earlier versions and other furniture donors is not established.
 
 ### Inspect generated mod identities (verified)
 
@@ -157,14 +187,13 @@ After loading the mod in the game, run the following read-only PowerShell comman
 (Get-Content "G:\SteamLibrary\steamapps\common\Enshrouded\kiln\state\content-definitions.json" -Raw | ConvertFrom-Json).definitions | Where-Object { $_.mod -eq 'becci-functional-furniture' } | ConvertTo-Json -Depth 20
 ```
 
-Adjust the installation path on other machines. Verified with 0.1.1 and Kiln 33.45: the output includes item and recipe GUIDs and IDs, and the placed entity GUID under `definition.refs.equipment.placedEntity`. This is useful for investigating native enchantment references. GUID stability across builds and acceptance of these references in `tweakPlaced` remain unverified.
+Adjust the installation path on other machines. Verified with 0.1.1 and Kiln 33.45: the output includes item and recipe GUIDs and IDs, and the placed entity GUID under `definition.refs.equipment.placedEntity`. This is useful for investigating native enchantment references. The identities remained unchanged through the observed 0.1.3 registration, and direct GUID references in `tweakPlaced` worked in-game. Stability across future builds remains unverified.
 
 Open decisions:
 
-- How to implement native in-place enchanting alongside the verified independent magical crafting recipe.
-- How existing contents are preserved during an upgrade.
-- Which crafting station or NPC provides the upgrade.
-- Native enchantment recipe registration and unlock conditions; material costs agreed above.
+- Verify save/reload, exact material consumption and custom name preservation after native enchanting.
+- Verify multiplayer enchanting and shared inventory preservation.
+- Review progression and unlock conditions for future furniture upgrades; the initial native recipe is registered with always unlock.
 - Whether future magical variants change appearance or capacity; the initial magical cabinet retains both.
 - Exact scope of crafting access and quick-stack behaviour.
 
@@ -203,8 +232,8 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 ### Phase 4 — Magical upgrades
 
-- [ ] Investigate safe enchanting or upgrade mechanics.
-- [ ] Verify crafting access and inventory preservation.
+- [x] Investigate safe enchanting or upgrade mechanics. (Native in-place enchanting and inherited enlargement fix verified in 0.1.3.)
+- [ ] Verify crafting access and inventory preservation. (Single-player enchanting passed; further upgrade checks and multiplayer outstanding.)
 - [ ] Balance upgrade materials and unlock requirements.
 
 ### Phase 5 — Visual contents (exploratory)
@@ -215,6 +244,6 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 ## 9. Scope and current status
 
-The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0, 0.1.1 and 0.1.2 implementations and single-player validation passed. Native enchanting and multiplayer remain outstanding.
+The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0, 0.1.1, 0.1.2 and 0.1.3 implementations passed their reported single-player tests. Native enchanting works; further upgrade checks and multiplayer remain outstanding.
 
 This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; single-player in-game validation was completed on the same date. The minimum documented feature version is 33.41; the actual PoC was built and tested with 33.45, not 33.41.
