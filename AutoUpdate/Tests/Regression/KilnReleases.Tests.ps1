@@ -224,3 +224,35 @@ Describe 'Numeric Kiln version comparison' {
         { Compare-KilnVersion -Left '1.0.1' -Right '1.0.2-rc.1' } | Should -Throw -ExpectedMessage '*Unrecognised Kiln version*'
     }
 }
+
+
+Describe 'Kiln update transition safety' {
+    It 'Classifies <Installed> to <Target>' -TestCases @(
+        @{ Installed = '0.2.0-dev.33.9'; Target = '0.2.0-dev.33.44'; Action = 'Update'; Down = $false; Switch = $false }
+        @{ Installed = '0.2.0-dev.33.44'; Target = '0.2.0-dev.33.9'; Action = 'Downgrade'; Down = $true; Switch = $false }
+        @{ Installed = '1.0.1-beta.1'; Target = '0.2.0-dev.33.44'; Action = 'Downgrade'; Down = $true; Switch = $true }
+        @{ Installed = '0.2.0-dev.33.44'; Target = '1.0.1-beta.1'; Action = 'Update'; Down = $false; Switch = $true }
+        @{ Installed = '1.0.1-beta.1'; Target = '1.0.1'; Action = 'Update'; Down = $false; Switch = $true }
+        @{ Installed = '0.2.0-dev.33.44'; Target = '1.0.0'; Action = 'Update'; Down = $false; Switch = $false }
+        @{ Installed = '1.0.1-beta.10'; Target = '1.0.1-beta.2'; Action = 'Downgrade'; Down = $true; Switch = $false }
+        @{ Installed = 'kiln 1.0.1'; Target = '1.0.1'; Action = 'Current'; Down = $false; Switch = $false }
+    ) {
+        param($Installed, $Target, $Action, $Down, $Switch)
+        $Decision = Get-KilnUpdateDecision -Installed $Installed -Target $Target
+        $Decision.Action | Should -BeExactly $Action
+        $Decision.Downgrade | Should -Be $Down
+        $Decision.ChannelSwitch | Should -Be $Switch
+    }
+
+    It 'Allows a confirmed fresh installation' {
+        (Get-KilnUpdateDecision -Installed 'Not installed' -Target '1.0.1' -NotInstalled).Action | Should -BeExactly 'Install'
+    }
+
+    It 'Rejects an unknown installed version' {
+        { Get-KilnUpdateDecision -Installed 'Unknown' -Target '1.0.1' } | Should -Throw
+    }
+
+    It 'Rejects an unknown target even for a fresh installation' {
+        { Get-KilnUpdateDecision -Installed 'Not installed' -Target 'Unknown' -NotInstalled } | Should -Throw
+    }
+}
