@@ -130,5 +130,61 @@ Describe 'Public Kiln manifest discovery' {
     It 'Reports absence of all public manifests' {
         { Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' } | Should -Throw -ExpectedMessage '*No public Kiln release manifest found*'
     }
+
+    It 'Does not fall back from explicit stable to dev' {
+        { Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' -Channel stable } | Should -Throw -ExpectedMessage '*No Kiln stable release manifest found*'
+        Should -Invoke Get-KilnManifestResponse -ModuleName KilnReleases -Times 2 -Exactly
+    }
+
+    It 'Normalises an explicitly selected beta version' {
+        $global:KilnManifestFixtures['https://frostdev.io/kiln/updates/beta/latest.json'] = @{
+            Status = 'OK'; Manifest = @{ version = '1.0.1+beta.1'; kiln = @{ channel = 'beta'; beta = 1 } }
+        }
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' -Channel beta | Should -BeExactly '1.0.1-beta.1'
+    }
+
+    It 'Accepts a final release offered on the beta channel' {
+        $global:KilnManifestFixtures['https://frostdev.io/kiln/updates/beta/latest.json'] = @{
+            Status = 'OK'; Manifest = @{ version = '1.0.1'; kiln = @{ channel = 'stable' } }
+        }
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' -Channel beta | Should -BeExactly '1.0.1'
+    }
+
+    It 'Uses configured primary and fallback endpoints' {
+        $Endpoints = @{ stable = @{ primary = 'https://example.org/primary'; fallback = 'https://example.org/backup' } }
+        $global:KilnManifestFixtures['https://example.org/backup'] = @{
+            Status = 'OK'; Manifest = @{ version = '1.0.0'; kiln = @{ channel = 'stable' } }
+        }
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' -Channel stable -Manifests $Endpoints | Should -BeExactly '1.0.0'
+        Should -Invoke Get-KilnManifestResponse -ModuleName KilnReleases -Times 2 -Exactly
+    }
 }
 
+
+
+Describe 'Release discovery configuration' {
+    BeforeAll {
+        Import-Module (Join-Path $PSScriptRoot '../../Modules/KilnConfiguration.psm1') -Force
+    }
+
+    It 'Defaults legacy configuration to public release and official endpoints' {
+        $Resolved = Resolve-KilnReleaseDiscovery $null
+        $Resolved.Channel | Should -BeExactly 'release'
+        $Resolved.Manifests.beta.primary | Should -BeExactly 'https://frostdev.io/kiln/updates/beta/latest.json'
+    }
+
+    It 'Preserves partial overrides and defaults remaining endpoints' {
+        $Resolved = Resolve-KilnReleaseDiscovery @{ channel = 'beta'; manifests = @{ beta = @{ primary = 'https://example.org/beta' } } }
+        $Resolved.Channel | Should -BeExactly 'beta'
+        $Resolved.Manifests.beta.primary | Should -BeExactly 'https://example.org/beta'
+        $Resolved.Manifests.beta.fallback | Should -BeExactly 'https://github.com/Kiln-Team/kiln/releases/download/updates-beta/latest.json'
+    }
+
+    It 'Rejects unsupported channel settings' {
+        { Resolve-KilnReleaseDiscovery @{ channel = 'unknown' } } | Should -Throw -ExpectedMessage '*releaseDiscovery.channel*'
+    }
+
+    It 'Rejects insecure manifest URLs' {
+        { Resolve-KilnReleaseDiscovery @{ manifests = @{ stable = @{ primary = 'http://example.org' } } } } | Should -Throw -ExpectedMessage '*absolute HTTPS URL*'
+    }
+}
