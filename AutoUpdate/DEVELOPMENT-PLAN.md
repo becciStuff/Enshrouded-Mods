@@ -200,6 +200,8 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 - [ ] Keep beta installation blocked until component distribution is verified in Stage 3. Add targeted regression coverage for configuration defaults, partial overrides, invalid settings, selection and persistence, channel routing and update safeguards; run full suite and live read-only checks.
 - [ ] Stage 3: make GitHub repository, NuGet feed and SDK download URL patterns configurable separately from release discovery; verify component availability before mutation.
 
+**Stage 2 implementation checkpoint:** configuration defaults/validation `3c9e433`, channel discovery `28dc5cd`, menu and beta installation block `f82138a`, targeted tests `cd315fe`. Expected targeted 20 and full 134 tests; pending local verification. URL overrides are editable in JSON; menu option 7 selects channel. Numeric comparison, downgrade/channel-switch safeguards, explicit tag-pattern fallback, persistence workflow regression and live checks remain outstanding. Do not attempt installations until safeguards and distribution verification are complete.
+
 ### 11.3 Extract component and project updates
 
 - [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
