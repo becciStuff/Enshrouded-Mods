@@ -41,7 +41,32 @@ function Resolve-KilnReleaseDiscovery {
         }
         $Manifests[$Name] = $Endpoints
     }
-    return [PSCustomObject]@{ Channel = $Channel; Manifests = $Manifests }
+    $Method = 'manifest'
+    if ($null -ne $Settings.method) {
+        if ($Settings.method -isnot [string] -or $Settings.method -cnotin @('manifest','tags')) {
+            throw 'releaseDiscovery.method must be manifest or tags.'
+        }
+        $Method = $Settings.method
+    }
+    $Patterns = @{
+        stable = '^v\d+\.\d+\.\d+$'
+        dev = '^v\d+\.\d+\.\d+-dev\.\d+(\.\d+)*$'
+        beta = '^v\d+\.\d+\.\d+(-dev\.\d+(\.\d+)*)?-beta\.\d+$'
+    }
+    if ($null -ne $Settings.tagPatterns -and $Settings.tagPatterns -isnot [PSCustomObject] -and $Settings.tagPatterns -isnot [hashtable]) {
+        throw 'releaseDiscovery.tagPatterns must be an object.'
+    }
+    foreach ($Name in @('stable','dev','beta')) {
+        $Pattern = $Settings.tagPatterns.$Name
+        if ($null -ne $Pattern) {
+            if ($Pattern -isnot [string] -or [string]::IsNullOrWhiteSpace($Pattern)) {
+                throw "releaseDiscovery.tagPatterns.$Name must be a non-empty regex."
+            }
+            $null = [regex]::new($Pattern, [System.Text.RegularExpressions.RegexOptions]::None, [TimeSpan]::FromSeconds(1))
+            $Patterns[$Name] = $Pattern
+        }
+    }
+    return [PSCustomObject]@{ Channel = $Channel; Manifests = $Manifests; Method = $Method; TagPatterns = $Patterns }
 }
 
 function Resolve-KilnConfigPath {
