@@ -131,6 +131,16 @@ The magical version is an upgrade of the functional cabinet, not a replacement f
 
 The installed 33.45 SDK documents `UpgradeStorage` through `PropBlock.TweakPlaced`, replacing a chest with the upgrade target. This is a candidate native mechanism, not yet implemented or tested for inventory preservation.
 
+### Inspect generated mod identities (verified)
+
+After loading the mod in the game, run the following read-only PowerShell command to retrieve only Functional Furniture's registered content definitions:
+
+```powershell
+(Get-Content "G:\SteamLibrary\steamapps\common\Enshrouded\kiln\state\content-definitions.json" -Raw | ConvertFrom-Json).definitions | Where-Object { $_.mod -eq 'becci-functional-furniture' } | ConvertTo-Json -Depth 20
+```
+
+Adjust the installation path on other machines. Verified with 0.1.1 and Kiln 33.45: the output includes item and recipe GUIDs and IDs, and the placed entity GUID under `definition.refs.equipment.placedEntity`. This is useful for investigating native enchantment references. GUID stability across builds and acceptance of these references in `tweakPlaced` remain unverified.
+
 Open decisions:
 
 - Whether enchanting upgrades a placed cabinet or crafts a separate magical variant.
