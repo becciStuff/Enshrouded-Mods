@@ -164,6 +164,10 @@ function Show-Configuration {
     Write-Host "File: $ConfigPath"
     Write-Host "Schema version: $($Settings.schemaVersion)"
     Write-Host "Release channel: $($ReleaseDiscovery.Channel)"
+    Write-Host "Discovery method: $($ReleaseDiscovery.Method)"
+    foreach ($name in @('stable','dev','beta')) {
+        Write-Host "$name tag pattern: $($ReleaseDiscovery.TagPatterns[$name])"
+    }
     foreach ($name in @('stable', 'dev', 'beta')) {
         Write-Host "$name primary: $($ReleaseDiscovery.Manifests[$name].primary)"
         Write-Host "$name fallback: $($ReleaseDiscovery.Manifests[$name].fallback)"
@@ -767,7 +771,7 @@ foreach ($command in @("gh", "dotnet")) {
 Write-Section "Checking available releases"
 
 if (-not $Version) {
-    $Version = Get-KilnLatestRelease -Repository $Repository -Channel $ReleaseDiscovery.Channel -Manifests $ReleaseDiscovery.Manifests
+    $Version = Get-KilnLatestRelease -Repository $Repository -Channel $ReleaseDiscovery.Channel -Manifests $ReleaseDiscovery.Manifests -Method $ReleaseDiscovery.Method -TagPatterns $ReleaseDiscovery.TagPatterns
 }
 $Version = $Version -replace '^v', ''
 
