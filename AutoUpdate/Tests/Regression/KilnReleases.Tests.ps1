@@ -256,3 +256,48 @@ Describe 'Kiln update transition safety' {
         { Get-KilnUpdateDecision -Installed 'Not installed' -Target 'Unknown' -NotInstalled } | Should -Throw
     }
 }
+
+Describe 'Explicit GitHub tag discovery' {
+    BeforeAll {
+        Import-Module (Join-Path $PSScriptRoot '../../Modules/KilnConfiguration.psm1') -Force
+    }
+    BeforeEach {
+        $Discovery = Resolve-KilnReleaseDiscovery
+        $global:TagPages = @(
+            '[{"tag_name":"v0.2.0-dev.33.9","draft":false},{"tag_name":"v1.0.1-beta.1","draft":false},{"tag_name":"v9.0.0","draft":true}]'
+            '[{"tag_name":"v0.2.0-dev.33.44","draft":false},{"tag_name":"updates-dev","draft":false}]'
+        )
+        Mock Invoke-KilnGitHubCommand -ModuleName KilnReleases { $global:TagPages }
+        Mock Get-KilnManifestResponse -ModuleName KilnReleases { throw 'Unexpected manifest request' }
+    }
+    AfterEach {
+        Remove-Variable TagPages -Scope Global -ErrorAction SilentlyContinue
+    }
+    It 'Defaults to manifest discovery' {
+        $Discovery.Method | Should -BeExactly 'manifest'
+    }
+    It 'Selects numeric public dev version across pages and excludes beta and drafts' {
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' -Method tags -TagPatterns $Discovery.TagPatterns | Should -BeExactly '0.2.0-dev.33.44'
+        Should -Invoke Get-KilnManifestResponse -ModuleName KilnReleases -Times 0 -Exactly
+    }
+    It 'Prefers stable when published' {
+        $global:TagPages += '[{"tag_name":"v1.0.0","draft":false}]'
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' -Method tags -TagPatterns $Discovery.TagPatterns | Should -BeExactly '1.0.0'
+    }
+    It 'Does not switch explicit stable to dev' {
+        { Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' -Channel stable -Method tags -TagPatterns $Discovery.TagPatterns } | Should -Throw -ExpectedMessage '*No matching*'
+    }
+    It 'Selects beta only when requested' {
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' -Channel beta -Method tags -TagPatterns $Discovery.TagPatterns | Should -BeExactly '1.0.1-beta.1'
+    }
+    It 'Honours custom patterns without allowing beta into public selection' {
+        $Discovery = Resolve-KilnReleaseDiscovery @{ method = 'tags'; tagPatterns = @{ dev = '.*' } }
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' -Method $Discovery.Method -TagPatterns $Discovery.TagPatterns | Should -BeExactly '0.2.0-dev.33.44'
+        $Discovery.TagPatterns.dev = '33\.9$'
+        Get-KilnLatestRelease -Repository 'Kiln-Team/kiln' -Method tags -TagPatterns $Discovery.TagPatterns | Should -BeExactly '0.2.0-dev.33.9'
+    }
+    It 'Rejects invalid discovery method and invalid regex' {
+        { Resolve-KilnReleaseDiscovery @{ method = 'automatic' } } | Should -Throw
+        { Resolve-KilnReleaseDiscovery @{ tagPatterns = @{ dev = '[' } } } | Should -Throw
+    }
+}
