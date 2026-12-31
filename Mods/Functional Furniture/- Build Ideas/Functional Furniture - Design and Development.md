@@ -346,6 +346,21 @@ Remaining checks: actual shelf enchanting and material consumption, preservation
 
 These observations describe local development testing, not a claim that versions 0.1.6–0.1.9 have been committed or released.
 
+### Deployment automation — planned tooling task
+
+Agreed 1 January 2027: increment the patch version in the mod's `.csproj` once before every development deployment, including small fixes (e.g. 0.1.11 → 0.1.12). Verify the Game folder entry in Kiln's Mods list, not the older overridden `.kiln` package. The 0.1.11 Game folder entry was confirmed in-game.
+
+- [ ] Review BecciSigns `build-mod.ps1` for reusable functionality.
+- [ ] Create a reusable Kiln deployment mechanism, compatible with Windows PowerShell 5.1.
+- [ ] Automatically increment the patch version before each deployment.
+- [ ] Integrate with VS Code Tasks (`tasks.json`) for convenient execution.
+- [ ] Allow selection of the mod to deploy.
+- [ ] Report build errors, warnings, deployment result and version.
+- [ ] Retain command-line support independent of VS Code.
+- [ ] Verify version increments, deployment and hot reload.
+
+Preferred approach: reuse a PowerShell script underneath VS Code Tasks rather than introduce npm or another build system. Review existing tooling before choosing the implementation. This is a planned tooling improvement, not a prerequisite for completing the current furniture acceptance tests. No automation implemented yet.
+
 ## 7. Furniture that visibly reflects its contents
 
 A longer-term idea is for furniture to look occupied according to what it contains. An empty bookshelf might have empty shelves, then gradually show books and scrolls as items are added. Potion racks could display bottles, and kitchen cupboards could show appropriate kitchen items.
