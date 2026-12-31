@@ -169,6 +169,7 @@ function Show-Configuration {
     Write-Host "Distribution repository: $($Distribution.repository)"
     Write-Host "NuGet feed pattern: $($Distribution.feedUrlPattern)"
     Write-Host "SDK download pattern: $($Distribution.sdkDownloadUrlPattern)"
+    Write-Host "CLI download pattern: $($Distribution.cliDownloadUrlPattern)"
     foreach ($name in @('stable','dev','beta')) {
         Write-Host "$name tag pattern: $($ReleaseDiscovery.TagPatterns[$name])"
     }
@@ -789,6 +790,8 @@ if ($Update -and ($ReleaseDiscovery.Channel -eq 'beta' -or $Version -match '-bet
 
 $Tag = "v$Version"
 $Feed = $Distribution.feedUrlPattern.Replace('{version}', $Version)
+$CliDownloadUrl = $Distribution.cliDownloadUrlPattern.Replace('{version}', $Version)
+$TemplateDownloadUrl = $Distribution.sdkDownloadUrlPattern.Replace('{version}', $Version).Replace('{package}', 'Kiln.Templates')
 
 Write-Host "Target version: $Version" -ForegroundColor Green
 Write-Host "NuGet feed: $Feed"
@@ -966,6 +969,18 @@ catch {
     throw "Unable to access the target NuGet feed: $_"
 }
 
+# Check required hosted downloads before changing any component.
+$RequiredDownloads = @()
+if ($ComponentEnabled.cli -and ($InstalledCli -eq 'Not installed' -or (Compare-KilnVersion $InstalledCli $Version) -ne 0)) {
+    $RequiredDownloads += $CliDownloadUrl
+}
+if ($ComponentEnabled.templates -and ($InstalledTemplates -eq 'Not detected' -or (Compare-KilnVersion $InstalledTemplates $Version) -ne 0)) {
+    $RequiredDownloads += $TemplateDownloadUrl
+}
+foreach ($DownloadUrl in $RequiredDownloads) {
+    $null = Invoke-WebRequest -Uri $DownloadUrl -Method Head -UseBasicParsing -ErrorAction Stop
+}
+
 # Prepare backups
 
 $Timestamp = Get-Date -Format "yyyyMMdd-HHmmss-fff"
@@ -1006,23 +1021,9 @@ try {
         $ReplacementStarted = $false
 
         try {
-            Invoke-Checked "gh" @(
-                "release", "download", $Tag,
-                "-R", $Repository,
-                "-D", $DownloadDirectory,
-                "-p", "kiln-0*.exe"
-            )
-
-            $DownloadedFiles = @(
-                Get-ChildItem $DownloadDirectory `
-                    -File -Filter "*windows-x86_64.exe"
-            )
-
-            if ($DownloadedFiles.Count -ne 1) {
-                throw "Expected exactly one Windows x86_64 CLI executable."
-            }
-
-            $DownloadedCli = $DownloadedFiles[0]
+            $DownloadedCliPath = Join-Path $DownloadDirectory 'kiln.exe'
+            Invoke-WebRequest -Uri $CliDownloadUrl -OutFile $DownloadedCliPath -UseBasicParsing -ErrorAction Stop
+            $DownloadedCli = Get-Item -LiteralPath $DownloadedCliPath -ErrorAction Stop
 
             $DownloadedVersion = (
                 & $DownloadedCli.FullName --version |
@@ -1031,7 +1032,7 @@ try {
 
             if (
                 $LASTEXITCODE -ne 0 -or
-                $DownloadedVersion -ne "kiln $Version"
+                (Compare-KilnVersion -Left $DownloadedVersion -Right $Version) -ne 0
             ) {
                 throw "Downloaded CLI version verification failed."
             }
@@ -1058,7 +1059,7 @@ try {
 
             if (
                 $LASTEXITCODE -ne 0 -or
-                $NewCliVersion -ne "kiln $Version"
+                (Compare-KilnVersion -Left $NewCliVersion -Right $Version) -ne 0
             ) {
                 throw "Installed CLI verification failed."
             }
@@ -1100,16 +1101,32 @@ try {
 
         Write-Warning 'Template package recovery is not yet implemented; only version metadata will be recorded.'
         if (Confirm-Update 'Proceed without a verified template backup?') {
-            $entry = Add-RestoreEntry 'templates' $InstalledTemplates $Version @() 'VersionOnly'
-            Invoke-Checked "dotnet" @(
-                "new",
-                "install",
-                "Kiln.Templates@$Version",
-                "--add-source",
-                $Feed
-            )
-
-            Complete-RestoreEntry $entry
+            $TemplateDirectory = Join-Path ([IO.Path]::GetTempPath()) ("kiln-templates-" + [guid]::NewGuid())
+            New-Item -ItemType Directory -Path $TemplateDirectory -ErrorAction Stop | Out-Null
+            try {
+                $TemplatePath = Join-Path $TemplateDirectory "Kiln.Templates.$Version.nupkg"
+                Invoke-WebRequest -Uri $TemplateDownloadUrl -OutFile $TemplatePath -UseBasicParsing -ErrorAction Stop
+                Add-Type -AssemblyName System.IO.Compression.FileSystem
+                $Archive = [IO.Compression.ZipFile]::OpenRead($TemplatePath)
+                try {
+                    $Specs = @($Archive.Entries | Where-Object { $_.FullName -match '^[^/]+\.nuspec$' })
+                    if ($Specs.Count -ne 1) { throw 'Expected one package manifest.' }
+                    $Reader = New-Object IO.StreamReader($Specs[0].Open())
+                    try { [xml]$Spec = $Reader.ReadToEnd() } finally { $Reader.Dispose() }
+                    if ($Spec.package.metadata.id -ne 'Kiln.Templates' -or $Spec.package.metadata.version -ne $Version) {
+                        throw 'Downloaded template package identity verification failed.'
+                    }
+                } finally { $Archive.Dispose() }
+                $entry = Add-RestoreEntry 'templates' $InstalledTemplates $Version @() 'VersionOnly'
+                Invoke-Checked "dotnet" @("new", "install", $TemplatePath, "--force")
+                $InstalledOutput = & dotnet new uninstall | Out-String
+                if ($LASTEXITCODE -ne 0 -or $InstalledOutput -notmatch 'Kiln\.Templates\s+Version:\s+([^\s]+)' -or $Matches[1] -ne $Version) {
+                    throw 'Installed template version verification failed.'
+                }
+                Complete-RestoreEntry $entry
+            } finally {
+                Remove-Item -LiteralPath $TemplateDirectory -Recurse -Force -ErrorAction SilentlyContinue
+            }
             Write-Host "Templates updated successfully." `
                 -ForegroundColor Green
         }
