@@ -315,6 +315,28 @@ Runtime content-definitions inspection confirmed all twelve previously recorded 
 
 Multiplayer remains deferred. The save/reload regression passed, but exact enchanting material consumption and custom name preservation remain outstanding; do not mark those separately untested checks complete.
 
+## 6C. Development deployment and hot-reload limitations (local 0.1.7–0.1.9 testing)
+
+Tested with Kiln 0.2.0-dev.33.45. Direct development deployment and hot reload avoid the separate packaging/import cycle:
+
+```powershell
+& ".\Tools\Kiln CLI\kiln.exe" deploy ".\Mods\Functional Furniture" --server "G:\SteamLibrary\steamapps\common\Enshrouded" --reload
+```
+
+Reported single-player observations:
+
+- C# reload, mod version updates, configurable recipe costs, new furniture registration and workshop menu updates worked.
+- Changes to furniture definitions were not reflected in previously created furniture during hot reload. The scope of this limitation and behaviour after restart remain to be established.
+- During 0.1.9 testing, adding native enchanting to the previously registered 16-slot Primitive Stone Shelf produced the error `templates becci-functional-furniture.primitive-stone-shelf.prop: no component UpgradeStorage`. Newly crafted shelves also lacked the Enchant button during that session.
+- The shelf's enchanting recipe GUID (`65298239-2898-5f5e-831f-3f57816c063c`) and magical placed entity GUID (`4b2a9ab5-fdc3-5799-b6cc-b49c21533bf2`) were verified against runtime content definitions.
+- After restarting the game, Becci reported that the Enchant button appeared. No change to the intended 16-slot capacity or enchanting references was required. The precise cause of the hot-reload component error is not established.
+
+Use hot reload for routine development, but perform a full game restart before diagnosing structural template/component changes as unsupported. Craft and place fresh furniture when testing definition changes. Do not assume hot reload is sufficient for release acceptance or that existing placed furniture will migrate safely.
+
+Remaining checks: actual shelf enchanting and material consumption, preservation of stored contents and appearance, 16-slot magical capacity, crafting stock and area deposit, absence of further upgrades, direct magical crafting, persistence and multiplayer. Existing furniture migration (especially capacity changes) remains unverified.
+
+These observations describe local development testing, not a claim that versions 0.1.6–0.1.9 have been committed or released.
+
 ## 7. Furniture that visibly reflects its contents
 
 A longer-term idea is for furniture to look occupied according to what it contains. An empty bookshelf might have empty shelves, then gradually show books and scrolls as items are added. Potion racks could display bottles, and kitchen cupboards could show appropriate kitchen items.
