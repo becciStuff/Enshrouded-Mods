@@ -285,17 +285,10 @@ public sealed class FunctionalFurnitureMod : Mod
 
         foreach (var ingredient in original.Inputs)
         {
-            int quantity = (int)Math.Ceiling(
-                ingredient.Count *
-                (settings.ConversionCostPercentage / 100.0));
-
-            if (quantity <= 0)
+            if (ingredient.Count <= 0)
                 continue;
 
-            ingredients.Add(new RecipeStack(
-                ingredient.Item,
-                quantity,
-                ingredient.Category));
+            ingredients.Add(ingredient);
         }
 
         if (ingredients.Count == 0)
