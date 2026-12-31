@@ -1,3 +1,49 @@
+function Resolve-KilnReleaseDiscovery {
+    param($Settings)
+
+    if ($null -ne $Settings -and $Settings -isnot [PSCustomObject] -and $Settings -isnot [hashtable]) {
+        throw 'releaseDiscovery must be an object.'
+    }
+    $Channel = 'release'
+    if ($null -ne $Settings.channel) {
+        if ($Settings.channel -isnot [string] -or $Settings.channel -cnotin @('release','stable','beta')) {
+            throw 'releaseDiscovery.channel must be release, stable or beta.'
+        }
+        $Channel = $Settings.channel
+    }
+    $Manifests = @{}
+    if ($null -ne $Settings.manifests -and $Settings.manifests -isnot [PSCustomObject] -and $Settings.manifests -isnot [hashtable]) {
+        throw 'releaseDiscovery.manifests must be an object.'
+    }
+    foreach ($Name in @('stable','dev','beta')) {
+        $Backup = "https://github.com/Kiln-Team/kiln/releases/download/updates-$Name/latest.json"
+        if ($Name -eq 'stable') {
+            $Backup = 'https://github.com/Kiln-Team/kiln/releases/latest/download/latest.json'
+        }
+        $Endpoints = @{
+            primary = "https://frostdev.io/kiln/updates/$Name/latest.json"
+            fallback = $Backup
+        }
+        $Override = $Settings.manifests.$Name
+        if ($null -ne $Override -and $Override -isnot [PSCustomObject] -and $Override -isnot [hashtable]) {
+            throw "releaseDiscovery.manifests.$Name must be an object."
+        }
+        foreach ($Key in @('primary','fallback')) {
+            $Value = $Override.$Key
+            if ($null -ne $Value) {
+                $Parsed = $null
+                if ($Value -isnot [string] -or -not [Uri]::TryCreate($Value, [UriKind]::Absolute, [ref]$Parsed) -or
+                    $Parsed.Scheme -ne 'https' -or [string]::IsNullOrWhiteSpace($Parsed.Host) -or $Parsed.UserInfo) {
+                    throw "releaseDiscovery.manifests.$Name.$Key must be an absolute HTTPS URL without credentials."
+                }
+                $Endpoints[$Key] = $Value
+            }
+        }
+        $Manifests[$Name] = $Endpoints
+    }
+    return [PSCustomObject]@{ Channel = $Channel; Manifests = $Manifests }
+}
+
 function Resolve-KilnConfigPath {
     param(
         [string]$Value,
@@ -136,10 +182,12 @@ function Read-KilnConfiguration {
         Registered         = $Registered
         HasModRootOverride = $HasModRootOverride
         SearchRoots        = $SearchRoots
+        ReleaseDiscovery   = Resolve-KilnReleaseDiscovery $Settings.releaseDiscovery
     }
 }
 
 Export-ModuleMember -Function @(
+    'Resolve-KilnReleaseDiscovery'
     'Read-KilnConfiguration'
     'Resolve-KilnConfigPath'
 )
