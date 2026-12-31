@@ -28,7 +28,9 @@ This approach preserves decorative choices and reduces the risk of interfering w
 | Catalog item ID | `0x0cec0696` |
 | Catalog GUID | `821ff404-a3f1-40b0-9003-e2dc1a536cee` |
 | Catalog kind | `BuildTools` |
-| Furniture template | `Base_Furniture_Decorative_Cabinets` |
+| Furniture template (candidate) | `Base_Furniture_Decorative_Cabinets` |
+| Template ID | `0x2f445cdd` |
+| Template GUID | `34387a21-8baf-4c7a-8d8a-4a9220b74ed9` |
 | Functional block | Independent `ContainerBlock` |
 | Capacity | 48 inventory slots |
 | Storage type | Standard, non-magical |
@@ -39,7 +41,7 @@ This approach preserves decorative choices and reduces the risk of interfering w
 | Inventory window title | Large Carved Wooden Cabinet |
 | Crafting | Own recipe and item identity; recipe and unlock requirements undecided |
 
-Catalog identifiers were recorded during earlier investigation; recheck them against the installed Kiln/game version before implementation. The visual inheritance reference and settings above are proposed implementation details, not a complete validated definition.
+Catalog item and candidate template identifiers and item kind were verified on 31 December 2026 using Kiln 0.2.0-dev.33.45 and the current local client catalog. The template is in the Prop family and exposes model and static collider components. The catalog does not establish a direct item-to-template relationship. The proposed container configuration is ready for prototype implementation, but donor resolution, build validation and actual behaviour remain untested.
 
 ### Prototype acceptance criteria
 
@@ -131,9 +133,9 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 ### Phase 1 — Resolve technical feasibility
 
 - [x] Recheck current Kiln documentation and the earlier rendering issue; non-chest `Visual.Like` is documented from 33.41.
-- [ ] Verify catalog identifiers and container/model configuration.
+- [x] Verify catalog identifiers and container/model configuration at the catalog and design level; build and runtime validation remain outstanding.
 - [x] Identify documented cabinet collision inheritance via `Visual.Like`.
-- [ ] Verify physical collision, placement bounds and interaction hitbox in-game.
+- [ ] Verify physical collision, placement bounds and interaction hitbox in-game. (Requires the Phase 2 prototype; keep open until tested.)
 
 ### Phase 2 — Minimum working cabinet
 
