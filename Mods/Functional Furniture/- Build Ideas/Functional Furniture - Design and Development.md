@@ -2,7 +2,7 @@
 
 **Game:** Enshrouded  
 **Modding framework:** Kiln  
-**Status:** Working 0.1.0 PoC; single-player tests passed, multiplayer deferred
+**Status:** Working 0.1.1 cabinet; single-player tests passed, multiplayer deferred
 
 ## 1. Purpose
 
@@ -21,7 +21,7 @@ This approach preserves decorative choices and reduces the risk of interfering w
 
 ## 3. First prototype — Large Carved Wooden Cabinet
 
-| Property | Proposed prototype |
+| Property | Verified configuration (0.1.1) |
 |---|---|
 | Furniture | Large Carved Wooden Cabinet |
 | Existing item identifier | `Prop_Decoration_T1_Cabinet_Carved_Wooden_Large` |
@@ -39,7 +39,9 @@ This approach preserves decorative choices and reduces the risk of interfering w
 | Crafting stock | `false` |
 | Lid movement | Disabled (`Lid.Moves = false`) |
 | Inventory window title | Large Carved Wooden Cabinet |
-| Crafting | Carpenter (`0xbddd74e6`); 10 Wood Logs and 4 Nails in 0.1.0 |
+| Crafting | Carpenter (`0xbddd74e6`); 10 Wood Logs, 4 Nails and 10 String; sheltered bed required |
+| Functional name | Large Carved Wooden Cabinet (Functional) |
+| Rarity | Rare (blue) |
 
 Catalog item and candidate template identifiers and item kind were verified on 31 December 2026 using Kiln 0.2.0-dev.33.45 and the current local client catalog. The template is in the Prop family and exposes model and static collider components. The catalog does not establish a direct item-to-template relationship. The container configuration built, passed lint (0 errors, 0 warnings; licence info only), packaged and worked in-game on Kiln 0.2.0-dev.33.45. Baseline commit: `8baf97c`.
 
@@ -58,13 +60,23 @@ Catalog item and candidate template identifiers and item kind were verified on 3
 
 Single-player results reported by Becci on 31 December 2026: Carpenter recipe and costs, placement, collision, interaction, 48 slots, deposit/retrieval, save/reload, safe pickup/dismantling, original furniture unchanged and no crafting stock all passed. Screenshots also show decorative objects on shelves, custom naming and pickup blocked while storage contains items. Multiplayer is deferred until Gemma is available.
 
-### Agreed 0.1.1 refinements (pending)
+### Agreed 0.1.1 refinements (verified)
 
 - Name: Large Carved Wooden Cabinet (Functional).
 - Rarity: Rare (blue).
 - Recipe: retain 10 Wood Logs and 4 Nails; add 10 String.
-- Require the Carpenter to have a sheltered bed; verify the exact Kiln mechanism before implementation.
-- Rebuild, lint, package and retest the changed properties.
+- Require the Carpenter to have a sheltered bed. Verified in-game; the recipe displays Carpenter / Sheltered Bed.
+- Rebuild, lint, package and retest the changed properties: passed.
+
+Version 0.1.1 commit: `3cb915f`. All seven reported refinement tests passed: name, recipe, Rare quality in crafting menu and crafted item, sheltered bed requirement, existing cabinet contents preserved, and 48 non-magical slots. Lint: zero errors and warnings, one licence information notice. Build and package succeeded. The screenshots confirm blue rarity and the recipe requirements; the long name appears clipped in the tooltip.
+
+Reusable verified JSON properties (Kiln 0.2.0-dev.33.45):
+
+```json
+"tweak": { "rarity": "Rare", "generateRarity": false }
+```
+
+Within the Carpenter recipe, `"sheltered": true` produces the Sheltered Bed requirement. String identifier: `Material_T1_String` (`0x18feb214`). Preserve the existing block identity when updating.
 
 Future enhancement: investigate configurable crafting costs; keep fixed for the PoC.
 
@@ -117,6 +129,8 @@ The preferred longer-term design is to allow ordinary functional furniture to be
 
 The magical version is an upgrade of the functional cabinet, not a replacement for the original decorative furniture. Magical variants should ideally behave like the game's magical chests, allowing crafting stations to use stored materials. Appropriate materials, progression requirements and recipes should make this an earned improvement.
 
+The installed 33.45 SDK documents `UpgradeStorage` through `PropBlock.TweakPlaced`, replacing a chest with the upgrade target. This is a candidate native mechanism, not yet implemented or tested for inventory preservation.
+
 Open decisions:
 
 - Whether enchanting upgrades a placed cabinet or crafts a separate magical variant.
@@ -149,9 +163,9 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 ### Phase 2 — Minimum working cabinet
 
-- [x] Create the independent 48-slot non-magical cabinet and recipe. (0.1.0 baseline; refinements pending.)
-- [ ] Test against the prototype acceptance criteria in Section 3. (Single-player passed; multiplayer deferred; retest 0.1.1 refinements.)
-- [ ] Document the required Kiln version and any remaining limitations.
+- [x] Create the independent 48-slot non-magical cabinet and recipe. (0.1.0 baseline and 0.1.1 refinements verified.)
+- [ ] Test against the prototype acceptance criteria in Section 3. (Single-player and 0.1.1 refinements passed; multiplayer deferred.)
+- [x] Document the required Kiln version and any remaining limitations. (33.45 tested; 33.41 documented minimum for non-chest visual inheritance only; full 0.1.1 compatibility on earlier versions untested. Multiplayer deferred.)
 
 ### Phase 3 — Expand furniture range
 
@@ -173,6 +187,6 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 ## 9. Scope and current status
 
-The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 implementation and single-player validation passed. Multiplayer and agreed 0.1.1 refinements remain outstanding.
+The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 and 0.1.1 implementations and single-player validation passed. Multiplayer remains outstanding.
 
 This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; single-player in-game validation was completed on the same date. The minimum documented feature version is 33.41; the actual PoC was built and tested with 33.45, not 33.41.
