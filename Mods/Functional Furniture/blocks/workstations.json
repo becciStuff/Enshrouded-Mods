@@ -1,0 +1,19 @@
+﻿{
+    "$schema":  "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
+    "format":  1,
+    "stations":  {
+                     "furniture-workbench":  {
+                                                 "name":  "Furniture Workbench",
+                                                 "kind":  "carpenter",
+                                                 "ownWorkshop":  true,
+                                                 "menu":  "furniture-menu",
+                                                 "recipe":  {
+                                                                "station":  "0xbddd74e6",
+                                                                "sheltered":  true,
+                                                                "needs":  {
+                                                                              "Material_T1_Wood_Logs":  5
+                                                                          }
+                                                            }
+                                             }
+                 }
+}
