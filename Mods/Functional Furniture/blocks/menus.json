@@ -1,37 +1,36 @@
 ﻿{
-    "$schema":  "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
-    "format":  1,
-    "menus":  {
-                  "furniture-menu":  {
-                                         "like":  "workbench",
-                                         "tabs":  [
-                                                      {
-                                                          "key":  "functional",
-                                                          "name":  "Functional",
-                                                          "iconFromTab":  0,
-                                                          "sets":  [
-                                                                       {
-                                                                           "key":  "functional-storage",
-                                                                           "recipes":  [
-                                                                                           "large-carved-cabinet"
-                                                                                       ]
-                                                                       }
-                                                                   ]
-                                                      },
-                                                      {
-                                                          "key":  "magical",
-                                                          "name":  "Magical",
-                                                          "iconFromTab":  0,
-                                                          "sets":  [
-                                                                       {
-                                                                           "key":  "magical-storage",
-                                                                           "recipes":  [
-                                                                                           "large-carved-cabinet-magical"
-                                                                                       ]
-                                                                       }
-                                                                   ]
-                                                      }
-                                                  ]
-                                     }
-              }
+  "$schema": "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  "menus": {
+    "furniture-menu": {
+      "like": "workbench",
+      "tabs": [
+        {
+          "key": "functional",
+          "name": "Functional",
+          "iconFromTab": 0,
+          "sets": [
+            {
+              "key": "functional-storage",
+              "recipes": ["large-carved-cabinet", "primitive-stone-shelf"]
+            }
+          ]
+        },
+        {
+          "key": "magical",
+          "name": "Magical",
+          "iconFromTab": 0,
+          "sets": [
+            {
+              "key": "magical-storage",
+              "recipes": [
+                "large-carved-cabinet-magical",
+                "primitive-stone-shelf-magical"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  }
 }

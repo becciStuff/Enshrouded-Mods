@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  "containers": {
+    "primitive-stone-shelf": {
+      "name": "Primitive Stone Shelf (Functional)",
+      "description": "A primitive stone shelf providing practical household storage.",
+      "tweak": { "rarity": "Rare", "generateRarity": false },
+      "visual": { "like": "Prop_Decoration_T3_Cabinet_Primitive" },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "65298239-2898-5f5e-831f-3f57816c063c",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "4b2a9ab5-fdc3-5799-b6cc-b49c21533bf2",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
+      },
+      "slots": 16,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Primitive Stone Shelf",
+      "lid": { "moves": false },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "primitive-stone-shelf",
+        "seconds": 1,
+        "needs": {
+          "Prop_Decoration_T3_Cabinet_Primitive": 1,
+          "Build_TerrainMaterial_T3_Stone_Steppes_Limestone": 5,
+          "Material_T2_Wood_Planks": 1
+        }
+      }
+    },
+    "primitive-stone-shelf-magical": {
+      "name": "Primitive Stone Shelf (Magical)",
+      "description": "An enchanted stone shelf that makes its stored materials available for crafting.",
+      "tweak": { "rarity": "Epic", "generateRarity": false },
+      "visual": { "like": "Prop_Decoration_T3_Cabinet_Primitive" },
+      "slots": 16,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Primitive Stone Shelf (Magical)",
+      "lid": { "moves": false },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "primitive-stone-shelf-magical",
+        "seconds": 1,
+        "needs": {
+          "primitive-stone-shelf": 1,
+          "Material_T3_Fog_Essence02_ShroudFragment": 3,
+          "Material_T3_Alchemical_Base": 1
+        }
+      }
+    }
+  },
+  "recipes": {
+    "primitive-stone-shelf-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Essence02_ShroudFragment": 3,
+        "Material_T3_Alchemical_Base": 1
+      },
+      "output": "primitive-stone-shelf-magical"
+    }
+  }
+}
