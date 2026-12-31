@@ -225,6 +225,12 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 - [ ] Verify the public Release CLI and template download/install path with controlled execution, observing section 11.4 safety boundaries before any mutating test.
 - [ ] Record public Release verification and remaining limitations, then close the Release scope of 11.2a and resume 11.3. Deferred Beta installation is not a prerequisite.
 
+**Live Release verification and agreed stopping point (31 December 2026):** Release discovery selected `0.2.0-dev.33.45`. CLI updated successfully from 33.42; hosted template download and installation succeeded but left duplicate packages and verification stopped the update. Becci verified manual uninstall by package ID removed both versions, then installed 33.45 alone. A subsequent explicit-version update skipped current CLI/templates/extension, restored BecciSigns packages and built net10.0 successfully, with project backup recorded. No game deployment or runtime verification performed.
+
+**Template replacement correction:** `775d66b` downloads and validates target and previous-version recovery packages before uninstalling, refuses multiple detected versions, verifies exactly one installed target version, and retains the previous package for manual recovery. Restore-menu integration and automatic recovery remain incomplete; package identity validation is not cryptographic authenticity verification. Pending local regression and live verification of the corrected automatic replacement path.
+
+**Agreed pause:** after regression verification, pause updater development and return to mod creation. The remaining refactoring tasks, Beta installation and restore-menu template recovery remain incomplete; do not mark the MVP complete. The current development environment is usable.
+
 ### 11.3 Extract component and project updates
 
 - [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
