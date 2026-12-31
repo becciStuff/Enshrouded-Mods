@@ -206,6 +206,8 @@ Tasks below are ordered by the original MVP work breakdown. Do not skip ahead wi
 
 **Additional agreed Stage 2 work:** Becci confirmed both release and beta selections persist across updater restarts. Add `-ReleaseChannel` as a temporary override for explicit check/update modes (no configuration write), and `-SetReleaseChannel` as a standalone persistent selection using the existing atomic save/backup mechanism. Reject conflicting modes and invalid channel values; preserve beta installation blocking. Add isolated regression tests before completing remaining safeguards.
 
+**Command-line channel selection completed and verified (31 December 2026):** implementation `c2744a5`, regression tests `8cdbdce`. Becci confirmed 13/13 targeted tests (850 ms) and 141/141 full regression tests (18 files, 4.99 seconds, PowerShell 5.1, Pester 6.3.0). Live `-SetReleaseChannel Release` correctly reported the existing selection; `-CheckOnly -ReleaseChannel Beta` selected `1.0.1-beta.1`; subsequent `-CheckOnly` selected `0.2.0-dev.33.44`. Both checks reported no changes made. Automated persistence and backup preservation passed. Next: numeric version comparison and downgrade/channel-switch safeguards. No installation attempted.
+
 ### 11.3 Extract component and project updates
 
 - [ ] Inspect update orchestration, component updates, project updates, and their dependencies.
