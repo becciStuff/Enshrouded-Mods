@@ -2,7 +2,7 @@
 
 **Game:** Enshrouded  
 **Modding framework:** Kiln  
-**Status:** Development version 0.1.13; modular JSON, Furniture Workbench, decorative conversion, native enchanting, configurable functional costs and initial automatic recipe discovery implemented; deployment automation verified for Functional Furniture; remaining acceptance, progression and multiplayer checks outstanding
+**Status:** Development version 0.1.15; three furniture types, automatic functional recipe discovery and native enchanting verified in single-player; enchanting automation is the next task before wider expansion. Magical pricing, progression and multiplayer remain outstanding.
 
 ## 1. Purpose
 
@@ -366,7 +366,17 @@ Use Terminal > Run Task > Kiln: Deploy Mod, or Ctrl+Shift+B. Select the mod and 
 
 The pushed implementation through commit 287fe75 removes per-furniture C# mappings. It reads registered definitions owned by this mod, identifies Furniture Workbench conversion recipes whose output item's base matches an original decorative ingredient in the registered definition, and resolves the original recipe by output item, excluding custom recipe IDs. Missing or ambiguous original recipes and unsupported output quantities are skipped with warnings. Costs are applied only to discovered functional recipes, using the original recipe's live inputs, the configured percentage rounded up, and the optional decorative ingredient. The original relationship is derived from registered definitions rather than modified live inputs.
 
-Initial hot-reload logs identified both the Large Carved Wooden Cabinet (original recipe 0x0f11b46a, functional 0x02811481) and Primitive Stone Shelf (original 0xc6102684, functional 0x66be8eb5), and reported both configured. Build succeeded. Full restart, live configuration regression, actual ingredient quantities, magical recipe regression and a third furniture type without C# changes remain outstanding. Missing/ambiguous recipe handling is implemented but not runtime-tested. Do not mark the Phase 3 discovery task complete yet.
+Initial hot-reload logs identified both the Large Carved Wooden Cabinet (original recipe 0x0f11b46a, functional 0x02811481) and Primitive Stone Shelf (original 0xc6102684, functional 0x66be8eb5), and reported both configured. Build succeeded. Subsequent 0.1.13 tests passed full restart at original-required/100%, live change to original-not-required/150%, and restart retaining those settings; both existing recipes showed expected rounded quantities and magical recipes were reported unchanged. In 0.1.14 the third furniture type, Carved Wooden Cabinet, was added through JSON and menu changes only and reported working. Missing/ambiguous recipe handling is implemented but not runtime-tested.
+
+## 6D. Third furniture type and enchanting automation — 0.1.14–0.1.15
+
+Carved Wooden Cabinet: 24 slots, original item `Prop_Decoration_T1_Cabinet_Carved_Wooden`, original recipe materials 3 Wood Logs and 1 Nail. Functional and magical variants and menu entries were added without C# changes. Deployment 0.1.14 succeeded and the new furniture was reported working.
+
+Runtime registration confirmed all five definitions on client and server. Native enchant recipe GUID `c636282e-d5e5-55ca-80af-bd9f1855f190`; magical placed entity GUID `75880753-3880-5f6f-af9e-9c9bf665abfe`. Version 0.1.15 adds these references and clears both enlargement references. All seven single-player checks reported passed: Enchant present, Enlarge absent, appearance preserved, stored items preserved, 24 magical slots retained, crafting access, and no further Enchant or Enlarge buttons.
+
+Next priority agreed with Becci: eliminate manual GUID extraction and two-stage deployment for each new furniture type. Investigate supported named references and deterministic identity generation in the exact Kiln 33.45 documentation/source before choosing an implementation. Target one JSON definition/menu update and one deployment, without per-item C# mappings. Preserve existing identities and upgrade behaviour; verify a new item and regress existing items. No automation mechanism is established yet. Structural changes to already registered templates still require a restart.
+
+Magical pricing requirement: match the vanilla magical chest upgrade cost for equivalent storage capacity in both crafting and in-place enchanting. Investigate deriving this automatically. Capacities without exact equivalents require an agreed rule. Existing costs remain provisional and unchanged in 0.1.15.
 
 ## 7. Furniture that visibly reflects its contents
 
@@ -402,7 +412,8 @@ Agreed prerequisite: establish the furniture construction process using the exis
 - [x] Implement decorative-to-functional conversion requiring the original decorative item plus additional materials by default (verified in 0.1.4).
 - [x] Establish modular JSON architecture before catalogue expansion (0.1.5; cross-file references, nine single-player checks and twelve existing identities verified; Section 6B).
 - [ ] Investigate and implement configurable costs and an option to omit the decorative ingredient; keep magical crafting and enchanting material costs consistent. Configuration mechanism and final balance remain undecided.
-- [ ] Remove per-furniture hard-coded recipe mappings from `FunctionalFurnitureMod.cs` before wider catalogue expansion. The local 0.1.9 implementation uses a shared `ApplyRecipeCost` method but still requires one call per furniture item. Investigate automatic discovery through the version-specific Kiln Content API: enumerate and identify only this mod's functional conversion recipes, resolve their original decorative items and original recipes, and preserve the original relationship independently of live ingredient edits (including when the decorative ingredient is disabled). Handle missing or ambiguous original recipes safely; never modify vanilla or magical recipes through the functional-cost calculation. Prefer discovery from existing furniture definitions without duplicated metadata; if unsupported, consider a separate data mapping file rather than growing C# lists. Verify both existing furniture types, startup, live configuration, hot reload and adding a third item without C# changes. Automatic discovery is implemented and initial two-item hot reload verified in 0.1.11–0.1.13; remaining acceptance tests are recorded in Section 6C.
+- [x] Remove per-furniture hard-coded functional recipe mappings from `FunctionalFurnitureMod.cs`. Automatic discovery verified with two existing types, startup, live configuration, hot reload and a third JSON-only furniture type (Sections 6C–6D). Missing/ambiguous recipe handling remains untested.
+- [ ] Automate native enchanting references before wider furniture expansion (Section 6D). Investigate supported Kiln 33.45 named references first, then deterministic identities or other supported mechanisms; do not introduce new tooling until the available mechanisms are understood.
 - [ ] Investigate whether Kiln can inherit or reproduce the original decorative furniture recipe's unlock conditions for its functional and magical conversion recipes. Avoid showing conversion recipes before the original furniture is unlocked, where supported. Verify that disabling the decorative ingredient through configuration does not bypass vanilla progression; preserve equivalent unlock requirements independently of ingredient costs. Leave vanilla recipes unchanged.
 - [x] Verify the construction process and existing storage behaviour in single-player (all ten 0.1.4 tests passed; multiplayer remains outstanding).
 
@@ -414,7 +425,7 @@ Agreed prerequisite: establish the furniture construction process using the exis
 
 - [x] Investigate safe enchanting or upgrade mechanics. (Native in-place enchanting and inherited enlargement fix verified in 0.1.3.)
 - [ ] Verify crafting access and inventory preservation. (Single-player enchanting passed; further upgrade checks and multiplayer outstanding.)
-- [ ] Balance upgrade materials and unlock requirements.
+- [ ] Balance upgrade materials against vanilla magical chest upgrade costs of equivalent capacity, consistently for workbench crafting and native enchanting. Investigate automatic derivation; agree a rule for capacities without an exact vanilla equivalent. Current costs are provisional. Verify unlock requirements.
 - [ ] Investigate subtle magical materials, markings or visual effects for enchanted furniture (deferred; see Section 6).
 
 ### Phase 5 — Visual contents (exploratory)
@@ -425,6 +436,6 @@ Agreed prerequisite: establish the furniture construction process using the exis
 
 ## 9. Scope and current status
 
-The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 through 0.1.5 implementations passed their reported single-player tests. The modular JSON structure, Furniture Workbench and decorative conversion are verified; configurable costs and unlock conditions remain outstanding. Native enchanting works; further upgrade checks and multiplayer remain outstanding.
+The immediate objective is to automate enchanting references before wider furniture expansion; three furniture types now work in single-player. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 through 0.1.5 implementations passed their reported single-player tests. The modular JSON structure, Furniture Workbench and decorative conversion are verified; functional cost configuration and automatic discovery are verified; magical cost balancing and unlock conditions remain outstanding. Native enchanting works; further upgrade checks and multiplayer remain outstanding.
 
 This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; single-player in-game validation was completed on the same date. The minimum documented feature version is 33.41; the actual PoC was built and tested with 33.45, not 33.41.
