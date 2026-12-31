@@ -220,7 +220,28 @@ function Compare-KilnVersion {
     return 0
 }
 
+function Get-KilnUpdateDecision {
+    param(
+        [Parameter(Mandatory)][string]$Installed,
+        [Parameter(Mandatory)][string]$Target,
+        [switch]$NotInstalled
+    )
+
+    $TargetParts = ConvertTo-KilnVersionParts $Target
+    if ($NotInstalled) {
+        return [PSCustomObject]@{ Action = 'Install'; Downgrade = $false; ChannelSwitch = $false }
+    }
+    $InstalledParts = ConvertTo-KilnVersionParts $Installed
+    $Order = Compare-KilnVersion -Left $Installed -Right $Target
+    [PSCustomObject]@{
+        Action = if ($Order -eq 0) { 'Current' } elseif ($Order -gt 0) { 'Downgrade' } else { 'Update' }
+        Downgrade = ($Order -gt 0)
+        ChannelSwitch = ($InstalledParts.IsBeta -ne $TargetParts.IsBeta)
+    }
+}
+
 Export-ModuleMember -Function @(
+    'Get-KilnUpdateDecision'
     'Compare-KilnVersion'
     'Get-KilnLatestRelease'
     'Get-KilnVsCodeReleaseAsset'
