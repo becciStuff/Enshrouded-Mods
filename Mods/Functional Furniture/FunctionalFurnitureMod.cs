@@ -156,12 +156,18 @@ public sealed class FunctionalFurnitureMod : Mod
             if (!requiresDecorativeItem)
                 continue;
 
-            var originalRecipe = FindOriginalRecipe(
-                originalItem,
-                customRecipeIds);
+            // Isolated 24-slot chest pricing prototype.
+            // Other furniture retains its existing conversion pricing.
+            var originalRecipe = originalItem ==
+                "Prop_Decoration_T1_Cabinet_Carved_Wooden"
+                ? Content.Recipes.Get("Prop_Storage_24_T1")
+                : FindOriginalRecipe(originalItem, customRecipeIds);
 
             if (originalRecipe == null)
+            {
+                Log.Warn($"{outputName}: pricing reference unavailable; recipe left unchanged.");
                 continue;
+            }
 
             furnitureRecipes.Add(new FurnitureRecipe(
                 outputName,
