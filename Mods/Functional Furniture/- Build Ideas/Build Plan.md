@@ -1,0 +1,12 @@
+- [ ] Cabinet can be crafted.
+- [ ] Cabinet can be placed.
+- [ ] Correct furniture model renders.
+- [ ] Physical collision matches the cabinet.
+- [ ] Interaction hitbox works correctly.
+- [ ] Inventory opens with 48 slots.
+- [ ] Items can be deposited and retrieved.
+- [ ] Contents survive saving and reloading.
+- [ ] Multiplayer storage works correctly.
+- [ ] Original decorative cabinet remains unaffected.
+- [ ] Dismantling does not cause item loss.
+
