@@ -374,7 +374,32 @@ Carved Wooden Cabinet: 24 slots, original item `Prop_Decoration_T1_Cabinet_Carve
 
 Runtime registration confirmed all five definitions on client and server. Native enchant recipe GUID `c636282e-d5e5-55ca-80af-bd9f1855f190`; magical placed entity GUID `75880753-3880-5f6f-af9e-9c9bf665abfe`. Version 0.1.15 adds these references and clears both enlargement references. All seven single-player checks reported passed: Enchant present, Enlarge absent, appearance preserved, stored items preserved, 24 magical slots retained, crafting access, and no further Enchant or Enlarge buttons.
 
-Next priority agreed with Becci: eliminate manual GUID extraction and two-stage deployment for each new furniture type. Investigate supported named references and deterministic identity generation in the exact Kiln 33.45 documentation/source before choosing an implementation. Target one JSON definition/menu update and one deployment, without per-item C# mappings. Preserve existing identities and upgrade behaviour; verify a new item and regress existing items. No automation mechanism is established yet. Structural changes to already registered templates still require a restart.
+Next priority agreed with Becci: eliminate manual GUID extraction and two-stage deployment for each new furniture type. Investigate supported named references and deterministic identity generation in the exact Kiln 33.45 documentation/source before choosing an implementation. Target one JSON definition/menu update and one deployment, without per-item C# mappings. Preserve existing identities and upgrade behaviour; verify a new item and regress existing items. Supported mechanisms have now been identified; implementation and runtime verification remain outstanding. Structural changes to already registered templates still require a restart.
+
+### Enchanting reference automation — investigation findings (1 January 2027)
+
+KilnBot guidance (09:37), in response to our question about Kiln 0.2.0-dev.33.45:
+
+- The magical placed entity reference accepts the full game template name, e.g. `becci-functional-furniture.carved-cabinet-magical.prop`, not the bare block name.
+- The enchant recipe reference still requires a GUID; recipe names are not resolved by this field.
+- The installed 33.45 SDK XML documents `BlockIds.Derive` and UUIDv5 identities based on mod, kind and name. KilnBot supplied the exact derivation inputs and namespace:
+
+```csharp
+BlockIds.Derive("becci-functional-furniture", "recipe", "recipes/carved-cabinet-enchant");
+BlockIds.Derive("becci-functional-furniture", "template", "carved-cabinet-magical.prop");
+```
+
+UUIDv5 namespace: `6f6d2a44-53c1-5c52-9d51-0a3c6e1f2b77`; UTF-8 name text: `mod:kind:name`. A container with `was` derives from its old name; a recipe with explicit `identity` retains that identity. Do not rename or change existing identities.
+
+Existing runtime reference values to verify against the derivation:
+
+| Furniture block | Enchant recipe GUID | Magical placed template GUID |
+|---|---|---|
+| carved-cabinet | c636282e-d5e5-55ca-80af-bd9f1855f190 | 75880753-3880-5f6f-af9e-9c9bf665abfe |
+| large-carved-cabinet | 399dfdce-283f-51ef-bbe9-e2e83acbd6ed | 9a0dda00-bd5e-5946-8a5f-ae5115898437 |
+| primitive-stone-shelf | 65298239-2898-5f5e-831f-3f57816c063c | 4b2a9ab5-fdc3-5799-b6cc-b49c21533bf2 |
+
+Proposed implementation: use native named template references and calculate recipe GUIDs before deployment, without new runtime C# or external dependencies. Review existing deployment and packaging paths before selecting the generation mechanism; release packages must work independently of the local VS Code task. Preserve zero enlargement references. Verify all six derived GUIDs against the recorded values, then test one new furniture type with one deployment, including native enchanting, stored contents, appearance, capacity, crafting access and regression of existing furniture. Named template references have not yet been tested in-game by us. No implementation changes or completion of the Phase 3 automation task are claimed.
 
 Magical pricing requirement: match the vanilla magical chest upgrade cost for equivalent storage capacity in both crafting and in-place enchanting. Investigate deriving this automatically. Capacities without exact equivalents require an agreed rule. Existing costs remain provisional and unchanged in 0.1.15.
 
@@ -413,7 +438,7 @@ Agreed prerequisite: establish the furniture construction process using the exis
 - [x] Establish modular JSON architecture before catalogue expansion (0.1.5; cross-file references, nine single-player checks and twelve existing identities verified; Section 6B).
 - [ ] Investigate and implement configurable costs and an option to omit the decorative ingredient; keep magical crafting and enchanting material costs consistent. Configuration mechanism and final balance remain undecided.
 - [x] Remove per-furniture hard-coded functional recipe mappings from `FunctionalFurnitureMod.cs`. Automatic discovery verified with two existing types, startup, live configuration, hot reload and a third JSON-only furniture type (Sections 6C–6D). Missing/ambiguous recipe handling remains untested.
-- [ ] Automate native enchanting references before wider furniture expansion (Section 6D). Investigate supported Kiln 33.45 named references first, then deterministic identities or other supported mechanisms; do not introduce new tooling until the available mechanisms are understood.
+- [ ] Automate native enchanting references before wider furniture expansion (Section 6D). Named template references and deterministic recipe derivation identified (Section 6D); verify identities, review deployment/packaging integration, implement and test one new furniture type and existing furniture regression.
 - [ ] Investigate whether Kiln can inherit or reproduce the original decorative furniture recipe's unlock conditions for its functional and magical conversion recipes. Avoid showing conversion recipes before the original furniture is unlocked, where supported. Verify that disabling the decorative ingredient through configuration does not bypass vanilla progression; preserve equivalent unlock requirements independently of ingredient costs. Leave vanilla recipes unchanged.
 - [x] Verify the construction process and existing storage behaviour in single-player (all ten 0.1.4 tests passed; multiplayer remains outstanding).
 
