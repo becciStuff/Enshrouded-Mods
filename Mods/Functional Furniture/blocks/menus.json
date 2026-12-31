@@ -13,6 +13,7 @@
             {
               "key": "functional-storage",
               "recipes": [
+                "crude-wooden-cabinet",
                 "carved-cabinet",
                 "large-carved-cabinet",
                 "primitive-stone-shelf"
@@ -28,6 +29,7 @@
             {
               "key": "magical-storage",
               "recipes": [
+                "crude-wooden-cabinet-magical",
                 "carved-cabinet-magical",
                 "large-carved-cabinet-magical",
                 "primitive-stone-shelf-magical"
