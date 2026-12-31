@@ -2,7 +2,7 @@
 
 **Game:** Enshrouded  
 **Modding framework:** Kiln  
-**Status:** Working 0.1.4 Furniture Workbench, decorative conversion and native enchanting; configuration, progression and multiplayer checks outstanding
+**Status:** Working 0.1.5 modular JSON architecture, Furniture Workbench, decorative conversion and native enchanting; configuration, progression and multiplayer checks outstanding
 
 ## 1. Purpose
 
@@ -197,7 +197,7 @@ After loading the mod in the game, run the following read-only PowerShell comman
 (Get-Content "G:\SteamLibrary\steamapps\common\Enshrouded\kiln\state\content-definitions.json" -Raw | ConvertFrom-Json).definitions | Where-Object { $_.mod -eq 'becci-functional-furniture' } | ConvertTo-Json -Depth 20
 ```
 
-Adjust the installation path on other machines. Verified with 0.1.1 and Kiln 33.45: the output includes item and recipe GUIDs and IDs, and the placed entity GUID under `definition.refs.equipment.placedEntity`. This is useful for investigating native enchantment references. The identities remained unchanged through the observed 0.1.3 registration, and direct GUID references in `tweakPlaced` worked in-game. Stability across future builds remains unverified.
+Adjust the installation path on other machines. Verified with 0.1.1 and Kiln 33.45: the output includes item and recipe GUIDs and IDs, and the placed entity GUID under `definition.refs.equipment.placedEntity`. This is useful for investigating native enchantment references. The identities remained unchanged through the observed 0.1.3 registration, and direct GUID references in `tweakPlaced` worked in-game. The 0.1.5 modular refactor also preserved all twelve recorded cabinet and enchantment identities; see Section 6B. Stability across subsequent builds remains unverified.
 
 Open decisions:
 
@@ -246,6 +246,75 @@ Lint passed with zero errors and warnings (licence information only); Release pa
 
 - [ ] Investigate a distinctive new Furniture Workbench model, preferably reusing a suitable existing game model before considering custom modelling. Retain the working Decorative Bench appearance until a replacement is proven. Verify collision, placement, interaction and icon.
 
+## 6B. Modular JSON architecture — version 0.1.5 (verified)
+
+Before expanding the 35-piece storage catalogue, split the original monolithic world.json into named blocks across files. This is a structural refactor only; no new gameplay, custom JSON loader, generator or C# implementation is required.
+
+```text
+Mods/Functional Furniture/
+  blocks/
+    workstations.json
+    menus.json
+    carved-wooden.json
+```
+
+| File | Responsibility |
+|---|---|
+| workstations.json | Physical Furniture Workbench, carpenter kind, own workshop and Carpenter crafting recipe; references furniture-menu by name. |
+| menus.json | Named furniture-menu, workbench menu inheritance, Functional and Magical tabs and explicit recipe menu keys. |
+| carved-wooden.json | Functional and magical large carved cabinet definitions, their embedded conversion recipes and standalone native enchanting recipe. |
+
+The original world.json is removed. Future collection files (e.g. crude-wooden.json and polished-wooden.json) can follow the storage implementation checklist; exact grouping of future furniture remains open. A future magical-visuals.json may hold shared looks and VFX; it is not implemented.
+
+### Named references and limitations
+
+The exact release schema was retrieved from [Kiln v0.2.0-dev.33.45](https://raw.githubusercontent.com/Kiln-Team/kiln/v0.2.0-dev.33.45/schema/kiln-blocks.schema.json). It exposes standalone menus, looks, placements and comforts as reusable parts. Station menu accepts a named reference or inline menu; container visual uses visualRef, placement and comfort accept named references, and defaultLoot accepts a named loot table. Container recipes, lid settings, capacity, craftingStock and areaDeposit remain inline properties. No general container inheritance or include/extends mechanism is exposed by this schema; additional container properties are disallowed. Do not invent unsupported JSON properties or add a preprocessing system merely to remove duplication.
+
+Minimal relationship example (fragments, not replacement files):
+
+```json
+{ "stations": { "furniture-workbench": { "name": "Furniture Workbench", "kind": "carpenter", "ownWorkshop": true, "menu": "furniture-menu" } } }
+```
+
+```json
+{ "menus": { "furniture-menu": { "like": "workbench", "tabs": [{ "key": "functional", "name": "Functional", "sets": [{ "key": "functional-storage", "recipes": ["large-carved-cabinet"] }] }] } } }
+```
+
+The cabinet recipe references station furniture-workbench and menuKey large-carved-cabinet. The actual menu also retains the Magical tab and existing icon settings. Each actual file retains format: 1 and the schema declaration.
+
+KilnBot guidance, 31 December 2026 (cross-file behaviour tested by us; other limits and error handling reported by KilnBot):
+
+- Kiln reads JSON files directly in blocks/, not subfolders. Named block references work across files; they are not file imports.
+- Keep block names unique across files and preserve existing names when moving definitions, because identities derive from names.
+- Custom tabs require ownWorkshop: true; up to 15 tabs. The workshop lists its own recipes; a tabbed menu shows only the menuKey values explicitly listed.
+- Register every new conversion recipe in the appropriate menu set and retain explicit crafting times (seconds: 1 in the existing conversions).
+- Lint flags duplicate names. A JSON syntax error affects that file and dependent blocks, with the file identified in logs; failure isolation has not been tested by us.
+- Shared looks and VFX may live in magical-visuals.json. The container schema also exposes light for persistent placed VFX, a candidate for future magical appearance investigation, not yet tested.
+
+### Safe refactoring and expansion approach
+
+Start with a clean Git working tree and known working commit (0.1.4 documentation baseline 58afebc). Split existing definitions programmatically rather than rewriting them, extract the inline menu into a named menu, replace the station menu with its reference, and remove the original file before linting to avoid duplicate definitions. Preserve all block names, recipe keys, GUID references, costs and storage settings. Increment the mod version, lint and package, back up the world before runtime testing, and compare registered identities with the earlier baseline. Git rollback restores source, not world data. Do not introduce gameplay changes during a structural refactor.
+
+For future furniture, keep the physical station separate from menu organisation, define each furniture's variants and enchanting recipe in its collection file, add the conversion menu keys to menus.json, and verify identities and gameplay. Preserve vanilla decorative recipes and the agreed conversion/progression rules. Configurable costs and unlock inheritance remain separate outstanding tasks.
+
+### 0.1.5 verification
+
+Kiln 33.45 lint: zero errors, zero warnings, one existing licence information notice; packaging succeeded. Becci reported all nine single-player checks passed:
+
+- [x] Game loads without Kiln errors.
+- [x] Existing cabinets remain in place.
+- [x] Existing cabinet contents are preserved.
+- [x] Furniture Workbench opens correctly.
+- [x] Functional and Magical tabs appear.
+- [x] Functional cabinet can be crafted.
+- [x] Magical cabinet can be crafted.
+- [x] Native enchanting works and preserves contents.
+- [x] Save and reload preserves furniture and contents.
+
+Runtime content-definitions inspection confirmed all twelve previously recorded cabinet and enchanting identities match Section 6 exactly (both item IDs and GUIDs, both placed entity GUIDs, both crafting recipe IDs and GUIDs, and native enchant recipe ID and GUID). All seven item/recipe definitions registered on client and server. Workbench identities recorded for future comparison: item ID 0x9ada8bb4, item GUID 36e4e53e-2284-5467-af2e-96dd4fb5d1ce, placed entity GUID 447c33c3-59b7-5190-94e1-7e9c78c66994, recipe ID 0x92396337, recipe GUID 6776d1fd-c1f4-5279-a544-bcaed3551636. No earlier workbench identity comparison is claimed.
+
+Multiplayer remains deferred. The save/reload regression passed, but exact enchanting material consumption and custom name preservation remain outstanding; do not mark those separately untested checks complete.
+
 ## 7. Furniture that visibly reflects its contents
 
 A longer-term idea is for furniture to look occupied according to what it contains. An empty bookshelf might have empty shelves, then gradually show books and scrolls as items are added. Potion racks could display bottles, and kitchen cupboards could show appropriate kitchen items.
@@ -278,6 +347,7 @@ Agreed prerequisite: establish the furniture construction process using the exis
 - [x] Create a dedicated Furniture Workbench using the existing Decorative Bench model and proven BecciSigns workshop approach. Carpenter recipe, crafting, placement, interaction and menu verified in 0.1.4; alternative model deferred (Section 6A).
 - [x] Move functional and magical crafting recipes to the Furniture Workbench; organise menu categories and preserve native in-place enchanting and existing storage. Verified in 0.1.4; source identity keys unchanged.
 - [x] Implement decorative-to-functional conversion requiring the original decorative item plus additional materials by default (verified in 0.1.4).
+- [x] Establish modular JSON architecture before catalogue expansion (0.1.5; cross-file references, nine single-player checks and twelve existing identities verified; Section 6B).
 - [ ] Investigate and implement configurable costs and an option to omit the decorative ingredient; keep magical crafting and enchanting material costs consistent. Configuration mechanism and final balance remain undecided.
 - [ ] Investigate whether Kiln can inherit or reproduce the original decorative furniture recipe's unlock conditions for its functional and magical conversion recipes. Avoid showing conversion recipes before the original furniture is unlocked, where supported. Verify that disabling the decorative ingredient through configuration does not bypass vanilla progression; preserve equivalent unlock requirements independently of ingredient costs. Leave vanilla recipes unchanged.
 - [x] Verify the construction process and existing storage behaviour in single-player (all ten 0.1.4 tests passed; multiplayer remains outstanding).
@@ -301,6 +371,6 @@ Agreed prerequisite: establish the furniture construction process using the exis
 
 ## 9. Scope and current status
 
-The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 through 0.1.4 implementations passed their reported single-player tests. The Furniture Workbench and decorative conversion are verified; configurable costs and unlock conditions remain outstanding. Native enchanting works; further upgrade checks and multiplayer remain outstanding.
+The immediate objective is one reliable functional cabinet, not the complete furniture range. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 through 0.1.5 implementations passed their reported single-player tests. The modular JSON structure, Furniture Workbench and decorative conversion are verified; configurable costs and unlock conditions remain outstanding. Native enchanting works; further upgrade checks and multiplayer remain outstanding.
 
 This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; single-player in-game validation was completed on the same date. The minimum documented feature version is 33.41; the actual PoC was built and tested with 33.45, not 33.41.
