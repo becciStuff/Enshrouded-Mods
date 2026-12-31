@@ -159,7 +159,69 @@ function Get-KilnVsCodeReleaseAsset {
     }
 }
 
+function ConvertTo-KilnVersionParts {
+    param([Parameter(Mandatory)][string]$Version)
+
+    $Value = $Version.Trim() -creplace '^kiln\s+', '' -creplace '^v', ''
+    if ($Value -cnotmatch '^(?<base>\d+\.\d+\.\d+)(?:-dev\.(?<dev>\d+(?:\.\d+)*))?(?:[-+]beta\.(?<beta>\d+))?$') {
+        throw "Unrecognised Kiln version: $Version"
+    }
+
+    $Base = $Matches['base']
+    $Dev = $Matches['dev']
+    $Beta = $Matches['beta']
+    [PSCustomObject]@{
+        Base = [version]$Base
+        IsDev = [bool]$Dev
+        Dev = @(
+            if ($Dev) {
+                $Dev.Split('.') | ForEach-Object { [decimal]$_ }
+            }
+        )
+        IsBeta = [bool]$Beta
+        Beta = if ($Beta) { [decimal]$Beta } else { [decimal]0 }
+    }
+}
+
+function Compare-KilnVersion {
+    param(
+        [Parameter(Mandatory)][string]$Left,
+        [Parameter(Mandatory)][string]$Right
+    )
+
+    $A = ConvertTo-KilnVersionParts $Left
+    $B = ConvertTo-KilnVersionParts $Right
+    $Result = $A.Base.CompareTo($B.Base)
+    if ($Result -ne 0) { return [Math]::Sign($Result) }
+
+    # A non-dev base supersedes a development build of the same base.
+    if ($A.IsDev -ne $B.IsDev) {
+        if ($A.IsDev) { return -1 }
+        return 1
+    }
+
+    if ($A.IsDev) {
+        $Length = [Math]::Min($A.Dev.Count, $B.Dev.Count)
+        for ($Index = 0; $Index -lt $Length; $Index++) {
+            if ($A.Dev[$Index] -lt $B.Dev[$Index]) { return -1 }
+            if ($A.Dev[$Index] -gt $B.Dev[$Index]) { return 1 }
+        }
+        if ($A.Dev.Count -lt $B.Dev.Count) { return -1 }
+        if ($A.Dev.Count -gt $B.Dev.Count) { return 1 }
+    }
+
+    # For the same base/build, the final release supersedes all betas.
+    if ($A.IsBeta -ne $B.IsBeta) {
+        if ($A.IsBeta) { return -1 }
+        return 1
+    }
+    if ($A.Beta -lt $B.Beta) { return -1 }
+    if ($A.Beta -gt $B.Beta) { return 1 }
+    return 0
+}
+
 Export-ModuleMember -Function @(
+    'Compare-KilnVersion'
     'Get-KilnLatestRelease'
     'Get-KilnVsCodeReleaseAsset'
 )
