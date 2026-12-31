@@ -22,6 +22,10 @@ Describe 'Updater transition authorisation before mutation' {
         }
         function gh { throw 'Unexpected GitHub operation in safety test' }
         function code { throw 'Unexpected VS Code operation in safety test' }
+        Mock Get-Command {
+            Microsoft.PowerShell.Core\Get-Command -Name $Name -ErrorAction Stop
+        }
+        Mock Get-Command { [PSCustomObject]@{ Name = $Name } } -ParameterFilter { $Name -in @('gh','dotnet') }
         Mock Get-Command { return } -ParameterFilter { $Name -eq 'code' }
         Mock Invoke-RestMethod { throw 'TEST FEED BOUNDARY' }
         Mock Read-Host { throw 'Unexpected confirmation prompt' }
