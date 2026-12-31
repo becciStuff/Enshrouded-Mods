@@ -1,0 +1,24 @@
+{
+  "24": {
+    "construction": "Prop_Storage_24_T1",
+    "enchant": "Prop_Storage_Enchant_to_24_T1"
+  },
+  "32": {
+    "construction": "Prop_Storage_32_T2",
+    "enchant": "Prop_Storage_Enchant_to_32_T2",
+    "enlarge": "Prop_Storage_Upgrade_to_32_T2",
+    "magicalEnlarge": "Prop_Storage_Upgrade_to_32_T2_Magic"
+  },
+  "40": {
+    "construction": "Prop_Storage_40_T3",
+    "enchant": "Prop_Storage_Enchant_to_40_T3",
+    "enlarge": "Prop_Storage_Upgrade_to_40_T3",
+    "magicalEnlarge": "Prop_Storage_Upgrade_to_40_T3_Magic"
+  },
+  "56": {
+    "construction": "Prop_Storage_56_T4",
+    "enchant": "Prop_Storage_Enchant_to_56_T4",
+    "enlarge": "Prop_Storage_Upgrade_to_56_T4",
+    "magicalEnlarge": "Prop_Storage_Upgrade_to_56_T4_Magic"
+  }
+}
