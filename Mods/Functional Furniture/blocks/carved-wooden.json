@@ -94,7 +94,9 @@
       },
       "tweakPlaced": {
         "UpgradeStorage.enchantConfig.recipeReference": "c636282e-d5e5-55ca-80af-bd9f1855f190",
-        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.carved-cabinet-magical.prop"
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.carved-cabinet-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "4a3e93bc-83b7-549d-b03e-84d9d222c218",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.carved-cabinet-32.prop"
       }
     },
     "carved-cabinet-magical": {
@@ -141,6 +143,12 @@
       "windowTitle": "Carved Wooden Cabinet",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "0c69a815-4dbd-571f-abd3-2d223d8ea72f",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.carved-cabinet-32-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
       }
     },
     "carved-cabinet-32-magical": {
