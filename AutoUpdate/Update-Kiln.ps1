@@ -77,6 +77,7 @@ $Registered = $Configuration.Registered
 $HasModRootOverride = $Configuration.HasModRootOverride
 $SearchRoots = $Configuration.SearchRoots
 $ReleaseDiscovery = $Configuration.ReleaseDiscovery
+$Distribution = $Configuration.Distribution
 if ($ReleaseChannel) {
     $ReleaseDiscovery.Channel = $ReleaseChannel.ToLowerInvariant()
 }
@@ -165,6 +166,9 @@ function Show-Configuration {
     Write-Host "Schema version: $($Settings.schemaVersion)"
     Write-Host "Release channel: $($ReleaseDiscovery.Channel)"
     Write-Host "Discovery method: $($ReleaseDiscovery.Method)"
+    Write-Host "Distribution repository: $($Distribution.repository)"
+    Write-Host "NuGet feed pattern: $($Distribution.feedUrlPattern)"
+    Write-Host "SDK download pattern: $($Distribution.sdkDownloadUrlPattern)"
     foreach ($name in @('stable','dev','beta')) {
         Write-Host "$name tag pattern: $($ReleaseDiscovery.TagPatterns[$name])"
     }
@@ -724,7 +728,7 @@ if (-not $CheckOnly -and -not $Update) {
     }
 }
 
-$Repository = "Kiln-Team/kiln"
+$Repository = $Distribution.repository
 
 function Write-Section {
     param([string]$Message)
@@ -784,7 +788,7 @@ if ($Update -and ($ReleaseDiscovery.Channel -eq 'beta' -or $Version -match '-bet
 }
 
 $Tag = "v$Version"
-$Feed = "https://frostdev.io/kiln/downloads/$Version/sdk/feed/index.json"
+$Feed = $Distribution.feedUrlPattern.Replace('{version}', $Version)
 
 Write-Host "Target version: $Version" -ForegroundColor Green
 Write-Host "NuGet feed: $Feed"
