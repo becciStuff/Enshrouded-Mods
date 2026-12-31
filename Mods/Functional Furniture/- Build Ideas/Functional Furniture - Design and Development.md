@@ -329,7 +329,16 @@ Reported single-player observations:
 - Changes to furniture definitions were not reflected in previously created furniture during hot reload. The scope of this limitation and behaviour after restart remain to be established.
 - During 0.1.9 testing, adding native enchanting to the previously registered 16-slot Primitive Stone Shelf produced the error `templates becci-functional-furniture.primitive-stone-shelf.prop: no component UpgradeStorage`. Newly crafted shelves also lacked the Enchant button during that session.
 - The shelf's enchanting recipe GUID (`65298239-2898-5f5e-831f-3f57816c063c`) and magical placed entity GUID (`4b2a9ab5-fdc3-5799-b6cc-b49c21533bf2`) were verified against runtime content definitions.
-- After restarting the game, Becci reported that the Enchant button appeared. No change to the intended 16-slot capacity or enchanting references was required. The precise cause of the hot-reload component error is not established.
+- After restarting the game, Becci reported that the Enchant button appeared. No change to the intended 16-slot capacity or enchanting references was required. KilnBot subsequently explained the cause (1 January 2027, 01:40): a placed object's template is built once per game start. Hot reload changes its values, but not its component composition. This explains why even newly crafted shelves used the existing template until restart.
+
+| Change | Hot-reload support (KilnBot guidance) |
+|---|---|
+| New blocks | Applies on reload |
+| Changed values on existing blocks | Applies on reload |
+| Adding or removing an entire component (e.g. UpgradeStorage) on an already registered block | Requires game restart |
+| Changing the starting look of an already registered block | Requires game restart |
+
+KilnBot also reported that a clearer diagnostic message and documentation clarification are planned; no release or delivery date was promised. Our shelf test verifies the restart resolution, not every category in the table.
 
 Use hot reload for routine development, but perform a full game restart before diagnosing structural template/component changes as unsupported. Craft and place fresh furniture when testing definition changes. Do not assume hot reload is sufficient for release acceptance or that existing placed furniture will migrate safely.
 
