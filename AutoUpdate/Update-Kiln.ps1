@@ -2,6 +2,8 @@ param(
     [switch]$CheckOnly,
     [switch]$ViewConfiguration,
     [switch]$Update,
+    [switch]$AllowDowngrade,
+    [switch]$AllowChannelSwitch,
     [switch]$History,
     [switch]$Rollback,
     [switch]$VerifyRestorePoint,
@@ -19,6 +21,10 @@ param(
 
 # Updater version (independent of the installed Kiln version)
 $UpdaterVersion = '0.4.4'
+
+if (($AllowDowngrade -or $AllowChannelSwitch) -and (-not $Update -or $CheckOnly -or $ShowUpdaterVersion)) {
+    throw 'Update authorisation switches require Update mode.'
+}
 
 if ($SetReleaseChannel -and ($ReleaseChannel -or $CheckOnly -or $Update -or $ViewConfiguration -or $History -or $Rollback -or $VerifyRestorePoint -or $Version -or $ShowUpdaterVersion)) {
     throw 'SetReleaseChannel must be used as a standalone operating mode.'
@@ -888,6 +894,30 @@ else {
     Format-Table -AutoSize
 }
 
+# Evaluate all enabled Kiln components before any update mutation.
+$null = Compare-KilnVersion -Left $Version -Right $Version
+$Transitions = @()
+if ($ComponentEnabled.cli) {
+    $Transitions += [PSCustomObject]@{ Name = 'CLI'; Installed = $InstalledCli; Decision = (Get-KilnUpdateDecision -Installed $InstalledCli -Target $Version -NotInstalled:($InstalledCli -eq 'Not installed')) }
+}
+if ($ComponentEnabled.templates) {
+    # A package name without a recognised version is not a fresh installation.
+    $TemplatesAbsent = $InstalledTemplates -eq 'Not detected' -and $templateOutput -notmatch 'Kiln\.Templates'
+    $Transitions += [PSCustomObject]@{ Name = 'Templates'; Installed = $InstalledTemplates; Decision = (Get-KilnUpdateDecision -Installed $InstalledTemplates -Target $Version -NotInstalled:$TemplatesAbsent) }
+}
+foreach ($Project in $Projects) {
+    if (-not (Test-Path -LiteralPath $Project.Config)) { continue }
+    $Transitions += [PSCustomObject]@{ Name = $Project.Name; Installed = $Project.Version; Decision = (Get-KilnUpdateDecision -Installed $Project.Version -Target $Version) }
+}
+
+$Downgrades = @($Transitions | Where-Object { $_.Decision.Downgrade })
+$ChannelSwitches = @($Transitions | Where-Object { $_.Decision.ChannelSwitch })
+foreach ($Transition in $Transitions) {
+    if ($Transition.Decision.Downgrade -or $Transition.Decision.ChannelSwitch) {
+        Write-Warning "$($Transition.Name): $($Transition.Installed) -> $Version (downgrade: $($Transition.Decision.Downgrade), channel switch: $($Transition.Decision.ChannelSwitch))"
+    }
+}
+
 # Check-only mode stops here
 
 if ($CheckOnly) {
@@ -895,6 +925,20 @@ if ($CheckOnly) {
     Write-Host "Check complete. No changes made." `
         -ForegroundColor Green
     return
+}
+
+# Authorise risky transitions before creating backups or changing components.
+if ($Downgrades.Count -gt 0 -and -not $AllowDowngrade) {
+    if (-not (Confirm-Update 'Authorise the listed downgrades?')) {
+        Write-Host 'Update cancelled. No changes made.'
+        return
+    }
+}
+if ($ChannelSwitches.Count -gt 0 -and -not $AllowChannelSwitch) {
+    if (-not (Confirm-Update 'Authorise the listed channel switches?')) {
+        Write-Host 'Update cancelled. No changes made.'
+        return
+    }
 }
 
 # Check package feed before making changes
@@ -937,7 +981,7 @@ try {
     Write-Section "Update standalone CLI"
 
     if (-not $ComponentEnabled.cli) { Write-Host "CLI updates disabled in configuration." }
-    elseif ($InstalledCli -eq "kiln $Version") {
+    elseif ($InstalledCli -ne "Not installed" -and (Compare-KilnVersion -Left $InstalledCli -Right $Version) -eq 0) {
         Write-Host "CLI is already up to date." -ForegroundColor Green
     }
     elseif (Confirm-Update "Update standalone CLI to ${Version}?") {
@@ -1040,7 +1084,7 @@ try {
     Write-Section "Update templates"
 
     if (-not $ComponentEnabled.templates) { Write-Host "Template updates disabled in configuration." }
-    elseif ($InstalledTemplates -eq $Version) {
+    elseif ($InstalledTemplates -ne "Not detected" -and (Compare-KilnVersion -Left $InstalledTemplates -Right $Version) -eq 0) {
         Write-Host "Templates are already up to date." `
             -ForegroundColor Green
     }
@@ -1182,7 +1226,7 @@ try {
         }
 
         if (
-            $Project.Version -eq $Version -and
+            (Compare-KilnVersion -Left $Project.Version -Right $Version) -eq 0 -and
             $Source.GetAttribute("value") -eq $Feed
         ) {
             Write-Host "Project already configured for $Version." `
