@@ -9,11 +9,12 @@ namespace FunctionalFurniture;
 public sealed partial class FunctionalFurnitureMod
 {
     [KilnTest]
-    public void Furniture_variants_are_registered()
+    public async System.Threading.Tasks.Task Furniture_variants_are_registered(TestContext context)
     {
         if (!Content.Available)
             Assert.Skip("Requires live game content.");
-
+        await context.Until(() => FurnitureConfigured,
+            TimeSpan.FromSeconds(10), "furniture configuration to finish");
         Assert.True(Content.Ready);
         var assembly = typeof(FunctionalFurnitureMod).Assembly;
         int count = 0;
