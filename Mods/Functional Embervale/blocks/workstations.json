@@ -4,6 +4,7 @@
   "stations": {
     "furniture-workbench": {
       "name": "Furniture Workbench",
+      "description": "A specialised workbench for crafting functional and magical furniture.",
       "kind": "carpenter",
       "ownWorkshop": true,
       "menu": "furniture-menu",
