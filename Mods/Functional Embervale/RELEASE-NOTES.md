@@ -4,13 +4,16 @@
 
 First community preview of Functional Embervale.
 
+**Name Change**
+Change of name from *Functional Furniture* to *Functional Embervale*
+
 ### Features
 
 - 40 decorative furniture families: 12 cabinets, 10 cupboards, 5 sideboards, 12 shelves and 1 closet.
 - Functional and Magical storage variants with 24, 32, 40 and 56 slots.
 - Native storage enlargement and enchanting interactions.
 - Magical storage supports crafting stock and area deposit.
-- Dedicated Functional Embervale Workbench, available through the Carpenter.
+- Dedicated Functional Furniture Workbench, available through the Carpenter.
 - Workbench recipes grouped by furniture category, with separate Functional and Magical headings and consistent collection ordering.
 - Original decorative items remain available.
 - Crafting costs follow equivalent vanilla chest recipes; optional original-furniture requirement through server configuration.
