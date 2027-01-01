@@ -568,6 +568,17 @@ Agreed: one JSON file per furniture family, containing its ordinary and magical 
 - Agreed testing scope: use Kiln.Testing from SDK 33.45, one reusable read-only suite, automatically discover furniture from embedded definitions. Initial checks: registration, capacity and magical properties, live pricing, upgrade destinations and knowledge requirements. No custom runner, tests of test infrastructure, CI expansion or separate testing plan. Resume catalogue expansion once useful checks work. Keep manual checks for behaviour not exposed by supported APIs.
 - First implementation: verify every expected container resolves in the live item registry. Local build and runtime execution pending.
 
+### Automated verification — 0.1.38 (1 January 2027)
+
+Live Kiln 0.2.0-dev.33.45 report: **4 passed, 0 failed, 0 skipped**, 177.31 ms. Verified baseline: `b4eba68`.
+
+- Registration of every furniture variant.
+- Native upgrade recipe outputs, tier transitions and supported vanilla pricing.
+- Workbench pricing and inherited knowledge requirements (legacy magical pricing remains outside the vanilla comparison).
+- Live template capacity, crafting-stock component presence and area-deposit setting.
+
+Tests discover embedded furniture families automatically. No additional test infrastructure is required for catalogue expansion. Live upgrade recipe/destination template reference readback remains unverified by automation; retain manual upgrade checks. Actual inventory preservation, multiplayer acceptance and the locked-furniture test with `RequireOriginalFurniture` disabled remain manual acceptance work. Resume catalogue expansion with Ancient Wood, testing the configuration switch before discovering the original furniture.
+
 ## 8. Proposed development sequence
 
 ### Phase 1 — Resolve technical feasibility
