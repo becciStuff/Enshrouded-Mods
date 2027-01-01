@@ -1,0 +1,304 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  "containers": {
+    "polished-wooden-shelf": {
+      "name": "Polished Wooden Shelf (Functional)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Shelf_Ornamented_Wooden"
+      },
+      "slots": 24,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Polished Wooden Shelf",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "polished-wooden-shelf",
+        "seconds": 1,
+        "needs": {
+          "Prop_Decoration_T2_Shelf_Ornamented_Wooden": 1,
+          "Material_T1_Wood_Logs": 3,
+          "Material_T1_Nails": 1
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "f8b4611e-84bd-5329-92e4-aa3ff671a1fb",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.polished-wooden-shelf-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "f5343340-b8e5-5602-b61c-d1da304c7d67",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.polished-wooden-shelf-32.prop"
+      }
+    },
+    "polished-wooden-shelf-magical": {
+      "name": "Polished Wooden Shelf (Magical)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Shelf_Ornamented_Wooden"
+      },
+      "slots": 24,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Polished Wooden Shelf (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "polished-wooden-shelf-magical",
+        "seconds": 1,
+        "needs": {
+          "polished-wooden-shelf": 1,
+          "Material_T1_Fog_Essence01_ShroudSpores": 6
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "54d869f8-875a-5fa7-905f-1f44a46057c4",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.polished-wooden-shelf-32-magical.prop"
+      }
+    },
+    "polished-wooden-shelf-32": {
+      "name": "Polished Wooden Shelf (Functional) (32 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Shelf_Ornamented_Wooden"
+      },
+      "slots": 32,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Polished Wooden Shelf",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "34a5877f-e804-525e-be8a-dec086037b3a",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.polished-wooden-shelf-32-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "8b6523d0-2a0f-51ee-bbc8-085fd1ee153c",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.polished-wooden-shelf-40.prop"
+      }
+    },
+    "polished-wooden-shelf-32-magical": {
+      "name": "Polished Wooden Shelf (Magical) (32 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Shelf_Ornamented_Wooden"
+      },
+      "slots": 32,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Polished Wooden Shelf (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "ad399eef-f6bf-5ce5-a93c-35f225b70fc5",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.polished-wooden-shelf-40-magical.prop"
+      }
+    },
+    "polished-wooden-shelf-40": {
+      "name": "Polished Wooden Shelf (Functional) (40 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Shelf_Ornamented_Wooden"
+      },
+      "slots": 40,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Polished Wooden Shelf",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "257104cb-0519-53de-9397-e78f7e9bd4c3",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.polished-wooden-shelf-40-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "9d59894a-fa78-5d54-8596-70e0a2d72ab3",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.polished-wooden-shelf-56.prop"
+      }
+    },
+    "polished-wooden-shelf-56": {
+      "name": "Polished Wooden Shelf (Functional) (56 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Shelf_Ornamented_Wooden"
+      },
+      "slots": 56,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Polished Wooden Shelf",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "3bb6a680-dcd4-5e93-9acc-b02235cfd071",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.polished-wooden-shelf-56-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "polished-wooden-shelf-40-magical": {
+      "name": "Polished Wooden Shelf (Magical) (40 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Shelf_Ornamented_Wooden"
+      },
+      "slots": 40,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Polished Wooden Shelf (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "09b5d5ca-72d0-5924-9d6b-e1726c2860ee",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.polished-wooden-shelf-56-magical.prop"
+      }
+    },
+    "polished-wooden-shelf-56-magical": {
+      "name": "Polished Wooden Shelf (Magical) (56 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Shelf_Ornamented_Wooden"
+      },
+      "slots": 56,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Polished Wooden Shelf (Magical)",
+      "lid": {
+        "moves": false
+      }
+    }
+  },
+  "recipes": {
+    "polished-wooden-shelf-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Essence01_ShroudSpores": 6
+      },
+      "output": "polished-wooden-shelf-magical"
+    },
+    "polished-wooden-shelf-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 2,
+        "Material_T2_Wood_Planks": 2,
+        "Material_T1_Metal_Sheets": 1
+      },
+      "output": "polished-wooden-shelf-32"
+    },
+    "polished-wooden-shelf-32-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Goo": 2
+      },
+      "output": "polished-wooden-shelf-32-magical"
+    },
+    "polished-wooden-shelf-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 8,
+        "Material_T2_Goo": 2,
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Wood_Planks": 10,
+        "Material_T1_Metal_Sheets": 2
+      },
+      "output": "polished-wooden-shelf-32-magical"
+    },
+    "polished-wooden-shelf-40-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1
+      },
+      "output": "polished-wooden-shelf-40-magical"
+    },
+    "polished-wooden-shelf-32-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 3,
+        "Material_T3_Bronze_Bar": 1
+      },
+      "output": "polished-wooden-shelf-40"
+    },
+    "polished-wooden-shelf-32-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 12,
+        "Material_T2_Wood_Planks": 8,
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1,
+        "Material_T3_Bronze_Bar": 3
+      },
+      "output": "polished-wooden-shelf-40-magical"
+    },
+    "polished-wooden-shelf-56-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3
+      },
+      "output": "polished-wooden-shelf-56-magical"
+    },
+    "polished-wooden-shelf-40-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 15,
+        "Material_T4_Iron_Bar": 1
+      },
+      "output": "polished-wooden-shelf-56"
+    },
+    "polished-wooden-shelf-40-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 16,
+        "Material_T2_Wood_Planks": 20,
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3,
+        "Material_T4_Iron_Bar": 2
+      },
+      "output": "polished-wooden-shelf-56-magical"
+    }
+  }
+}

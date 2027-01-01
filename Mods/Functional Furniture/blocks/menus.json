@@ -36,7 +36,23 @@
                 "large-crypt-cabinet",
                 "small-crypt-sideboard",
                 "large-crypt-sideboard",
-                "small-castle-sideboard"
+                "small-castle-sideboard",
+                "crude-wooden-closet",
+                "large-crypt-cupboard",
+                "large-polished-wooden-cupboard",
+                "small-crypt-cupboard",
+                "small-polished-wooden-cupboard",
+                "ancient-shelf",
+                "boreal-wood-shelf",
+                "carved-wooden-shelf",
+                "castle-wall-shelf",
+                "high-crude-wooden-shelf",
+                "large-ancient-temple-shelf",
+                "low-crude-wooden-shelf",
+                "medium-ancient-temple-shelf",
+                "palm-wood-shelf",
+                "polished-wooden-shelf",
+                "small-ancient-temple-shelf"
               ]
             }
           ]
@@ -72,7 +88,23 @@
                 "large-crypt-cabinet-magical",
                 "small-crypt-sideboard-magical",
                 "large-crypt-sideboard-magical",
-                "small-castle-sideboard-magical"
+                "small-castle-sideboard-magical",
+                "crude-wooden-closet-magical",
+                "large-crypt-cupboard-magical",
+                "large-polished-wooden-cupboard-magical",
+                "small-crypt-cupboard-magical",
+                "small-polished-wooden-cupboard-magical",
+                "ancient-shelf-magical",
+                "boreal-wood-shelf-magical",
+                "carved-wooden-shelf-magical",
+                "castle-wall-shelf-magical",
+                "high-crude-wooden-shelf-magical",
+                "large-ancient-temple-shelf-magical",
+                "low-crude-wooden-shelf-magical",
+                "medium-ancient-temple-shelf-magical",
+                "palm-wood-shelf-magical",
+                "polished-wooden-shelf-magical",
+                "small-ancient-temple-shelf-magical"
               ]
             }
           ]
