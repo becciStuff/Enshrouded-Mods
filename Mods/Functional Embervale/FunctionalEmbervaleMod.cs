@@ -35,7 +35,7 @@ public sealed partial class FunctionalEmbervaleMod : Mod
             return;
         }
 
-        Events.On<ContainerActionEvent>(CorrectCabinetUpgradeReturn);
+        Events.On<ContainerActionEvent>(action => { _ = CorrectCabinetUpgradeReturn(action); });
 
         Content.OnReady(_ =>
         {

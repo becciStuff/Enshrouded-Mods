@@ -1,5 +1,6 @@
 using System;
 using System.Linq;
+using System.Threading.Tasks;
 using Kiln;
 
 namespace FunctionalEmbervale;
@@ -7,7 +8,7 @@ namespace FunctionalEmbervale;
 public sealed partial class FunctionalEmbervaleMod
 {
     // POC only: ordinary carved cabinet, 24 -> 32. No inventory edits.
-    private async void CorrectCabinetUpgradeReturn(ContainerActionEvent action)
+    private async Task CorrectCabinetUpgradeReturn(ContainerActionEvent action)
     {
         if (action.Action != ContainerActionKind.Upgrade || action.Canceled ||
             !FurnitureConfigured || !Capabilities.Is("kiln.build") ||

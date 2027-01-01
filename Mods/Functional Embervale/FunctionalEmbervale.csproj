@@ -14,13 +14,13 @@
     <EmbeddedResource Include="StoragePricing.json" LogicalName="StoragePricing.json" />
     <EmbeddedResource Include="blocks/*.json" LogicalName="FurnitureBlocks.%(Filename)%(Extension)" />
   </ItemGroup>
-  <!-- Preserve the SDK-generated manifest and its automatic version. String-based tracked writes need an explicit declaration. -->
-  <Target Name="DeclareFurnitureUsedItemWrite" AfterTargets="KilnManifest" BeforeTargets="KilnWrites">
+  <!-- Generate a manifest source before the SDK validates, stamps and bakes it. -->
+  <Target Name="DeclareFurnitureUsedItemWrite" BeforeTargets="KilnManifest">
     <PropertyGroup>
-      <_FurnitureManifest>$([System.IO.File]::ReadAllText('$(OutDir)kiln.mod.json'))</_FurnitureManifest>
-      <_FurnitureManifest>$([System.Text.RegularExpressions.Regex]::Replace('$(_FurnitureManifest)', '\}\s*
-, ', &quot;writes&quot;: [&quot;UsedItem&quot;] }'))</_FurnitureManifest>
+      <KilnManifestSource>$(IntermediateOutputPath)furniture-manifest.json</KilnManifestSource>
     </PropertyGroup>
-    <WriteLinesToFile File="$(OutDir)kiln.mod.json" Lines="$(_FurnitureManifest)" Overwrite="true" Encoding="UTF-8" />
+    <MakeDir Directories="$(IntermediateOutputPath)" />
+    <WriteLinesToFile File="$(KilnManifestSource)" Overwrite="true" Encoding="UTF-8"
+      Lines="{ &quot;id&quot;: &quot;$(KilnModId)&quot;, &quot;name&quot;: &quot;$(KilnModName)&quot;, &quot;version&quot;: &quot;$(Version)&quot;, &quot;description&quot;: &quot;$(Description)&quot;, &quot;apiVersion&quot;: &quot;$(KilnApiVersion)&quot;, &quot;side&quot;: &quot;server&quot;, &quot;clients&quot;: &quot;kiln&quot;, &quot;entryAssembly&quot;: &quot;$(TargetFileName)&quot;, &quot;tests&quot;: { &quot;autoRun&quot;: true }, &quot;writes&quot;: [&quot;UsedItem&quot;] }" />
   </Target>
 </Project>
