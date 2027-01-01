@@ -20,7 +20,7 @@ public sealed partial class FunctionalEmbervaleMod
             var source = Content.Templates.Get(ModId + ".carved-cabinet.prop");
             var target = Content.Templates.Get(ModId + ".carved-cabinet-32.prop");
             var item = Content.Items.Get(ModId + ".carved-cabinet-32");
-            var vanilla = Content.Items.Get("Prop_Storage_32_T2_Chest_Wood");
+            var vanilla = Content.Items.Get("Prop_Storage_32_T2_Box");
             if (source == null || target == null || item == null || vanilla == null)
                 return;
 
@@ -55,9 +55,13 @@ public sealed partial class FunctionalEmbervaleMod
                     continue;
 
                 var replacement = matches[0];
-                if (replacement.ItemId != vanilla.Id ||
-                    Build.Prop(original.Entity)?.Template == source.Guid)
+                if (replacement.ItemId != vanilla.Id)
+                {
+                    Log.Warn($"Cabinet return POC: unexpected item {replacement.ItemId}; expected {vanilla.Id}.");
                     return;
+                }
+                if (Build.Prop(original.Entity)?.Template == source.Guid)
+                    continue;
 
                 var result = await World.WriteAt(replacement.Entity, "UsedItem", 0, item.Id);
                 if (result.Ok && Build.Prop(replacement.Entity)?.ItemId == item.Id)
