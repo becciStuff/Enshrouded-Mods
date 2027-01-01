@@ -535,7 +535,7 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 - Centralised vanilla recipe references in `StoragePricing.json`; runtime pricing reads capacity and upgrade routes from embedded block definitions. Existing decorative ingredient switch retained.
 - Added 40- and 56-slot ordinary and magical variants and corresponding native enlargement and enchant recipes. Catalogue references and larger enlargement fallback ingredients verified. 56 slots is the agreed terminal tier; 72 deferred.
-- Single-player acceptance: user reported the complete standard upgrade path and complete magical upgrade path worked perfectly. PASS for both enlargement chains. Individual higher-tier enchant routes, detailed runtime pricing logs, unlock inheritance and multiplayer have not been separately confirmed.
+- Single-player acceptance: user reported the complete standard upgrade path and complete magical upgrade path worked perfectly. PASS for both enlargement chains. Runtime log lines 6705 and 6724–6734 confirm four pricing tiers, 14 containers and all 11 reference cabinet upgrade recipes copying the correct vanilla recipe inputs (one workbench magical conversion, four native enchantments, three ordinary enlargements and three magical enlargements). Individual higher-tier enchant gameplay, unlock inheritance and multiplayer have not been separately confirmed.
 - Rollback baseline: `99a3cc7` (0.1.23). Implementation through `09151f2`.
 - Agreed next direction: generate further furniture definitions from the reference cabinet once remaining reference requirements are settled; retain shared pricing rather than per-furniture C# mappings. Avoid repeated intermediate gameplay tests.
 
