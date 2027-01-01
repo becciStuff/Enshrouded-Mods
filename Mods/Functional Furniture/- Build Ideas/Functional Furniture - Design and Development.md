@@ -561,6 +561,13 @@ Agreed: one JSON file per furniture family, containing its ordinary and magical 
 - Remaining progression check: with the next still-locked furniture family, disable RequireOriginalFurniture before acquiring unlock materials and verify both entries remain hidden. Palm Wood is now unlocked, so do not repeat that test with Palm Wood.
 - Tested deployment version awaits local commit. Wider expansion may proceed using the existing generator; capacity migration and multiplayer remain outstanding.
 
+### 0.1.28–0.1.29 — Palm Wood expansion and testing
+
+- 0.1.28 capability guard build clean; baseline `f8e91be`.
+- 0.1.29 added large Palm Wood cabinet and both Palm Wood cupboards with the existing generator. Preparation and deployment passed in four seconds without warnings; user reported the furniture working. Baseline `2ee055e`.
+- Agreed testing scope: use Kiln.Testing from SDK 33.45, one reusable read-only suite, automatically discover furniture from embedded definitions. Initial checks: registration, capacity and magical properties, live pricing, upgrade destinations and knowledge requirements. No custom runner, tests of test infrastructure, CI expansion or separate testing plan. Resume catalogue expansion once useful checks work. Keep manual checks for behaviour not exposed by supported APIs.
+- First implementation: verify every expected container resolves in the live item registry. Local build and runtime execution pending.
+
 ## 8. Proposed development sequence
 
 ### Phase 1 — Resolve technical feasibility

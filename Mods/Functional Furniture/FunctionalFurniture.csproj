@@ -7,7 +7,8 @@
     <KilnModName>Functional Furniture</KilnModName>
     <Version>0.1.29</Version>
     <Description>FunctionalFurniture: things to place, from blocks.</Description>
-    <KilnServices>Blocks;Content;World</KilnServices>
+    <KilnServices>Blocks;Content;World;Testing</KilnServices>
+    <KilnTestsAutoRun>true</KilnTestsAutoRun>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="StoragePricing.json" LogicalName="StoragePricing.json" />
