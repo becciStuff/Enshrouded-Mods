@@ -1,3 +1,5 @@
+# WORK IN PROGRESS STILL NOT COMPLETED
+
 # Kiln Development Updater
 
 A PowerShell utility for maintaining a local Enshrouded mod development environment using Kiln. It checks and updates the standalone CLI, .NET project templates, VS Code extension and Kiln SDK references in mod projects.
