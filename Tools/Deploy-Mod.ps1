@@ -10,6 +10,11 @@ param(
 
 $ErrorActionPreference = "Stop"
 
+# Functional Furniture uses verified package deployment; other mods remain opt-in.
+if ($Mod -eq "Functional Furniture") {
+    $Package = $true
+}
+
 $repoRoot = Split-Path -Parent $PSScriptRoot
 $kiln = Join-Path $PSScriptRoot "Kiln CLI\kiln.exe"
 $modPath = Join-Path $repoRoot "Mods\$Mod"
