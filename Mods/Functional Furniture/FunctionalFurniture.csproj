@@ -5,8 +5,8 @@
   <PropertyGroup>
     <KilnModId>becci-functional-furniture</KilnModId>
     <KilnModName>Functional Furniture</KilnModName>
-    <Version>0.1.53</Version>
-    <Description>FunctionalFurniture: things to place, from blocks.</Description>
+    <Version>0.2.0</Version>
+    <Description>Adds functional and magical furniture with upgradeable storage capacity, using existing decorative furniture models and a dedicated crafting workbench.</Description>
     <KilnServices>Blocks;Content;World;Testing</KilnServices>
     <KilnTestsAutoRun>true</KilnTestsAutoRun>
   </PropertyGroup>
