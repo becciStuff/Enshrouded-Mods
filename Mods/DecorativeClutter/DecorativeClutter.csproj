@@ -1,0 +1,9 @@
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.47">
+  <PropertyGroup>
+    <KilnModId>becci-decorative-clutter</KilnModId>
+    <KilnModName>Decorative Clutter</KilnModName>
+    <Version>0.1.0</Version>
+    <Description>Experimental placeable resource decorations.</Description>
+    <KilnServices>Blocks</KilnServices>
+  </PropertyGroup>
+</Project>
