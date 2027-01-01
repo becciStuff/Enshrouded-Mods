@@ -1,0 +1,24 @@
+{
+  "format": 1,
+  "items": {
+    "expansion-token-32": {
+      "name": "Furniture Expansion - 32 Slots",
+      "description": "Expand existing furniture to 32 storage slots. The furniture retains its appearance.",
+      "stack": 1,
+      "visual": {
+        "like": "Material_T2_Wood_Planks"
+      }
+    }
+  },
+  "recipes": {
+    "shared-expansion-32": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 2,
+        "Material_T2_Wood_Planks": 2,
+        "Material_T1_Metal_Sheets": 1
+      },
+      "output": "expansion-token-32"
+    }
+  }
+}
