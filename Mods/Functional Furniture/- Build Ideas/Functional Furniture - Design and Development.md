@@ -551,6 +551,16 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 
 Agreed: one JSON file per furniture family, containing its ordinary and magical variants and native upgrade recipes. Use style-first filenames (e.g. `polished-wooden-small-cabinet.json`). Keep block and recipe keys unchanged when moving files; shared pricing, menus and workstations remain separate. Existing capacities are unchanged by this structural refactor. Runtime regression verification remains outstanding.
 
+### 0.1.26–0.1.27 — Furniture organisation and vanilla unlock inheritance
+
+- Structural refactor `f10601d`: one file per family, style-first filenames, unchanged block keys and capacities. 0.1.26 preparation and deployment passed, including generated Palm Wood Cabinet references and validation of existing enchanting references. Full existing-inventory regression not separately reported.
+- Small Palm Wood Cabinet provided the locked-furniture test: at 0.1.26 the Carpenter recipe was unavailable but both Furniture Workbench entries appeared.
+- Implementation `4a49b9f`: copy the original decorative recipe's five knowledge requirement fields through the Kiln 33.45 Content registry, independently of chest pricing, to both workbench recipes. No vanilla recipe edits or native upgrade unlock changes.
+- 0.1.27 user acceptance: both Palm Wood entries hidden before vanilla unlock and reported working after acquiring Palm Wood. Unlock inheritance demonstrated in single-player.
+- Build succeeded with two KILN121 warnings; capability guard committed in `358f641`, awaiting local build verification.
+- Remaining progression check: with the next still-locked furniture family, disable RequireOriginalFurniture before acquiring unlock materials and verify both entries remain hidden. Palm Wood is now unlocked, so do not repeat that test with Palm Wood.
+- Tested deployment version awaits local commit. Wider expansion may proceed using the existing generator; capacity migration and multiplayer remain outstanding.
+
 ## 8. Proposed development sequence
 
 ### Phase 1 — Resolve technical feasibility
@@ -577,7 +587,7 @@ Agreed prerequisite: establish the furniture construction process using the exis
 - [x] Investigate and implement configurable costs and an option to omit the decorative ingredient; keep magical crafting and enchanting material costs consistent. Agreed percentage removal and decorative-item switch verified in 0.1.20; chest-equivalent pricing implemented and verified for the reference family in 0.1.21–0.1.24. Existing non-matching capacities remain to be migrated.
 - [x] Remove per-furniture hard-coded functional recipe mappings from `FunctionalFurnitureMod.cs`. Automatic discovery verified with two existing types, startup, live configuration, hot reload and a third JSON-only furniture type (Sections 6C–6D). Missing/ambiguous recipe handling remains untested.
 - [x] Automate native enchanting references before wider furniture expansion (Section 6D). Existing identities validated, preparation integrated, named references verified in 0.1.16, new furniture and existing regression passed in one deployment in 0.1.17.
-- [ ] Investigate whether Kiln can inherit or reproduce the original decorative furniture recipe's unlock conditions for its functional and magical conversion recipes. Avoid showing conversion recipes before the original furniture is unlocked, where supported. Verify that disabling the decorative ingredient through configuration does not bypass vanilla progression; preserve equivalent unlock requirements independently of ingredient costs. Leave vanilla recipes unchanged.
+- [ ] Investigate whether Kiln can inherit or reproduce the original decorative furniture recipe's unlock conditions for its functional and magical conversion recipes. Avoid showing conversion recipes before the original furniture is unlocked, where supported. Verify that disabling the decorative ingredient through configuration does not bypass vanilla progression; preserve equivalent unlock requirements independently of ingredient costs. Leave vanilla recipes unchanged. (0.1.27: hiding and subsequent unlocking verified for both Palm Wood workbench recipes; checkbox remains open for the configuration-OFF regression with the next locked family.)
 - [x] Verify the construction process and existing storage behaviour in single-player (all ten 0.1.4 tests passed; multiplayer remains outstanding).
 
 - [x] Select the next furniture types after the cabinet works reliably. Small and Large Polished Wooden Cabinets generated and reported working in 0.1.25.
@@ -599,6 +609,6 @@ Agreed prerequisite: establish the furniture construction process using the exis
 
 ## 9. Scope and current status
 
-The reference cabinet supports ordinary and magical enlargement through 56 slots, with live chest-equivalent pricing verified in 0.1.24. Version 0.1.25 adds the first two automatically generated furniture families and menu registration, reported working in-game. The next step is wider furniture generation using the existing process. Existing capacity migration, unlock inheritance, individual higher-tier enchant acceptance and multiplayer remain outstanding. Shared formatting integration awaits local execution.
+The reference cabinet supports ordinary and magical enlargement through 56 slots, with live chest-equivalent pricing verified in 0.1.24. Version 0.1.27 demonstrates original decorative recipe unlock inheritance for both Palm Wood workbench entries. The next step is wider furniture generation using the existing process, with the configuration-OFF unlock regression on the next locked family. Existing capacity migration, individual higher-tier enchant acceptance, full file-reorganisation gameplay regression and multiplayer remain outstanding. Capability guard fix awaits local build verification.
 
 This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; single-player in-game validation was completed on the same date. The minimum documented feature version is 33.41; the actual PoC was built and tested with 33.45, not 33.41.
