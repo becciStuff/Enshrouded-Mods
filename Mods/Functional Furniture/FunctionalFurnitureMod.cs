@@ -327,6 +327,9 @@ public sealed class FunctionalFurnitureMod : Mod
 
     private void ApplyFurnitureUnlocks()
     {
+        if (!Capabilities.Is("content.new"))
+            return;
+
         var fields = new List<string>();
         foreach (var field in Content.Recipes.Fields)
         {
