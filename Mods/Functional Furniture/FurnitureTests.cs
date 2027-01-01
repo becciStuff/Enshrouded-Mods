@@ -216,4 +216,49 @@ public sealed partial class FunctionalFurnitureMod
         return (optional && remaining.Count == 0) ||
             (remaining.Count == 1 && remaining[0].Equals(extra));
     }
+
+    [KilnTest]
+    public async System.Threading.Tasks.Task Placed_templates_match_storage_definitions(TestContext context)
+    {
+        if (!Content.Available)
+            Assert.Skip("Requires live game content.");
+        await context.Until(() => FurnitureConfigured,
+            TimeSpan.FromSeconds(10), "furniture configuration to finish");
+        if (!Capabilities.Is("kiln.gamedata"))
+            Assert.Skip("Requires live template readback.");
+
+        int count = 0;
+        foreach (var family in Families())
+        foreach (var container in family.GetProperty("containers").EnumerateObject())
+        {
+            var block = container.Value;
+            var name = "becci-functional-furniture." + container.Name + ".prop";
+            var template = Content.Templates.Get(name)
+                ?? throw new InvalidOperationException($"Missing template: {name}");
+            var slots = block.GetProperty("slots").GetInt32();
+            if (template.GetNumber("InventorySetup.availableSlotCount") != slots)
+                throw new InvalidOperationException($"Incorrect capacity: {name}");
+
+            bool stock;
+            try
+            {
+                template.GetJson("InventoryCraftingStock");
+                stock = true;
+            }
+            catch (System.Collections.Generic.KeyNotFoundException)
+            {
+                stock = false;
+            }
+            if (stock != block.GetProperty("craftingStock").GetBoolean())
+                throw new InvalidOperationException($"Incorrect crafting stock: {name}");
+            if (stock)
+            {
+                var deposit = template.GetJson("InventoryCraftingStock.canReceiveAreaDeposit")?["value"];
+                if (deposit == null || deposit.GetValue<bool>() != block.GetProperty("areaDeposit").GetBoolean())
+                    throw new InvalidOperationException($"Incorrect area deposit: {name}");
+            }
+            count++;
+        }
+        Assert.True(count > 0);
+    }
 }
