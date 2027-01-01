@@ -35,6 +35,8 @@ public sealed partial class FunctionalEmbervaleMod : Mod
             return;
         }
 
+        Events.On<ContainerActionEvent>(CorrectCabinetUpgradeReturn);
+
         Content.OnReady(_ =>
         {
             Log.Info("Applying initial furniture configuration.");

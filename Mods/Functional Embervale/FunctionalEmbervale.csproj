@@ -7,11 +7,20 @@
     <KilnModName>Functional Embervale</KilnModName>
     <Version>0.2.0</Version>
     <Description>Adds functional and magical furniture with upgradeable storage capacity, using existing decorative furniture models and a dedicated crafting workbench.</Description>
-    <KilnServices>Blocks;Content;World;Testing</KilnServices>
+    <KilnServices>Blocks;Content;World;Testing;Build;Gameplay</KilnServices>
     <KilnTestsAutoRun>true</KilnTestsAutoRun>
   </PropertyGroup>
   <ItemGroup>
     <EmbeddedResource Include="StoragePricing.json" LogicalName="StoragePricing.json" />
     <EmbeddedResource Include="blocks/*.json" LogicalName="FurnitureBlocks.%(Filename)%(Extension)" />
   </ItemGroup>
+  <!-- Preserve the SDK-generated manifest and its automatic version. String-based tracked writes need an explicit declaration. -->
+  <Target Name="DeclareFurnitureUsedItemWrite" AfterTargets="KilnManifest" BeforeTargets="KilnWrites">
+    <PropertyGroup>
+      <_FurnitureManifest>$([System.IO.File]::ReadAllText('$(OutDir)kiln.mod.json'))</_FurnitureManifest>
+      <_FurnitureManifest>$([System.Text.RegularExpressions.Regex]::Replace('$(_FurnitureManifest)', '\}\s*
+, ', &quot;writes&quot;: [&quot;UsedItem&quot;] }'))</_FurnitureManifest>
+    </PropertyGroup>
+    <WriteLinesToFile File="$(OutDir)kiln.mod.json" Lines="$(_FurnitureManifest)" Overwrite="true" Encoding="UTF-8" />
+  </Target>
 </Project>
