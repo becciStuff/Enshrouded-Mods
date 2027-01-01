@@ -26,7 +26,11 @@
                 "small-ancient-cupboard",
                 "large-ancient-cupboard",
                 "small-ancient-sideboard",
-                "large-ancient-sideboard"
+                "large-ancient-sideboard",
+                "medium-boreal-cabinet",
+                "large-boreal-cabinet",
+                "small-boreal-cupboard",
+                "large-boreal-cupboard"
               ]
             }
           ]
@@ -52,7 +56,11 @@
                 "small-ancient-cupboard-magical",
                 "large-ancient-cupboard-magical",
                 "small-ancient-sideboard-magical",
-                "large-ancient-sideboard-magical"
+                "large-ancient-sideboard-magical",
+                "medium-boreal-cabinet-magical",
+                "large-boreal-cabinet-magical",
+                "small-boreal-cupboard-magical",
+                "large-boreal-cupboard-magical"
               ]
             }
           ]
