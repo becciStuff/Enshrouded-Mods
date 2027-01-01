@@ -599,7 +599,14 @@ Tests discover embedded furniture families automatically. No additional test inf
 - Initial 0.1.45 capacity test failed. Deployed folder contained obsolete JSON files from earlier renames, including a duplicate 48-slot large cabinet definition. Removed five confirmed obsolete deployed files and restarted.
 - Fresh 0.1.45 live report: four passed, zero failed, zero skipped (2338.47 ms). User confirmed all three original families now have 24 slots. Individual upgrade interactions and existing inventory migration remain unverified. Baseline ee423ff.
 - Kiln 33.45 CLI documentation and SDK Kiln.Mod.targets confirm folder deployment does not prune obsolete block JSON. Native package deployment replaces the package, supports reload, and is shadowed by an existing development folder.
-- Shared deployment script now offers an opt-in Package switch and checks for the existing development folder (43a6e35). Package migration and runtime verification pending; existing folder deployment remains the default. Continue with Crypt furniture after deployment verification.
+- Shared deployment script now offers an opt-in Package switch and checks for the existing development folder (43a6e35). Package migration and runtime verification completed in 0.1.46–0.1.47; see below.
+
+### 0.1.46–0.1.47 — Package deployment and Crypt expansion
+
+- 0.1.46 native package migration succeeded after moving the old development folder outside mods. Four live tests passed (326.86 ms). Functional Furniture now defaults to package deployment; other mods remain opt-in (4334566). Existing VS Code task unchanged. Baseline ba002e6.
+- 0.1.47 added all five Crypt families (40 variants, 50 native upgrade recipes, ten workbench entries). Preparation and automatic package replacement succeeded; build 4.7 seconds without reported warnings.
+- Fresh live report: four passed, zero failed, zero skipped (2445.61 ms). User confirmed crafting and testing all five families in-game. Individual upgrade routes not separately reported. Baseline dea3bb9.
+- Continue with Small Castle Sideboard, the remaining enclosed furniture family.
 
 ## 8. Proposed development sequence
 
@@ -649,6 +656,6 @@ Agreed prerequisite: establish the furniture construction process using the exis
 
 ## 9. Scope and current status
 
-The reference cabinet supports ordinary and magical enlargement through 56 slots, with live chest-equivalent pricing verified in 0.1.24. Version 0.1.27 demonstrates original decorative recipe unlock inheritance for both Palm Wood workbench entries. The configuration-OFF unlock regression passed in 0.1.40. Continue wider furniture generation using the existing process. Existing capacity migration, individual higher-tier enchant acceptance, full file-reorganisation gameplay regression and multiplayer remain outstanding. Capability guard verified in 0.1.28; package deployment verification pending.
+The reference cabinet supports ordinary and magical enlargement through 56 slots, with live chest-equivalent pricing verified in 0.1.24. Version 0.1.27 demonstrates original decorative recipe unlock inheritance for both Palm Wood workbench entries. The configuration-OFF unlock regression passed in 0.1.40. Continue wider furniture generation using the existing process. Existing capacity migration, individual higher-tier enchant acceptance, full file-reorganisation gameplay regression and multiplayer remain outstanding. Capability guard verified in 0.1.28; package deployment and replacement verified in 0.1.46–0.1.47.
 
 This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; single-player in-game validation was completed on the same date. The minimum documented feature version is 33.41; the actual PoC was built and tested with 33.45, not 33.41.
