@@ -73,14 +73,9 @@ public sealed partial class FunctionalFurnitureMod : Mod
 
         var items = new Dictionary<string, string>();
         var recipes = new List<(uint Id, string Name, string Json)>();
-        var customRecipeIds = new HashSet<uint>();
-
         // Collect registered item and recipe definitions.
         foreach (var definition in NewContent.Definitions())
         {
-            if (definition.Kind == ContentKind.Recipes)
-                customRecipeIds.Add(definition.Id);
-
             if (definition.Mod != ModId ||
                 definition.State != "registered")
                 continue;
@@ -165,7 +160,7 @@ public sealed partial class FunctionalFurnitureMod : Mod
             var reference = PricingReference(outputName, "construction");
             var originalRecipe = reference != null
                 ? Content.Recipes.Get(reference)
-                : FindOriginalRecipe(originalItem, customRecipeIds);
+                : null;
 
             if (originalRecipe == null)
             {

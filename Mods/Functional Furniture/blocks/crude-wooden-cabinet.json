@@ -4,7 +4,7 @@
   "containers": {
     "crude-wooden-cabinet": {
       "name": "Crude Wooden Cabinet (Functional)",
-      "description": "A crude wooden cabinet providing practical household storage.",
+      "description": "Furniture providing practical household storage.",
       "tweak": {
         "rarity": "Rare",
         "generateRarity": false
@@ -12,7 +12,7 @@
       "visual": {
         "like": "Prop_Decoration_T0_Cabinet_Roughwood"
       },
-      "slots": 16,
+      "slots": 24,
       "craftingStock": false,
       "areaDeposit": false,
       "windowTitle": "Crude Wooden Cabinet",
@@ -25,20 +25,14 @@
         "seconds": 1,
         "needs": {
           "Prop_Decoration_T0_Cabinet_Roughwood": 1,
-          "Material_T1_Wood_Logs": 5,
-          "Material_T1_String": 10
+          "Material_T1_Wood_Logs": 3,
+          "Material_T1_Nails": 1
         }
-      },
-      "tweakPlaced": {
-        "UpgradeStorage.enchantConfig.recipeReference": "4e8600c9-5dd1-5356-b799-dcd18bf5ea71",
-        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-magical.prop",
-        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
-        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
       }
     },
     "crude-wooden-cabinet-magical": {
       "name": "Crude Wooden Cabinet (Magical)",
-      "description": "An enchanted wooden cabinet that makes its stored materials available for crafting.",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
       "tweak": {
         "rarity": "Epic",
         "generateRarity": false
@@ -46,7 +40,7 @@
       "visual": {
         "like": "Prop_Decoration_T0_Cabinet_Roughwood"
       },
-      "slots": 16,
+      "slots": 24,
       "craftingStock": true,
       "areaDeposit": true,
       "windowTitle": "Crude Wooden Cabinet (Magical)",
@@ -59,9 +53,116 @@
         "seconds": 1,
         "needs": {
           "crude-wooden-cabinet": 1,
-          "Material_T3_Fog_Essence02_ShroudFragment": 3,
-          "Material_T3_Alchemical_Base": 1
+          "Material_T1_Fog_Essence01_ShroudSpores": 6
         }
+      }
+    },
+    "crude-wooden-cabinet-32": {
+      "name": "Crude Wooden Cabinet (Functional) (32 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T0_Cabinet_Roughwood"
+      },
+      "slots": 32,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Crude Wooden Cabinet",
+      "lid": {
+        "moves": false
+      }
+    },
+    "crude-wooden-cabinet-32-magical": {
+      "name": "Crude Wooden Cabinet (Magical) (32 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T0_Cabinet_Roughwood"
+      },
+      "slots": 32,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Crude Wooden Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      }
+    },
+    "crude-wooden-cabinet-40": {
+      "name": "Crude Wooden Cabinet (Functional) (40 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T0_Cabinet_Roughwood"
+      },
+      "slots": 40,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Crude Wooden Cabinet",
+      "lid": {
+        "moves": false
+      }
+    },
+    "crude-wooden-cabinet-56": {
+      "name": "Crude Wooden Cabinet (Functional) (56 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T0_Cabinet_Roughwood"
+      },
+      "slots": 56,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Crude Wooden Cabinet",
+      "lid": {
+        "moves": false
+      }
+    },
+    "crude-wooden-cabinet-40-magical": {
+      "name": "Crude Wooden Cabinet (Magical) (40 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T0_Cabinet_Roughwood"
+      },
+      "slots": 40,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Crude Wooden Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      }
+    },
+    "crude-wooden-cabinet-56-magical": {
+      "name": "Crude Wooden Cabinet (Magical) (56 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T0_Cabinet_Roughwood"
+      },
+      "slots": 56,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Crude Wooden Cabinet (Magical)",
+      "lid": {
+        "moves": false
       }
     }
   },
@@ -69,10 +170,93 @@
     "crude-wooden-cabinet-enchant": {
       "station": "0xfd28ca06",
       "needs": {
-        "Material_T3_Fog_Essence02_ShroudFragment": 3,
-        "Material_T3_Alchemical_Base": 1
+        "Material_T1_Fog_Essence01_ShroudSpores": 6
       },
       "output": "crude-wooden-cabinet-magical"
+    },
+    "crude-wooden-cabinet-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 2,
+        "Material_T2_Wood_Planks": 2,
+        "Material_T1_Metal_Sheets": 1
+      },
+      "output": "crude-wooden-cabinet-32"
+    },
+    "crude-wooden-cabinet-32-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Goo": 2
+      },
+      "output": "crude-wooden-cabinet-32-magical"
+    },
+    "crude-wooden-cabinet-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 8,
+        "Material_T2_Goo": 2,
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Wood_Planks": 10,
+        "Material_T1_Metal_Sheets": 2
+      },
+      "output": "crude-wooden-cabinet-32-magical"
+    },
+    "crude-wooden-cabinet-40-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1
+      },
+      "output": "crude-wooden-cabinet-40-magical"
+    },
+    "crude-wooden-cabinet-32-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 3,
+        "Material_T3_Bronze_Bar": 1
+      },
+      "output": "crude-wooden-cabinet-40"
+    },
+    "crude-wooden-cabinet-32-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 12,
+        "Material_T2_Wood_Planks": 8,
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1,
+        "Material_T3_Bronze_Bar": 3
+      },
+      "output": "crude-wooden-cabinet-40-magical"
+    },
+    "crude-wooden-cabinet-56-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3
+      },
+      "output": "crude-wooden-cabinet-56-magical"
+    },
+    "crude-wooden-cabinet-40-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 15,
+        "Material_T4_Iron_Bar": 1
+      },
+      "output": "crude-wooden-cabinet-56"
+    },
+    "crude-wooden-cabinet-40-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 16,
+        "Material_T2_Wood_Planks": 20,
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3,
+        "Material_T4_Iron_Bar": 2
+      },
+      "output": "crude-wooden-cabinet-56-magical"
     }
   }
 }

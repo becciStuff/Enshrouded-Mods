@@ -91,8 +91,10 @@ public sealed partial class FunctionalFurnitureMod
                 if (actual.Outputs.Count != 1 || !actual.Outputs[0].Equals(expected))
                     throw new InvalidOperationException($"Incorrect live recipe output: {key}");
                 var route = enchant ? "enchant" : magic ? "magicalEnlarge" : "enlarge";
-                if (pricing.RootElement.TryGetProperty(slots.ToString(), out var tier) &&
-                    tier.TryGetProperty(route, out var reference))
+                if (!pricing.RootElement.TryGetProperty(slots.ToString(), out var tier) ||
+                    !tier.TryGetProperty(route, out var reference))
+                    throw new InvalidOperationException($"Missing upgrade pricing tier: {key}");
+                
                 {
                     var vanilla = Content.Recipes.Get(reference.GetString()!)
                         ?? throw new InvalidOperationException($"Missing vanilla recipe: {reference}");
@@ -189,14 +191,11 @@ public sealed partial class FunctionalFurnitureMod
                 }
                 Assert.Equal(5, fields);
                 var slots = block.GetProperty("slots").GetInt32().ToString();
-                var construction = vanilla;
-                if (pricing.RootElement.TryGetProperty(slots, out var tier))
-                {
-                    construction = Content.Recipes.Get(tier.GetProperty("construction").GetString()!)!;
-                    var enchant = Content.Recipes.Get(tier.GetProperty("enchant").GetString()!)!;
-                    if (!MatchesPrice(magical, enchant, RecipeStack.Of(name, 1), false))
-                        throw new InvalidOperationException($"Incorrect magical workbench price: {name}");
-                }
+                var tier = pricing.RootElement.GetProperty(slots);
+                var construction = Content.Recipes.Get(tier.GetProperty("construction").GetString()!)!;
+                var enchant = Content.Recipes.Get(tier.GetProperty("enchant").GetString()!)!;
+                if (!MatchesPrice(magical, enchant, RecipeStack.Of(name, 1), false))
+                    throw new InvalidOperationException($"Incorrect magical workbench price: {name}");
                 if (!MatchesPrice(ordinary, construction, originalStack, true))
                     throw new InvalidOperationException($"Incorrect functional workbench price: {name}");
                 checkedCount++;
