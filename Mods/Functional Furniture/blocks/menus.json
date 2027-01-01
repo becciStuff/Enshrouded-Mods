@@ -23,7 +23,10 @@
                 "large-palm-cabinet",
                 "small-palm-cupboard",
                 "large-palm-cupboard",
-                "small-ancient-cupboard"
+                "small-ancient-cupboard",
+                "large-ancient-cupboard",
+                "small-ancient-sideboard",
+                "large-ancient-sideboard"
               ]
             }
           ]
@@ -46,7 +49,10 @@
                 "large-palm-cabinet-magical",
                 "small-palm-cupboard-magical",
                 "large-palm-cupboard-magical",
-                "small-ancient-cupboard-magical"
+                "small-ancient-cupboard-magical",
+                "large-ancient-cupboard-magical",
+                "small-ancient-sideboard-magical",
+                "large-ancient-sideboard-magical"
               ]
             }
           ]
