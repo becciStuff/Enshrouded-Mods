@@ -8,6 +8,7 @@ param(
     [switch]$RegisterMenu
 )
 $ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'Format-BlockJson.ps1')
 $root = Split-Path -Parent $PSScriptRoot
 $reference = Get-Content -LiteralPath (Join-Path $root 'blocks\carved-wooden.json') -Raw | ConvertFrom-Json
 if (Test-Path -LiteralPath $OutputPath) { throw "Refusing to overwrite $OutputPath" }
@@ -81,9 +82,9 @@ if ($RegisterMenu) {
         if (@($tab[0].sets | ForEach-Object { $_.recipes }).Count -ge 512) { throw "Menu tab full: $kind" }
         $set[0].recipes = @($set[0].recipes) + $menuKey
     }
-    $newMenu = ($menu | ConvertTo-Json -Depth 30) + [Environment]::NewLine
+    $newMenu = (Format-BlockJson ($menu | ConvertTo-Json -Depth 30 -Compress)) + [Environment]::NewLine
 }
-$familyJson = ($result | ConvertTo-Json -Depth 30) + [Environment]::NewLine
+$familyJson = (Format-BlockJson ($result | ConvertTo-Json -Depth 30 -Compress)) + [Environment]::NewLine
 [IO.File]::WriteAllText($fullPath, $familyJson, $encoding)
 if ($RegisterMenu) {
     try {
