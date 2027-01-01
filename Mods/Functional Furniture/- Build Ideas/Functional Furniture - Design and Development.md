@@ -586,6 +586,12 @@ Tests discover embedded furniture families automatically. No additional test inf
 - User confirmed original and both conversion recipes hidden after restarting the game, remained hidden with RequireOriginalFurniture disabled, and the subsequent unlock acceptance worked. Phase 3 unlock inheritance complete.
 - Newly added furniture recipes were visible before restarting. Client refresh cause is unverified; retain restart as a practical development limitation. No gameplay code change required at this stage.
 
+### 0.1.41 — Ancient furniture range complete
+
+- Added Large Ancient Cupboard and Small/Large Ancient Sideboards (24 variants, 30 native upgrade recipes, six workbench entries). Preparation and deployment succeeded without warnings in 5.9 seconds.
+- Live automated report: four passed, zero failed, zero skipped (327.32 ms). User reported gameplay working and recipes unlocked with existing Ancient progression; individual upgrade routes not separately reported.
+- Continue with the four Boreal Wood furniture families using the existing generator.
+
 ## 8. Proposed development sequence
 
 ### Phase 1 — Resolve technical feasibility
