@@ -42,6 +42,7 @@ public sealed class FunctionalFurnitureMod : Mod
 
             ApplyFurnitureCosts(config.Value);
             ApplyUpgradeCosts();
+            ApplyFurnitureUnlocks();
         });
 
         config.Changed += e =>
@@ -321,6 +322,89 @@ public sealed class FunctionalFurnitureMod : Mod
 
             target.SetInputs(ingredients);
             Log.Info($"{definition.Name}: upgrade pricing copied from {reference}.");
+        }
+    }
+
+    private void ApplyFurnitureUnlocks()
+    {
+        var fields = new List<string>();
+        foreach (var field in Content.Recipes.Fields)
+        {
+            if (!field.Path.StartsWith("knowledgeRequirement.", StringComparison.Ordinal))
+                continue;
+            if (!field.Writable)
+            {
+                Log.Warn($"Furniture unlock: read-only field {field.Path}; inheritance skipped.");
+                return;
+            }
+            fields.Add(field.Path);
+        }
+        if (fields.Count != 5)
+        {
+            Log.Warn($"Furniture unlock: expected five requirement fields, found {fields.Count}; inheritance skipped.");
+            return;
+        }
+
+        var customRecipeIds = new HashSet<uint>();
+        foreach (var definition in NewContent.Definitions())
+            if (definition.Kind == ContentKind.Recipes)
+                customRecipeIds.Add(definition.Id);
+
+        foreach (var furniture in furnitureRecipes)
+        {
+            var source = FindOriginalRecipe(furniture.OriginalItem, customRecipeIds);
+            if (source == null)
+                continue;
+
+            foreach (var definition in NewContent.Definitions())
+            {
+                if (definition.Mod != ModId || definition.Kind != ContentKind.Recipes ||
+                    definition.State != "registered" ||
+                    string.IsNullOrWhiteSpace(definition.DefinitionJson))
+                    continue;
+
+                using var document = JsonDocument.Parse(definition.DefinitionJson);
+                var root = document.RootElement;
+                if (!root.TryGetProperty("stationItem", out var station) ||
+                    station.GetString() != FurnitureWorkbench ||
+                    !root.TryGetProperty("outputs", out var outputs) ||
+                    outputs.GetArrayLength() != 1)
+                    continue;
+
+                var output = outputs[0].GetProperty("item").GetString();
+                if (definition.Id != furniture.FunctionalRecipeId &&
+                    (output == null || !workbenchEnchantInputs.TryGetValue(output, out var donor) ||
+                     donor != furniture.Name))
+                    continue;
+
+                var target = Content.Recipes.Get(definition.Id);
+                if (target == null)
+                    continue;
+
+                var values = new Dictionary<string, double>();
+                var changed = new List<string>();
+                try
+                {
+                    foreach (var field in fields)
+                        values[field] = source.GetNumber(field);
+
+                    foreach (var field in fields)
+                    {
+                        target.Set(field, values[field]);
+                        changed.Add(field);
+                        if (target.GetNumber(field) != values[field])
+                            throw new InvalidOperationException($"Readback mismatch: {field}");
+                    }
+                    Log.Info($"{definition.Name}: unlock copied from 0x{source.Id:x8}: " +
+                        string.Join(", ", values));
+                }
+                catch (Exception ex)
+                {
+                    foreach (var field in changed)
+                        target.Reset(field);
+                    Log.Warn($"{definition.Name}: unlock inheritance failed: {ex.Message}");
+                }
+            }
         }
     }
 
