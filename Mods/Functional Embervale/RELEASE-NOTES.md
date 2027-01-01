@@ -1,11 +1,12 @@
 # Release notes
 
-## v0.2.0 — community preview
+## v0.2.0 — Community Alpha Preview
 
 First community preview of Functional Embervale.
 
-**Name Change**
-Change of name from *Functional Furniture* to *Functional Embervale*
+### Name change
+
+Renamed from *Functional Furniture* to *Functional Embervale*. The mod identifier and generated recipe references have changed. Existing mod-added furniture from earlier development builds should not be assumed compatible.
 
 ### Features
 
@@ -13,21 +14,25 @@ Change of name from *Functional Furniture* to *Functional Embervale*
 - Functional and Magical storage variants with 24, 32, 40 and 56 slots.
 - Native storage enlargement and enchanting interactions.
 - Magical storage supports crafting stock and area deposit.
-- Dedicated Functional Furniture Workbench, available through the Carpenter.
+- Dedicated Furniture Workbench, available through the Carpenter, with an in-game description.
 - Workbench recipes grouped by furniture category, with separate Functional and Magical headings and consistent collection ordering.
-- Original decorative items remain available.
+- Original decorative items remain unchanged and available.
 - Crafting costs follow equivalent vanilla chest recipes; optional original-furniture requirement through server configuration.
 - Recipe unlock requirements inherited from the original decorative furniture recipes.
+- Custom Functional Embervale mod icon.
 
-### Development verification
+### Release verification
 
-- All 40 furniture models placed successfully.
-- Four automated runtime tests passed on development build 0.1.49: registration, native upgrade recipes and prices, workbench prices and unlocks, and placed storage templates.
-- Representative manual functionality testing completed; individual manual coverage was not recorded for every family.
-- Revised workbench ordering and headings verified in-game without build warnings.
-- Developed against Kiln SDK 0.2.0-dev.33.45.
-
-Final v0.2.0 package verification is a separate release step.
+- All 40 furniture models placed successfully during development testing.
+- Final v0.2.0 automated runtime tests: **4 passed, 0 failed, 0 skipped**.
+  - Furniture variant registration.
+  - Native upgrade recipe outputs and prices.
+  - Workbench prices and unlocks.
+  - Placed storage template definitions.
+- Representative manual storage, enlargement and magical upgrade tests passed on v0.2.0. Individual manual coverage was not recorded for every family or upgrade path.
+- Workbench ordering, headings, description and custom mod icon verified in-game.
+- Persistent yellow new-recipe diamonds resolved after restarting Enshrouded.
+- Developed and tested against Kiln 0.2.0-dev.33.45.
 
 ### Known limitations and future work
 
@@ -36,4 +41,8 @@ Final v0.2.0 package verification is a separate release step.
 - Two Boreal Wood sideboard catalogue entries remain under investigation.
 - Compatibility with other Kiln versions and other mods has not been comprehensively tested.
 
-Back up your world before testing. Feedback and reproducible bug reports are welcome.
+### Troubleshooting
+
+If yellow new-recipe diamonds persist after viewing recipes, completely close and restart Enshrouded.
+
+**Back up your world before testing.** Feedback and reproducible bug reports are welcome.
