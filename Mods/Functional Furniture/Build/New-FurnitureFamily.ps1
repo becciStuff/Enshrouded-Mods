@@ -1,10 +1,11 @@
 # Windows PowerShell 5.1. Generate a new furniture family for review.
 [CmdletBinding()]
 param(
-    [Parameter(Mandatory)][ValidatePattern('^[a-z][a-z0-9-]*$')][string]$Key,
+    [Parameter(Mandatory)][ValidatePattern('^[a-z][a-z0-9-]{0,55}$')][string]$Key,
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Name,
     [Parameter(Mandatory)][ValidatePattern('^Prop_[A-Za-z0-9_]+$')][string]$OriginalItem,
-    [Parameter(Mandatory)][string]$OutputPath
+    [Parameter(Mandatory)][string]$OutputPath,
+    [switch]$RegisterMenu
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
@@ -56,6 +57,44 @@ foreach ($recipe in $result.recipes.Values) {
 $fullPath = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath($OutputPath)
 $parent = Split-Path -Parent $fullPath
 if (-not (Test-Path -LiteralPath $parent -PathType Container)) { throw "Output directory does not exist: $parent" }
-[System.IO.File]::WriteAllText($fullPath, ($result | ConvertTo-Json -Depth 30) + [Environment]::NewLine, (New-Object System.Text.UTF8Encoding($false)))
+$menuPath = Join-Path $root 'blocks\menus.json'
+$encoding = New-Object System.Text.UTF8Encoding($false)
+if ($RegisterMenu) {
+    $blocksPath = (Get-Item -LiteralPath (Join-Path $root 'blocks')).FullName
+    if ($parent -ne $blocksPath -or [IO.Path]::GetExtension($fullPath) -ne '.json') {
+        throw 'Menu registration requires a new JSON file directly in blocks.'
+    }
+    $oldMenu = [IO.File]::ReadAllText($menuPath)
+    $menu = $oldMenu | ConvertFrom-Json
+    $tabs = $menu.menus.'furniture-menu'.tabs
+    foreach ($kind in @('functional','magical')) {
+        $tab = @($tabs | Where-Object { $_.key -eq $kind })
+        if ($tab.Count -ne 1) { throw "Missing or ambiguous menu tab: $kind" }
+        $set = @($tab[0].sets | Where-Object { $_.key -eq "$kind-storage" })
+        if ($set.Count -ne 1) { throw "Missing or ambiguous menu set: $kind-storage" }
+        $menuKey = if ($kind -eq 'magical') { "$Key-magical" } else { $Key }
+        foreach ($t in $tabs) {
+            foreach ($group in $t.sets) {
+                if ($group.recipes -contains $menuKey) { throw "Menu key already exists: $menuKey" }
+            }
+        }
+        if (@($tab[0].sets | ForEach-Object { $_.recipes }).Count -ge 512) { throw "Menu tab full: $kind" }
+        $set[0].recipes = @($set[0].recipes) + $menuKey
+    }
+    $newMenu = ($menu | ConvertTo-Json -Depth 30) + [Environment]::NewLine
+}
+$familyJson = ($result | ConvertTo-Json -Depth 30) + [Environment]::NewLine
+[IO.File]::WriteAllText($fullPath, $familyJson, $encoding)
+if ($RegisterMenu) {
+    try {
+        [IO.File]::WriteAllText($menuPath, $newMenu, $encoding)
+    } catch {
+        [IO.File]::WriteAllText($menuPath, $oldMenu, $encoding)
+        Remove-Item -LiteralPath $fullPath
+        throw
+    }
+    Write-Host 'Registered both workbench menu entries.'
+}
 Write-Host "Generated $fullPath (8 containers, 10 native recipes)."
-Write-Host 'Review the file and add the two workbench menu keys before deployment. Prepare-Mod.ps1 generates upgrade references.'
+if (-not $RegisterMenu) { Write-Host 'Review only: menu unchanged.' }
+Write-Host 'Prepare-Mod.ps1 generates upgrade references before deployment.'
