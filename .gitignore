@@ -14,7 +14,8 @@
 
 # Downloaded SDKs and development tools
 /SDK Downloads/
-/Tools/
+/Tools/kiln CLI/
+/Tools/CatalogueExplorer/Output/
 
 # Local updater development backups and Plans
 **/PLAN/

@@ -35,7 +35,8 @@
                 "medium-crypt-cabinet",
                 "large-crypt-cabinet",
                 "small-crypt-sideboard",
-                "large-crypt-sideboard"
+                "large-crypt-sideboard",
+                "small-castle-sideboard"
               ]
             }
           ]
@@ -70,7 +71,8 @@
                 "medium-crypt-cabinet-magical",
                 "large-crypt-cabinet-magical",
                 "small-crypt-sideboard-magical",
-                "large-crypt-sideboard-magical"
+                "large-crypt-sideboard-magical",
+                "small-castle-sideboard-magical"
               ]
             }
           ]
