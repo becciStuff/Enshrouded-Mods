@@ -2,7 +2,7 @@
 
 **Game:** Enshrouded  
 **Modding framework:** Kiln  
-**Status:** Development version 0.1.19; ordinary and magical 24-to-32-slot enlargement and enchanting verified for the Carved Wooden Cabinet in single-player. Magical pricing, progression and multiplayer remain outstanding.
+**Status:** Development version 0.1.24; full ordinary and magical 24–32–40–56-slot enlargement paths reported passing in single-player for the Carved Wooden Cabinet. Unlock inheritance, remaining acceptance checks and multiplayer remain outstanding.
 
 ## 1. Purpose
 
@@ -531,6 +531,14 @@ Investigate whether Kiln can react to inventory changes and control visible mesh
 
 No inventory-driven visual implementation has been demonstrated. The number of visual states, item-to-visual mapping and update mechanism remain undecided.
 
+### 0.1.24 — Complete reference cabinet progression
+
+- Centralised vanilla recipe references in `StoragePricing.json`; runtime pricing reads capacity and upgrade routes from embedded block definitions. Existing decorative ingredient switch retained.
+- Added 40- and 56-slot ordinary and magical variants and corresponding native enlargement and enchant recipes. Catalogue references and larger enlargement fallback ingredients verified. 56 slots is the agreed terminal tier; 72 deferred.
+- Single-player acceptance: user reported the complete standard upgrade path and complete magical upgrade path worked perfectly. PASS for both enlargement chains. Individual higher-tier enchant routes, detailed runtime pricing logs, unlock inheritance and multiplayer have not been separately confirmed.
+- Rollback baseline: `99a3cc7` (0.1.23). Implementation through `09151f2`.
+- Agreed next direction: generate further furniture definitions from the reference cabinet once remaining reference requirements are settled; retain shared pricing rather than per-furniture C# mappings. Avoid repeated intermediate gameplay tests.
+
 ## 8. Proposed development sequence
 
 ### Phase 1 — Resolve technical feasibility
@@ -579,6 +587,6 @@ Agreed prerequisite: establish the furniture construction process using the exis
 
 ## 9. Scope and current status
 
-Enchanting reference automation is verified with four furniture types in single-player. Native ordinary and magical 24-to-32-slot enlargement is verified. The next objective is chest-equivalent pricing and capacity balancing (Section 6D), before wider furniture expansion; agree the next implementation step before changing code. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 through 0.1.5 implementations passed their reported single-player tests. The modular JSON structure, Furniture Workbench and decorative conversion are verified; functional cost configuration and automatic discovery are verified; magical cost balancing and unlock conditions remain outstanding. Native enchanting works; further upgrade checks and multiplayer remain outstanding.
+Enchanting reference automation is verified with four furniture types in single-player. Native ordinary and magical enlargement through 56 slots is reported passing in 0.1.24. Chest-equivalent pricing is implemented for the reference cabinet; remaining acceptance checks, unlock inheritance and migration of other furniture capacities remain outstanding before wider expansion. Agree the next implementation step before changing code. The historical rendering and collision blockers now have documented API mechanisms. The 0.1.0 through 0.1.5 implementations passed their reported single-player tests. The modular JSON structure, Furniture Workbench and decorative conversion are verified; functional cost configuration and automatic discovery are verified; magical cost balancing and unlock conditions remain outstanding. Native enchanting works; further upgrade checks and multiplayer remain outstanding.
 
 This document consolidates earlier Functional Furniture discussions and the recovered design notes. It excludes Kiln updater development and unrelated mods. The development phases and additional acceptance checks are proposed planning aids; they do not represent completed work or approved expansion of the initial prototype. The relevant Kiln documentation and 33.41 release notes were rechecked on 31 December 2026; single-player in-game validation was completed on the same date. The minimum documented feature version is 33.41; the actual PoC was built and tested with 33.45, not 33.41.
