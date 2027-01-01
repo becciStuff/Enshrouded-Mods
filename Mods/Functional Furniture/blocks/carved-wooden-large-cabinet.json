@@ -28,6 +28,12 @@
           "Material_T1_Wood_Logs": 3,
           "Material_T1_Nails": 1
         }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "399dfdce-283f-51ef-bbe9-e2e83acbd6ed",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.large-carved-cabinet-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "728a35e1-110c-53e3-802e-af85b3febc68",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.large-carved-cabinet-32.prop"
       }
     },
     "large-carved-cabinet-magical": {
@@ -55,6 +61,12 @@
           "large-carved-cabinet": 1,
           "Material_T1_Fog_Essence01_ShroudSpores": 6
         }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "45515a5f-ca3f-5ce6-ad92-0e63fdd4a777",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.large-carved-cabinet-32-magical.prop"
       }
     },
     "large-carved-cabinet-32": {
@@ -73,6 +85,12 @@
       "windowTitle": "Large Carved Wooden Cabinet",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "337d1ad9-efa0-5370-8353-d1bb4863bed4",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.large-carved-cabinet-32-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "69c77324-98ef-5a9d-b343-ebc98599cde8",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.large-carved-cabinet-40.prop"
       }
     },
     "large-carved-cabinet-32-magical": {
@@ -91,6 +109,12 @@
       "windowTitle": "Large Carved Wooden Cabinet (Magical)",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "68778dd9-7098-5502-a241-7cbaf03a32bd",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.large-carved-cabinet-40-magical.prop"
       }
     },
     "large-carved-cabinet-40": {
@@ -109,6 +133,12 @@
       "windowTitle": "Large Carved Wooden Cabinet",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "521a7833-4f67-5879-ae20-6e089a2fdd76",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.large-carved-cabinet-40-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "4bb1f028-1d6e-55b0-83df-1d24da0986d2",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.large-carved-cabinet-56.prop"
       }
     },
     "large-carved-cabinet-56": {
@@ -127,6 +157,12 @@
       "windowTitle": "Large Carved Wooden Cabinet",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "f91c9a1c-87e4-5af9-8e69-47e0bcf3b0d6",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.large-carved-cabinet-56-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
       }
     },
     "large-carved-cabinet-40-magical": {
@@ -145,6 +181,12 @@
       "windowTitle": "Large Carved Wooden Cabinet (Magical)",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "76345e19-aac4-567c-9bc9-d0ebabdbb60f",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.large-carved-cabinet-56-magical.prop"
       }
     },
     "large-carved-cabinet-56-magical": {

@@ -28,6 +28,12 @@
           "Material_T1_Wood_Logs": 3,
           "Material_T1_Nails": 1
         }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "4e8600c9-5dd1-5356-b799-dcd18bf5ea71",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "13a9cf95-752b-59e9-ac0e-b41f4315bb8c",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-32.prop"
       }
     },
     "crude-wooden-cabinet-magical": {
@@ -55,6 +61,12 @@
           "crude-wooden-cabinet": 1,
           "Material_T1_Fog_Essence01_ShroudSpores": 6
         }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "77128bc1-4ef8-51fb-91e2-53b53afdbeaa",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-32-magical.prop"
       }
     },
     "crude-wooden-cabinet-32": {
@@ -73,6 +85,12 @@
       "windowTitle": "Crude Wooden Cabinet",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "9e547d05-39f8-5087-8ddd-ef70707b50ec",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-32-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "efe3e7f8-9df5-53e9-9c1c-207d6e89b1f6",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-40.prop"
       }
     },
     "crude-wooden-cabinet-32-magical": {
@@ -91,6 +109,12 @@
       "windowTitle": "Crude Wooden Cabinet (Magical)",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "7f35364a-1dd8-517c-8e49-aca1e5cbfb62",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-40-magical.prop"
       }
     },
     "crude-wooden-cabinet-40": {
@@ -109,6 +133,12 @@
       "windowTitle": "Crude Wooden Cabinet",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "9656508b-19e4-54b6-a332-3bf3181b91bb",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-40-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "b210d835-d040-55d9-8f57-39286a29150d",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-56.prop"
       }
     },
     "crude-wooden-cabinet-56": {
@@ -127,6 +157,12 @@
       "windowTitle": "Crude Wooden Cabinet",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "62dbda00-0b78-5b01-801b-0be73f49551f",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-56-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
       }
     },
     "crude-wooden-cabinet-40-magical": {
@@ -145,6 +181,12 @@
       "windowTitle": "Crude Wooden Cabinet (Magical)",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "d53de690-fda2-5bca-81b9-4d549c979f5c",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.crude-wooden-cabinet-56-magical.prop"
       }
     },
     "crude-wooden-cabinet-56-magical": {

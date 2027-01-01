@@ -28,6 +28,12 @@
           "Material_T1_Wood_Logs": 3,
           "Material_T1_Nails": 1
         }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "65298239-2898-5f5e-831f-3f57816c063c",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.primitive-stone-shelf-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "a88c9c57-6772-5671-92d4-790592e78837",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.primitive-stone-shelf-32.prop"
       }
     },
     "primitive-stone-shelf-magical": {
@@ -55,6 +61,12 @@
           "primitive-stone-shelf": 1,
           "Material_T1_Fog_Essence01_ShroudSpores": 6
         }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "332aad95-5fed-5a2d-8816-92cd5953d3ef",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.primitive-stone-shelf-32-magical.prop"
       }
     },
     "primitive-stone-shelf-32": {
@@ -73,6 +85,12 @@
       "windowTitle": "Primitive Stone Shelf",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "3fd1e5f9-ee9b-5779-a640-a21d83b14a40",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.primitive-stone-shelf-32-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "2a8fb9fa-2669-5362-b2d9-fa11378f1302",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.primitive-stone-shelf-40.prop"
       }
     },
     "primitive-stone-shelf-32-magical": {
@@ -91,6 +109,12 @@
       "windowTitle": "Primitive Stone Shelf (Magical)",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "1c655d46-0097-55f3-ac58-6042c10a2859",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.primitive-stone-shelf-40-magical.prop"
       }
     },
     "primitive-stone-shelf-40": {
@@ -109,6 +133,12 @@
       "windowTitle": "Primitive Stone Shelf",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "489d0db9-755e-5a55-ba35-b1a524d3e623",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.primitive-stone-shelf-40-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "e8785b25-db7c-53b4-b21a-6560f6c97236",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.primitive-stone-shelf-56.prop"
       }
     },
     "primitive-stone-shelf-56": {
@@ -127,6 +157,12 @@
       "windowTitle": "Primitive Stone Shelf",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "36b2bcb3-9991-5b2e-981e-304738004774",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.primitive-stone-shelf-56-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
       }
     },
     "primitive-stone-shelf-40-magical": {
@@ -145,6 +181,12 @@
       "windowTitle": "Primitive Stone Shelf (Magical)",
       "lid": {
         "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "66a7c2c5-f21d-50f0-b3e6-c66b01c207cc",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.primitive-stone-shelf-56-magical.prop"
       }
     },
     "primitive-stone-shelf-56-magical": {
