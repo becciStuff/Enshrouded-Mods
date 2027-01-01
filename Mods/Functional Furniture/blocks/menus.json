@@ -19,7 +19,10 @@
                 "primitive-stone-shelf",
                 "small-polished-cabinet",
                 "large-polished-cabinet",
-                "small-palm-cabinet"
+                "small-palm-cabinet",
+                "large-palm-cabinet",
+                "small-palm-cupboard",
+                "large-palm-cupboard"
               ]
             }
           ]
@@ -38,7 +41,10 @@
                 "primitive-stone-shelf-magical",
                 "small-polished-cabinet-magical",
                 "large-polished-cabinet-magical",
-                "small-palm-cabinet-magical"
+                "small-palm-cabinet-magical",
+                "large-palm-cabinet-magical",
+                "small-palm-cupboard-magical",
+                "large-palm-cupboard-magical"
               ]
             }
           ]

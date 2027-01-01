@@ -1,0 +1,304 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  "containers": {
+    "small-palm-cupboard": {
+      "name": "Small Palm Wood Cupboard (Functional)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cupboard_Small_Ornate_Palmwood"
+      },
+      "slots": 24,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Palm Wood Cupboard",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "small-palm-cupboard",
+        "seconds": 1,
+        "needs": {
+          "Prop_Decoration_T4_Cupboard_Small_Ornate_Palmwood": 1,
+          "Material_T1_Wood_Logs": 3,
+          "Material_T1_Nails": 1
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "8064f4d5-5a5b-5a41-afbb-c8c55875ed66",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.small-palm-cupboard-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "3bb88185-9c96-5085-8381-76af3fb79e4a",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.small-palm-cupboard-32.prop"
+      }
+    },
+    "small-palm-cupboard-magical": {
+      "name": "Small Palm Wood Cupboard (Magical)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cupboard_Small_Ornate_Palmwood"
+      },
+      "slots": 24,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Palm Wood Cupboard (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "small-palm-cupboard-magical",
+        "seconds": 1,
+        "needs": {
+          "small-palm-cupboard": 1,
+          "Material_T1_Fog_Essence01_ShroudSpores": 6
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "3ae4acdc-3075-5207-b016-370faaeccb85",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.small-palm-cupboard-32-magical.prop"
+      }
+    },
+    "small-palm-cupboard-32": {
+      "name": "Small Palm Wood Cupboard (Functional) (32 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cupboard_Small_Ornate_Palmwood"
+      },
+      "slots": 32,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Palm Wood Cupboard",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "1c56a1e5-7670-5f13-99d4-954a144c3797",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.small-palm-cupboard-32-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "7aa20a4f-7954-50c0-826f-965299838d03",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.small-palm-cupboard-40.prop"
+      }
+    },
+    "small-palm-cupboard-32-magical": {
+      "name": "Small Palm Wood Cupboard (Magical) (32 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cupboard_Small_Ornate_Palmwood"
+      },
+      "slots": 32,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Palm Wood Cupboard (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "9fab4e26-021b-5ddb-97c3-d7b1dc6feb76",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.small-palm-cupboard-40-magical.prop"
+      }
+    },
+    "small-palm-cupboard-40": {
+      "name": "Small Palm Wood Cupboard (Functional) (40 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cupboard_Small_Ornate_Palmwood"
+      },
+      "slots": 40,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Palm Wood Cupboard",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "a87f83c9-6531-5f80-a559-1fce218b8b45",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.small-palm-cupboard-40-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "87bd6db0-7cd6-5f71-988b-60fcea3877de",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.small-palm-cupboard-56.prop"
+      }
+    },
+    "small-palm-cupboard-56": {
+      "name": "Small Palm Wood Cupboard (Functional) (56 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cupboard_Small_Ornate_Palmwood"
+      },
+      "slots": 56,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Palm Wood Cupboard",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "21cbf76d-32e9-5858-9df7-12f16edaa7a6",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.small-palm-cupboard-56-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "small-palm-cupboard-40-magical": {
+      "name": "Small Palm Wood Cupboard (Magical) (40 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cupboard_Small_Ornate_Palmwood"
+      },
+      "slots": 40,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Palm Wood Cupboard (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "03b7498d-4542-56ac-9721-25ad7ada55a2",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.small-palm-cupboard-56-magical.prop"
+      }
+    },
+    "small-palm-cupboard-56-magical": {
+      "name": "Small Palm Wood Cupboard (Magical) (56 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cupboard_Small_Ornate_Palmwood"
+      },
+      "slots": 56,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Palm Wood Cupboard (Magical)",
+      "lid": {
+        "moves": false
+      }
+    }
+  },
+  "recipes": {
+    "small-palm-cupboard-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Essence01_ShroudSpores": 6
+      },
+      "output": "small-palm-cupboard-magical"
+    },
+    "small-palm-cupboard-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 2,
+        "Material_T2_Wood_Planks": 2,
+        "Material_T1_Metal_Sheets": 1
+      },
+      "output": "small-palm-cupboard-32"
+    },
+    "small-palm-cupboard-32-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Goo": 2
+      },
+      "output": "small-palm-cupboard-32-magical"
+    },
+    "small-palm-cupboard-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 8,
+        "Material_T2_Goo": 2,
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Wood_Planks": 10,
+        "Material_T1_Metal_Sheets": 2
+      },
+      "output": "small-palm-cupboard-32-magical"
+    },
+    "small-palm-cupboard-40-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1
+      },
+      "output": "small-palm-cupboard-40-magical"
+    },
+    "small-palm-cupboard-32-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 3,
+        "Material_T3_Bronze_Bar": 1
+      },
+      "output": "small-palm-cupboard-40"
+    },
+    "small-palm-cupboard-32-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 12,
+        "Material_T2_Wood_Planks": 8,
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1,
+        "Material_T3_Bronze_Bar": 3
+      },
+      "output": "small-palm-cupboard-40-magical"
+    },
+    "small-palm-cupboard-56-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3
+      },
+      "output": "small-palm-cupboard-56-magical"
+    },
+    "small-palm-cupboard-40-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 15,
+        "Material_T4_Iron_Bar": 1
+      },
+      "output": "small-palm-cupboard-56"
+    },
+    "small-palm-cupboard-40-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 16,
+        "Material_T2_Wood_Planks": 20,
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3,
+        "Material_T4_Iron_Bar": 2
+      },
+      "output": "small-palm-cupboard-56-magical"
+    }
+  }
+}
