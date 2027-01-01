@@ -5,6 +5,7 @@ param(
     [Parameter(Mandatory)][ValidateNotNullOrEmpty()][string]$Name,
     [Parameter(Mandatory)][ValidatePattern('^Prop_[A-Za-z0-9_]+$')][string]$OriginalItem,
     [Parameter(Mandatory)][string]$OutputPath,
+    [string]$Category,
     [switch]$RegisterMenu
 )
 $ErrorActionPreference = 'Stop'
@@ -68,9 +69,12 @@ if ($RegisterMenu) {
     $oldMenu = [IO.File]::ReadAllText($menuPath)
     $menu = $oldMenu | ConvertFrom-Json
     $tabs = $menu.menus.'furniture-menu'.tabs
+    if ([string]::IsNullOrWhiteSpace($Category)) {
+        throw 'Menu registration requires -Category (a tab key from menus.json).'
+    }
+    $tab = @($tabs | Where-Object { $_.key -eq $Category })
+    if ($tab.Count -ne 1) { throw "Missing or ambiguous menu tab: $Category" }
     foreach ($kind in @('functional','magical')) {
-        $tab = @($tabs | Where-Object { $_.key -eq $kind })
-        if ($tab.Count -ne 1) { throw "Missing or ambiguous menu tab: $kind" }
         $set = @($tab[0].sets | Where-Object { $_.key -eq "$kind-storage" })
         if ($set.Count -ne 1) { throw "Missing or ambiguous menu set: $kind-storage" }
         $menuKey = if ($kind -eq 'magical') { "$Key-magical" } else { $Key }
@@ -79,7 +83,7 @@ if ($RegisterMenu) {
                 if ($group.recipes -contains $menuKey) { throw "Menu key already exists: $menuKey" }
             }
         }
-        if (@($tab[0].sets | ForEach-Object { $_.recipes }).Count -ge 512) { throw "Menu tab full: $kind" }
+        if (@($tab[0].sets | ForEach-Object { $_.recipes }).Count -ge 512) { throw "Menu tab full: $Category" }
         $set[0].recipes = @($set[0].recipes) + $menuKey
     }
     $newMenu = (Format-BlockJson ($menu | ConvertTo-Json -Depth 30 -Compress)) + [Environment]::NewLine
