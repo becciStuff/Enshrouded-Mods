@@ -110,6 +110,10 @@ foreach ($key in $containers.Keys | Sort-Object) {
         }
         $expected['UpgradeStorage.increaseSizeConfig.recipeReference'] = Get-BlockGuid 'recipe' "recipes/$enlargeKey"
         $expected['UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate'] = "$modId.$targetKey.prop"
+        # Temporary recipe-limit POC: retain the custom destination, use the vanilla 32-slot recipe.
+        if ($key -ceq 'carved-cabinet' -and $targetKey -ceq 'carved-cabinet-32') {
+            $expected['UpgradeStorage.increaseSizeConfig.recipeReference'] = '7763c855-7788-4562-92fb-16f609558cef'
+        }
     }
     if ($null -eq $block.tweakPlaced) {
         $block | Add-Member -NotePropertyName tweakPlaced -NotePropertyValue ([pscustomobject]@{}) -Force
