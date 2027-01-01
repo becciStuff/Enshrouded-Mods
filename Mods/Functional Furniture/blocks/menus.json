@@ -25,8 +25,7 @@
                 "large-palm-cabinet",
                 "medium-boreal-cabinet",
                 "large-boreal-cabinet"
-              ],
-              "heading": "Functional"
+              ]
             },
             {
               "key": "magical-storage",
@@ -66,8 +65,7 @@
                 "large-boreal-cupboard",
                 "small-ancient-cupboard",
                 "large-ancient-cupboard"
-              ],
-              "heading": "Functional"
+              ]
             },
             {
               "key": "magical-storage",
@@ -100,8 +98,7 @@
                 "small-castle-sideboard",
                 "small-ancient-sideboard",
                 "large-ancient-sideboard"
-              ],
-              "heading": "Functional"
+              ]
             },
             {
               "key": "magical-storage",
@@ -136,8 +133,7 @@
                 "small-ancient-temple-shelf",
                 "medium-ancient-temple-shelf",
                 "large-ancient-temple-shelf"
-              ],
-              "heading": "Functional"
+              ]
             },
             {
               "key": "magical-storage",
@@ -168,8 +164,7 @@
               "key": "functional-storage",
               "recipes": [
                 "crude-wooden-closet"
-              ],
-              "heading": "Functional"
+              ]
             },
             {
               "key": "magical-storage",
