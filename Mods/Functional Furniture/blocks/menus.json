@@ -30,7 +30,12 @@
                 "medium-boreal-cabinet",
                 "large-boreal-cabinet",
                 "small-boreal-cupboard",
-                "large-boreal-cupboard"
+                "large-boreal-cupboard",
+                "small-crypt-cabinet",
+                "medium-crypt-cabinet",
+                "large-crypt-cabinet",
+                "small-crypt-sideboard",
+                "large-crypt-sideboard"
               ]
             }
           ]
@@ -60,7 +65,12 @@
                 "medium-boreal-cabinet-magical",
                 "large-boreal-cabinet-magical",
                 "small-boreal-cupboard-magical",
-                "large-boreal-cupboard-magical"
+                "large-boreal-cupboard-magical",
+                "small-crypt-cabinet-magical",
+                "medium-crypt-cabinet-magical",
+                "large-crypt-cabinet-magical",
+                "small-crypt-sideboard-magical",
+                "large-crypt-sideboard-magical"
               ]
             }
           ]

@@ -1,0 +1,304 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  "containers": {
+    "medium-crypt-cabinet": {
+      "name": "Medium Crypt Cabinet (Functional)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Medium_Dungeon"
+      },
+      "slots": 24,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Medium Crypt Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "medium-crypt-cabinet",
+        "seconds": 1,
+        "needs": {
+          "Prop_Decoration_T2_Cabinet_Medium_Dungeon": 1,
+          "Material_T1_Wood_Logs": 3,
+          "Material_T1_Nails": 1
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "242eb720-4214-532c-84aa-7c1c68a2d902",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.medium-crypt-cabinet-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "02784bea-ca2c-57f3-b820-a83d31917108",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.medium-crypt-cabinet-32.prop"
+      }
+    },
+    "medium-crypt-cabinet-magical": {
+      "name": "Medium Crypt Cabinet (Magical)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Medium_Dungeon"
+      },
+      "slots": 24,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Medium Crypt Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "medium-crypt-cabinet-magical",
+        "seconds": 1,
+        "needs": {
+          "medium-crypt-cabinet": 1,
+          "Material_T1_Fog_Essence01_ShroudSpores": 6
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "53daa6c3-5247-5576-88d3-56ccbcd035c1",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.medium-crypt-cabinet-32-magical.prop"
+      }
+    },
+    "medium-crypt-cabinet-32": {
+      "name": "Medium Crypt Cabinet (Functional) (32 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Medium_Dungeon"
+      },
+      "slots": 32,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Medium Crypt Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "fc393e65-6a60-5b51-9838-3121f97acb8c",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.medium-crypt-cabinet-32-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "1e2307af-b428-59e6-a479-ecf7d9e9e2d4",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.medium-crypt-cabinet-40.prop"
+      }
+    },
+    "medium-crypt-cabinet-32-magical": {
+      "name": "Medium Crypt Cabinet (Magical) (32 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Medium_Dungeon"
+      },
+      "slots": 32,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Medium Crypt Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "749e2492-df1f-5610-94e0-9d3ab1d2ece6",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.medium-crypt-cabinet-40-magical.prop"
+      }
+    },
+    "medium-crypt-cabinet-40": {
+      "name": "Medium Crypt Cabinet (Functional) (40 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Medium_Dungeon"
+      },
+      "slots": 40,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Medium Crypt Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "5ffad745-8ac0-5e34-9751-8a27aed8eb24",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.medium-crypt-cabinet-40-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "dbee7568-fb3b-50ef-93a7-6f285b8c4f08",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.medium-crypt-cabinet-56.prop"
+      }
+    },
+    "medium-crypt-cabinet-56": {
+      "name": "Medium Crypt Cabinet (Functional) (56 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Medium_Dungeon"
+      },
+      "slots": 56,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Medium Crypt Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "6a3ea09e-0fa1-532f-b5c0-f80d58535d60",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-furniture.medium-crypt-cabinet-56-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "medium-crypt-cabinet-40-magical": {
+      "name": "Medium Crypt Cabinet (Magical) (40 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Medium_Dungeon"
+      },
+      "slots": 40,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Medium Crypt Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "e1e6c0b9-da7a-5f8a-84ba-4cbbc054f3e8",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-furniture.medium-crypt-cabinet-56-magical.prop"
+      }
+    },
+    "medium-crypt-cabinet-56-magical": {
+      "name": "Medium Crypt Cabinet (Magical) (56 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Medium_Dungeon"
+      },
+      "slots": 56,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Medium Crypt Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      }
+    }
+  },
+  "recipes": {
+    "medium-crypt-cabinet-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Essence01_ShroudSpores": 6
+      },
+      "output": "medium-crypt-cabinet-magical"
+    },
+    "medium-crypt-cabinet-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 2,
+        "Material_T2_Wood_Planks": 2,
+        "Material_T1_Metal_Sheets": 1
+      },
+      "output": "medium-crypt-cabinet-32"
+    },
+    "medium-crypt-cabinet-32-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Goo": 2
+      },
+      "output": "medium-crypt-cabinet-32-magical"
+    },
+    "medium-crypt-cabinet-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 8,
+        "Material_T2_Goo": 2,
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Wood_Planks": 10,
+        "Material_T1_Metal_Sheets": 2
+      },
+      "output": "medium-crypt-cabinet-32-magical"
+    },
+    "medium-crypt-cabinet-40-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1
+      },
+      "output": "medium-crypt-cabinet-40-magical"
+    },
+    "medium-crypt-cabinet-32-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 3,
+        "Material_T3_Bronze_Bar": 1
+      },
+      "output": "medium-crypt-cabinet-40"
+    },
+    "medium-crypt-cabinet-32-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 12,
+        "Material_T2_Wood_Planks": 8,
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1,
+        "Material_T3_Bronze_Bar": 3
+      },
+      "output": "medium-crypt-cabinet-40-magical"
+    },
+    "medium-crypt-cabinet-56-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3
+      },
+      "output": "medium-crypt-cabinet-56-magical"
+    },
+    "medium-crypt-cabinet-40-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 15,
+        "Material_T4_Iron_Bar": 1
+      },
+      "output": "medium-crypt-cabinet-56"
+    },
+    "medium-crypt-cabinet-40-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 16,
+        "Material_T2_Wood_Planks": 20,
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3,
+        "Material_T4_Iron_Bar": 2
+      },
+      "output": "medium-crypt-cabinet-56-magical"
+    }
+  }
+}

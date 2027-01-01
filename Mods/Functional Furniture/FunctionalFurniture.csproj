@@ -5,7 +5,7 @@
   <PropertyGroup>
     <KilnModId>becci-functional-furniture</KilnModId>
     <KilnModName>Functional Furniture</KilnModName>
-    <Version>0.1.46</Version>
+    <Version>0.1.47</Version>
     <Description>FunctionalFurniture: things to place, from blocks.</Description>
     <KilnServices>Blocks;Content;World;Testing</KilnServices>
     <KilnTestsAutoRun>true</KilnTestsAutoRun>
