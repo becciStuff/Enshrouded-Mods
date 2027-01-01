@@ -18,7 +18,8 @@
                 "large-carved-cabinet",
                 "primitive-stone-shelf",
                 "small-polished-cabinet",
-                "large-polished-cabinet"
+                "large-polished-cabinet",
+                "small-palm-cabinet"
               ]
             }
           ]
@@ -36,7 +37,8 @@
                 "large-carved-cabinet-magical",
                 "primitive-stone-shelf-magical",
                 "small-polished-cabinet-magical",
-                "large-polished-cabinet-magical"
+                "large-polished-cabinet-magical",
+                "small-palm-cabinet-magical"
               ]
             }
           ]
