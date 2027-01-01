@@ -1,0 +1,304 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  "containers": {
+    "small-polished-cabinet": {
+      "name": "Small Polished Wooden Cabinet (Functional)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Small_Ornamented_Wooden"
+      },
+      "slots": 24,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Polished Wooden Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "small-polished-cabinet",
+        "seconds": 1,
+        "needs": {
+          "Prop_Decoration_T2_Cabinet_Small_Ornamented_Wooden": 1,
+          "Material_T1_Wood_Logs": 3,
+          "Material_T1_Nails": 1
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-polished-cabinet-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-polished-cabinet-32.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "73996100-19f0-52de-aacf-3deaa161d15c",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "80e4515d-6d4c-5a0b-8728-2357f97099c5"
+      }
+    },
+    "small-polished-cabinet-magical": {
+      "name": "Small Polished Wooden Cabinet (Magical)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Small_Ornamented_Wooden"
+      },
+      "slots": 24,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Polished Wooden Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "small-polished-cabinet-magical",
+        "seconds": 1,
+        "needs": {
+          "small-polished-cabinet": 1,
+          "Material_T1_Fog_Essence01_ShroudSpores": 6
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-polished-cabinet-32-magical.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "4ceb66b1-fb4e-509b-82fb-5e0ab37476fd"
+      }
+    },
+    "small-polished-cabinet-32": {
+      "name": "Small Polished Wooden Cabinet (Functional) (32 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Small_Ornamented_Wooden"
+      },
+      "slots": 32,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Polished Wooden Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-polished-cabinet-32-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-polished-cabinet-40.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "0824ed99-5034-58d6-8c9e-a7f50797ed7f",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "c82cf594-d1ea-5ee0-b3b7-3dfbd7e57f68"
+      }
+    },
+    "small-polished-cabinet-32-magical": {
+      "name": "Small Polished Wooden Cabinet (Magical) (32 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Small_Ornamented_Wooden"
+      },
+      "slots": 32,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Polished Wooden Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-polished-cabinet-40-magical.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "97308f02-47ce-5961-9deb-bfde80e58dca"
+      }
+    },
+    "small-polished-cabinet-40": {
+      "name": "Small Polished Wooden Cabinet (Functional) (40 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Small_Ornamented_Wooden"
+      },
+      "slots": 40,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Polished Wooden Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-polished-cabinet-40-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-polished-cabinet-56.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "b936b36c-cf15-534e-b116-437000cb20b5",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "1d737503-f0c9-5eb0-b5eb-65b8a18d3829"
+      }
+    },
+    "small-polished-cabinet-56": {
+      "name": "Small Polished Wooden Cabinet (Functional) (56 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Small_Ornamented_Wooden"
+      },
+      "slots": 56,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Polished Wooden Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-polished-cabinet-56-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.recipeReference": "3befdfa7-d439-58fe-9d79-92e5fc47dc97",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "small-polished-cabinet-40-magical": {
+      "name": "Small Polished Wooden Cabinet (Magical) (40 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Small_Ornamented_Wooden"
+      },
+      "slots": 40,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Polished Wooden Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-polished-cabinet-56-magical.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "ce693b17-13ad-50a1-bd7e-75c9a379bb63"
+      }
+    },
+    "small-polished-cabinet-56-magical": {
+      "name": "Small Polished Wooden Cabinet (Magical) (56 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T2_Cabinet_Small_Ornamented_Wooden"
+      },
+      "slots": 56,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Polished Wooden Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      }
+    }
+  },
+  "recipes": {
+    "small-polished-cabinet-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Essence01_ShroudSpores": 6
+      },
+      "output": "small-polished-cabinet-magical"
+    },
+    "small-polished-cabinet-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 2,
+        "Material_T2_Wood_Planks": 2,
+        "Material_T1_Metal_Sheets": 1
+      },
+      "output": "small-polished-cabinet-32"
+    },
+    "small-polished-cabinet-32-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Goo": 2
+      },
+      "output": "small-polished-cabinet-32-magical"
+    },
+    "small-polished-cabinet-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 8,
+        "Material_T2_Goo": 2,
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Wood_Planks": 10,
+        "Material_T1_Metal_Sheets": 2
+      },
+      "output": "small-polished-cabinet-32-magical"
+    },
+    "small-polished-cabinet-40-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1
+      },
+      "output": "small-polished-cabinet-40-magical"
+    },
+    "small-polished-cabinet-32-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 3,
+        "Material_T3_Bronze_Bar": 1
+      },
+      "output": "small-polished-cabinet-40"
+    },
+    "small-polished-cabinet-32-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 12,
+        "Material_T2_Wood_Planks": 8,
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1,
+        "Material_T3_Bronze_Bar": 3
+      },
+      "output": "small-polished-cabinet-40-magical"
+    },
+    "small-polished-cabinet-56-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3
+      },
+      "output": "small-polished-cabinet-56-magical"
+    },
+    "small-polished-cabinet-40-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 15,
+        "Material_T4_Iron_Bar": 1
+      },
+      "output": "small-polished-cabinet-56"
+    },
+    "small-polished-cabinet-40-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 16,
+        "Material_T2_Wood_Planks": 20,
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3,
+        "Material_T4_Iron_Bar": 2
+      },
+      "output": "small-polished-cabinet-56-magical"
+    }
+  }
+}

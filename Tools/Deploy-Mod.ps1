@@ -10,8 +10,8 @@ param(
 
 $ErrorActionPreference = "Stop"
 
-# Functional Furniture uses verified package deployment; other mods remain opt-in.
-if ($Mod -eq "Functional Furniture") {
+# Functional Embervale uses verified package deployment; other mods remain opt-in.
+if ($Mod -eq "Functional Embervale") {
     $Package = $true
 }
 

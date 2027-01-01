@@ -30,8 +30,8 @@
       "id": "kilnMod",
       "type": "pickString",
       "description": "Select the mod to deploy",
-      "options": ["Functional Furniture", "BecciSigns"],
-      "default": "Functional Furniture"
+      "options": ["Functional Embervale", "BecciSigns"],
+      "default": "Functional Embervale"
     },
     {
       "id": "kilnServer",

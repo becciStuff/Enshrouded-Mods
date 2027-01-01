@@ -1,0 +1,304 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  "containers": {
+    "small-boreal-cupboard": {
+      "name": "Small Boreal Wood Cupboard (Functional)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T5_Cupboard_Small"
+      },
+      "slots": 24,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Boreal Wood Cupboard",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "small-boreal-cupboard",
+        "seconds": 1,
+        "needs": {
+          "Prop_Decoration_T5_Cupboard_Small": 1,
+          "Material_T1_Wood_Logs": 3,
+          "Material_T1_Nails": 1
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-boreal-cupboard-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-boreal-cupboard-32.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "afe22606-5d34-5b24-8259-694233de8090",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "ae3584d8-99a7-5126-bd2d-b14e393f848f"
+      }
+    },
+    "small-boreal-cupboard-magical": {
+      "name": "Small Boreal Wood Cupboard (Magical)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T5_Cupboard_Small"
+      },
+      "slots": 24,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Boreal Wood Cupboard (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "small-boreal-cupboard-magical",
+        "seconds": 1,
+        "needs": {
+          "small-boreal-cupboard": 1,
+          "Material_T1_Fog_Essence01_ShroudSpores": 6
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-boreal-cupboard-32-magical.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "f96cf193-aca9-5754-b0a2-0adffbf85d88"
+      }
+    },
+    "small-boreal-cupboard-32": {
+      "name": "Small Boreal Wood Cupboard (Functional) (32 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T5_Cupboard_Small"
+      },
+      "slots": 32,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Boreal Wood Cupboard",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-boreal-cupboard-32-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-boreal-cupboard-40.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "d102df81-ddb9-53fc-9aef-8a3a136f5cb6",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "5ae3b822-4278-5e7a-849a-a851b6df9478"
+      }
+    },
+    "small-boreal-cupboard-32-magical": {
+      "name": "Small Boreal Wood Cupboard (Magical) (32 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T5_Cupboard_Small"
+      },
+      "slots": 32,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Boreal Wood Cupboard (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-boreal-cupboard-40-magical.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "31f6d564-4a6b-55a9-af76-009ccfaadfba"
+      }
+    },
+    "small-boreal-cupboard-40": {
+      "name": "Small Boreal Wood Cupboard (Functional) (40 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T5_Cupboard_Small"
+      },
+      "slots": 40,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Boreal Wood Cupboard",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-boreal-cupboard-40-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-boreal-cupboard-56.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "1f085107-89e3-514e-851f-2322f43bb313",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "a97a7dc2-6aaa-5139-8de0-75187409872a"
+      }
+    },
+    "small-boreal-cupboard-56": {
+      "name": "Small Boreal Wood Cupboard (Functional) (56 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T5_Cupboard_Small"
+      },
+      "slots": 56,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Boreal Wood Cupboard",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-boreal-cupboard-56-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.recipeReference": "542801ae-819d-58d9-976b-2b9fef1a344c",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "small-boreal-cupboard-40-magical": {
+      "name": "Small Boreal Wood Cupboard (Magical) (40 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T5_Cupboard_Small"
+      },
+      "slots": 40,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Boreal Wood Cupboard (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-boreal-cupboard-56-magical.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "030dcda6-f652-52cf-9cd1-e629c7ce294a"
+      }
+    },
+    "small-boreal-cupboard-56-magical": {
+      "name": "Small Boreal Wood Cupboard (Magical) (56 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T5_Cupboard_Small"
+      },
+      "slots": 56,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Boreal Wood Cupboard (Magical)",
+      "lid": {
+        "moves": false
+      }
+    }
+  },
+  "recipes": {
+    "small-boreal-cupboard-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Essence01_ShroudSpores": 6
+      },
+      "output": "small-boreal-cupboard-magical"
+    },
+    "small-boreal-cupboard-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 2,
+        "Material_T2_Wood_Planks": 2,
+        "Material_T1_Metal_Sheets": 1
+      },
+      "output": "small-boreal-cupboard-32"
+    },
+    "small-boreal-cupboard-32-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Goo": 2
+      },
+      "output": "small-boreal-cupboard-32-magical"
+    },
+    "small-boreal-cupboard-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 8,
+        "Material_T2_Goo": 2,
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Wood_Planks": 10,
+        "Material_T1_Metal_Sheets": 2
+      },
+      "output": "small-boreal-cupboard-32-magical"
+    },
+    "small-boreal-cupboard-40-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1
+      },
+      "output": "small-boreal-cupboard-40-magical"
+    },
+    "small-boreal-cupboard-32-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 3,
+        "Material_T3_Bronze_Bar": 1
+      },
+      "output": "small-boreal-cupboard-40"
+    },
+    "small-boreal-cupboard-32-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 12,
+        "Material_T2_Wood_Planks": 8,
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1,
+        "Material_T3_Bronze_Bar": 3
+      },
+      "output": "small-boreal-cupboard-40-magical"
+    },
+    "small-boreal-cupboard-56-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3
+      },
+      "output": "small-boreal-cupboard-56-magical"
+    },
+    "small-boreal-cupboard-40-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 15,
+        "Material_T4_Iron_Bar": 1
+      },
+      "output": "small-boreal-cupboard-56"
+    },
+    "small-boreal-cupboard-40-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 16,
+        "Material_T2_Wood_Planks": 20,
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3,
+        "Material_T4_Iron_Bar": 2
+      },
+      "output": "small-boreal-cupboard-56-magical"
+    }
+  }
+}

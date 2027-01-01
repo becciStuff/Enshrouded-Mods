@@ -1,0 +1,304 @@
+{
+  "$schema": "https://raw.githubusercontent.com/Kiln-Team/kiln/main/schema/kiln-blocks.schema.json",
+  "format": 1,
+  "containers": {
+    "small-palm-cabinet": {
+      "name": "Small Palm Wood Cabinet (Functional)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cabinet_Small_Ornate_Palmwood"
+      },
+      "slots": 24,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Palm Wood Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "small-palm-cabinet",
+        "seconds": 1,
+        "needs": {
+          "Prop_Decoration_T4_Cabinet_Small_Ornate_Palmwood": 1,
+          "Material_T1_Wood_Logs": 3,
+          "Material_T1_Nails": 1
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-palm-cabinet-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-palm-cabinet-32.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "2638320c-d303-5a71-ad4e-85d1e4132c60",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "57f3744c-3a58-5b43-94a6-d1ddc7280822"
+      }
+    },
+    "small-palm-cabinet-magical": {
+      "name": "Small Palm Wood Cabinet (Magical)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cabinet_Small_Ornate_Palmwood"
+      },
+      "slots": 24,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Palm Wood Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "recipe": {
+        "station": "furniture-workbench",
+        "menuKey": "small-palm-cabinet-magical",
+        "seconds": 1,
+        "needs": {
+          "small-palm-cabinet": 1,
+          "Material_T1_Fog_Essence01_ShroudSpores": 6
+        }
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-palm-cabinet-32-magical.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "dcd37137-3881-591d-ba66-2175a26b4600"
+      }
+    },
+    "small-palm-cabinet-32": {
+      "name": "Small Palm Wood Cabinet (Functional) (32 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cabinet_Small_Ornate_Palmwood"
+      },
+      "slots": 32,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Palm Wood Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-palm-cabinet-32-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-palm-cabinet-40.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "be40da53-d6fc-5182-84db-a08232c7b384",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "5c3a82f2-7896-56d1-9ff2-d7dd526d3b93"
+      }
+    },
+    "small-palm-cabinet-32-magical": {
+      "name": "Small Palm Wood Cabinet (Magical) (32 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cabinet_Small_Ornate_Palmwood"
+      },
+      "slots": 32,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Palm Wood Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-palm-cabinet-40-magical.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "7b6ba4ad-48e2-5160-9768-3da6e32fff84"
+      }
+    },
+    "small-palm-cabinet-40": {
+      "name": "Small Palm Wood Cabinet (Functional) (40 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cabinet_Small_Ornate_Palmwood"
+      },
+      "slots": 40,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Palm Wood Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-palm-cabinet-40-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-palm-cabinet-56.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "32d18444-62d4-5207-a3e3-cf8a08155c23",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "9f11cebc-501e-5151-aee8-72a543fb9bfe"
+      }
+    },
+    "small-palm-cabinet-56": {
+      "name": "Small Palm Wood Cabinet (Functional) (56 slots)",
+      "description": "Furniture providing practical household storage.",
+      "tweak": {
+        "rarity": "Rare",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cabinet_Small_Ornate_Palmwood"
+      },
+      "slots": 56,
+      "craftingStock": false,
+      "areaDeposit": false,
+      "windowTitle": "Small Palm Wood Cabinet",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "becci-functional-embervale.small-palm-cabinet-56-magical.prop",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.enchantConfig.recipeReference": "928ec0c5-91b9-595f-8ddf-27afac1d64a6",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "00000000-0000-0000-0000-000000000000"
+      }
+    },
+    "small-palm-cabinet-40-magical": {
+      "name": "Small Palm Wood Cabinet (Magical) (40 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cabinet_Small_Ornate_Palmwood"
+      },
+      "slots": 40,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Palm Wood Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      },
+      "tweakPlaced": {
+        "UpgradeStorage.enchantConfig.upgradedEntityTemplate": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate": "becci-functional-embervale.small-palm-cabinet-56-magical.prop",
+        "UpgradeStorage.enchantConfig.recipeReference": "00000000-0000-0000-0000-000000000000",
+        "UpgradeStorage.increaseSizeConfig.recipeReference": "e8f379bf-7bd9-58fc-935b-8d8abd396939"
+      }
+    },
+    "small-palm-cabinet-56-magical": {
+      "name": "Small Palm Wood Cabinet (Magical) (56 slots)",
+      "description": "Enchanted furniture that makes stored materials available for crafting.",
+      "tweak": {
+        "rarity": "Epic",
+        "generateRarity": false
+      },
+      "visual": {
+        "like": "Prop_Decoration_T4_Cabinet_Small_Ornate_Palmwood"
+      },
+      "slots": 56,
+      "craftingStock": true,
+      "areaDeposit": true,
+      "windowTitle": "Small Palm Wood Cabinet (Magical)",
+      "lid": {
+        "moves": false
+      }
+    }
+  },
+  "recipes": {
+    "small-palm-cabinet-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Essence01_ShroudSpores": 6
+      },
+      "output": "small-palm-cabinet-magical"
+    },
+    "small-palm-cabinet-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 2,
+        "Material_T2_Wood_Planks": 2,
+        "Material_T1_Metal_Sheets": 1
+      },
+      "output": "small-palm-cabinet-32"
+    },
+    "small-palm-cabinet-32-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Goo": 2
+      },
+      "output": "small-palm-cabinet-32-magical"
+    },
+    "small-palm-cabinet-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 8,
+        "Material_T2_Goo": 2,
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Wood_Planks": 10,
+        "Material_T1_Metal_Sheets": 2
+      },
+      "output": "small-palm-cabinet-32-magical"
+    },
+    "small-palm-cabinet-40-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1
+      },
+      "output": "small-palm-cabinet-40-magical"
+    },
+    "small-palm-cabinet-32-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 3,
+        "Material_T3_Bronze_Bar": 1
+      },
+      "output": "small-palm-cabinet-40"
+    },
+    "small-palm-cabinet-32-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 12,
+        "Material_T2_Wood_Planks": 8,
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1,
+        "Material_T3_Bronze_Bar": 3
+      },
+      "output": "small-palm-cabinet-40-magical"
+    },
+    "small-palm-cabinet-56-enchant": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3
+      },
+      "output": "small-palm-cabinet-56-magical"
+    },
+    "small-palm-cabinet-40-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 15,
+        "Material_T4_Iron_Bar": 1
+      },
+      "output": "small-palm-cabinet-56"
+    },
+    "small-palm-cabinet-40-magical-enlarge": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 16,
+        "Material_T2_Wood_Planks": 20,
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3,
+        "Material_T4_Iron_Bar": 2
+      },
+      "output": "small-palm-cabinet-56-magical"
+    }
+  }
+}

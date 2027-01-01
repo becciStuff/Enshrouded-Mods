@@ -1,0 +1,17 @@
+<Project Sdk="Kiln.Sdk/0.2.0-dev.33.45">
+  <!-- Things to place from building blocks (FunctionalEmbervaleMod.cs, and the same kinds as data in blocks/). Docs: docs/kiln/modding/world-blocks.md.
+         dotnet build -t:KilnDeploy [-p:KilnServer=<server folder>] [-p:KilnReload=true]    (or: kiln deploy)
+       Then `kiln blocks show <name>` says what a block became, and `kiln lint` checks blocks/*.json. -->
+  <PropertyGroup>
+    <KilnModId>becci-functional-embervale</KilnModId>
+    <KilnModName>Functional Embervale</KilnModName>
+    <Version>0.2.0</Version>
+    <Description>Adds functional and magical furniture with upgradeable storage capacity, using existing decorative furniture models and a dedicated crafting workbench.</Description>
+    <KilnServices>Blocks;Content;World;Testing</KilnServices>
+    <KilnTestsAutoRun>true</KilnTestsAutoRun>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="StoragePricing.json" LogicalName="StoragePricing.json" />
+    <EmbeddedResource Include="blocks/*.json" LogicalName="FurnitureBlocks.%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

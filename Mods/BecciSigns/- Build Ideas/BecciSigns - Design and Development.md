@@ -190,4 +190,4 @@ Custom player-entered lettering is a separate future milestone, not a prerequisi
 
 ## 11. Document status
 
-This document consolidates recoverable prior BecciSigns discussions and recorded implementation details. It is not a live audit of the repository or current Kiln API. Proposed catalogue entries, milestone ordering and acceptance criteria are planning suggestions requiring approval. Exact intervening version changes and any additional ideas not recovered from earlier discussions remain to be checked. The Kiln updater and Functional Furniture mod are separate projects and are intentionally outside this document's scope.
+This document consolidates recoverable prior BecciSigns discussions and recorded implementation details. It is not a live audit of the repository or current Kiln API. Proposed catalogue entries, milestone ordering and acceptance criteria are planning suggestions requiring approval. Exact intervening version changes and any additional ideas not recovered from earlier discussions remain to be checked. The Kiln updater and Functional Embervale mod are separate projects and are intentionally outside this document's scope.
