@@ -20,6 +20,8 @@ public sealed class FunctionalFurnitureMod : Mod
 
     private readonly List<FurnitureRecipe> furnitureRecipes = new();
 
+    internal bool FurnitureConfigured { get; private set; }
+
     public override void OnLoad()
     {
         var config = Config.Register<FurnitureConfig>(
@@ -43,6 +45,7 @@ public sealed class FunctionalFurnitureMod : Mod
             ApplyFurnitureCosts(config.Value);
             ApplyUpgradeCosts();
             ApplyFurnitureUnlocks();
+            FurnitureConfigured = true;
         });
 
         config.Changed += e =>

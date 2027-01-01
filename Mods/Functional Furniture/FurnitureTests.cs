@@ -51,10 +51,12 @@ public sealed class FurnitureTests
     }
 
     [KilnTest]
-    public void Native_upgrade_recipes_have_correct_outputs_and_prices()
+    public async System.Threading.Tasks.Task Native_upgrade_recipes_have_correct_outputs_and_prices(TestContext context)
     {
         if (!Content.Available)
             Assert.Skip("Requires live game content.");
+        await context.Until(() => context.Mod is FunctionalFurnitureMod mod && mod.FurnitureConfigured,
+            TimeSpan.FromSeconds(10), "furniture configuration to finish");
         Assert.True(Content.Ready);
         using var stream = typeof(FunctionalFurnitureMod).Assembly.GetManifestResourceStream("StoragePricing.json")!;
         using var pricing = JsonDocument.Parse(stream);
@@ -115,10 +117,12 @@ public sealed class FurnitureTests
     }
 
     [KilnTest]
-    public void Workbench_prices_and_unlocks_match_vanilla()
+    public async System.Threading.Tasks.Task Workbench_prices_and_unlocks_match_vanilla(TestContext context)
     {
         if (!Content.Available)
             Assert.Skip("Requires live game content.");
+        await context.Until(() => context.Mod is FunctionalFurnitureMod mod && mod.FurnitureConfigured,
+            TimeSpan.FromSeconds(10), "furniture configuration to finish");
         Assert.True(Content.Ready);
         if (!Capabilities.Is("content.new"))
             Assert.Skip("Requires registered content definitions.");
