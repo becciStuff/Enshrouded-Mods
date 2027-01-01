@@ -113,4 +113,103 @@ public sealed class FurnitureTests
                 return false;
         return remaining.Count == 0;
     }
+
+    [KilnTest]
+    public void Workbench_prices_and_unlocks_match_vanilla()
+    {
+        if (!Content.Available)
+            Assert.Skip("Requires live game content.");
+        Assert.True(Content.Ready);
+        if (!Capabilities.Is("content.new"))
+            Assert.Skip("Requires registered content definitions.");
+        var customIds = new System.Collections.Generic.HashSet<uint>();
+        var workbench = new System.Collections.Generic.Dictionary<string, ContentEntry>();
+        foreach (var definition in NewContent.Definitions())
+        {
+            if (definition.Kind != ContentKind.Recipes)
+                continue;
+            customIds.Add(definition.Id);
+            if (definition.Mod != "becci-functional-furniture" ||
+                definition.State != "registered" ||
+                string.IsNullOrWhiteSpace(definition.DefinitionJson))
+                continue;
+            using var json = JsonDocument.Parse(definition.DefinitionJson);
+            var root = json.RootElement;
+            if (!root.TryGetProperty("stationItem", out var station) ||
+                station.GetString() != "becci-functional-furniture.furniture-workbench" ||
+                !root.TryGetProperty("outputs", out var outputs) || outputs.GetArrayLength() != 1)
+                continue;
+            workbench.Add(outputs[0].GetProperty("item").GetString()!,
+                Content.Recipes.Get(definition.Id) ?? throw new InvalidOperationException("Missing workbench recipe"));
+        }
+        using var stream = typeof(FunctionalFurnitureMod).Assembly.GetManifestResourceStream("StoragePricing.json")!;
+        using var pricing = JsonDocument.Parse(stream);
+        int checkedCount = 0;
+        foreach (var family in Families())
+        {
+            foreach (var container in family.GetProperty("containers").EnumerateObject())
+            {
+                var block = container.Value;
+                if (block.GetProperty("craftingStock").GetBoolean() || !block.TryGetProperty("recipe", out _))
+                    continue;
+                var name = "becci-functional-furniture." + container.Name;
+                var original = block.GetProperty("visual").GetProperty("like").GetString()!;
+                var originalStack = RecipeStack.Of(original, 1);
+                ContentEntry? vanilla = null;
+                foreach (var candidate in Content.Recipes)
+                {
+                    if (customIds.Contains(candidate.Id))
+                        continue;
+                    foreach (var output in candidate.Outputs)
+                        if (output.Equals(originalStack))
+                        {
+                            if (vanilla != null)
+                                throw new InvalidOperationException($"Ambiguous original recipe: {original}");
+                            vanilla = candidate;
+                        }
+                }
+                if (vanilla == null)
+                    throw new InvalidOperationException($"Missing original recipe: {original}");
+                var ordinary = workbench[name];
+                var magical = workbench[name + "-magical"];
+                int fields = 0;
+                foreach (var field in Content.Recipes.Fields)
+                {
+                    if (!field.Path.StartsWith("knowledgeRequirement.", StringComparison.Ordinal))
+                        continue;
+                    fields++;
+                    if (ordinary.GetNumber(field.Path) != vanilla.GetNumber(field.Path) ||
+                        magical.GetNumber(field.Path) != vanilla.GetNumber(field.Path))
+                        throw new InvalidOperationException($"Incorrect unlock: {name}, {field.Path}");
+                }
+                Assert.Equal(5, fields);
+                var slots = block.GetProperty("slots").GetInt32().ToString();
+                var construction = vanilla;
+                if (pricing.RootElement.TryGetProperty(slots, out var tier))
+                {
+                    construction = Content.Recipes.Get(tier.GetProperty("construction").GetString()!)!;
+                    var enchant = Content.Recipes.Get(tier.GetProperty("enchant").GetString()!)!;
+                    if (!MatchesPrice(magical, enchant, RecipeStack.Of(name, 1), false))
+                        throw new InvalidOperationException($"Incorrect magical workbench price: {name}");
+                }
+                if (!MatchesPrice(ordinary, construction, originalStack, true))
+                    throw new InvalidOperationException($"Incorrect functional workbench price: {name}");
+                checkedCount++;
+            }
+        }
+        Assert.True(checkedCount > 0);
+    }
+
+    private static bool MatchesPrice(ContentEntry actual, ContentEntry reference, RecipeStack extra, bool optional)
+    {
+        var remaining = new System.Collections.Generic.List<RecipeStack>();
+        foreach (var stack in actual.Inputs)
+            if (stack.Count > 0)
+                remaining.Add(stack);
+        foreach (var stack in reference.Inputs)
+            if (stack.Count > 0 && !remaining.Remove(stack))
+                return false;
+        return (optional && remaining.Count == 0) ||
+            (remaining.Count == 1 && remaining[0].Equals(extra));
+    }
 }
