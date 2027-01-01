@@ -1,4 +1,4 @@
-<Project Sdk="Kiln.Sdk/0.2.0-dev.33.45">
+﻿<Project Sdk="Kiln.Sdk/0.2.0-dev.33.47">
   <!-- Things to place from building blocks (FunctionalEmbervaleMod.cs, and the same kinds as data in blocks/). Docs: docs/kiln/modding/world-blocks.md.
          dotnet build -t:KilnDeploy [-p:KilnServer=<server folder>] [-p:KilnReload=true]    (or: kiln deploy)
        Then `kiln blocks show <name>` says what a block became, and `kiln lint` checks blocks/*.json. -->
