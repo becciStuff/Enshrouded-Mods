@@ -26,7 +26,7 @@ Each family has Functional and Magical storage variants with 24, 32, 40 and 56 s
 
 ## Getting started
 
-1. Install Kiln and the Functional Embervale mod package using the [Kiln documentation](https://frostdev.io/kiln/). This preview was developed and tested against Kiln 0.2.0-dev.33.45; compatibility with other versions has not been established.
+1. Install Kiln and the Functional Embervale mod package using the [Kiln documentation](https://frostdev.io/kiln/). This preview was developed and tested against Kiln 0.2.0-dev.33.45 and has been tested against Kiln 0.2.0-dev.33.45; compatibility with older versions has not been established (might have issues since some of the fixes in 33.45 where used in this mod)
 2. Craft the Furniture Workbench through the Carpenter.
 3. Unlock the original decorative furniture recipe through normal game progression.
 4. At the new workbench, select the furniture category and craft its Functional version. The Magical section provides recipes for enchanting the corresponding functional item.
@@ -40,18 +40,17 @@ By default, crafting functional furniture requires the original decorative item 
 
 ## Testing and limitations
 
-This is a community preview, not a final production release. **Back up your world before trying it.** All 40 furniture models were placed successfully during development testing. The final v0.2.0 build passed all four automated runtime tests (4 passed, 0 failed, 0 skipped). Representative manual storage, enlargement and magical upgrade tests also passed. Not every variant or upgrade path has been individually exercised by hand.
+This is a community preview, not a final production release. **Back up your world before trying it.** All 40 furniture models were placed successfully during development testing, and all of them were upgraded and enchanted. The final v0.2.0 build passed all four automated runtime tests (4 passed, 0 failed, 0 skipped). Representative manual storage, enlargement and magical upgrade tests also passed.
 
 The workbench layout, description and custom mod icon have been verified in-game.
 
-Magical furniture currently uses the same model as ordinary furniture. The workbench appearance and additional decorative functionality are candidates for future development. Barrels and crates are not included in this preview; two Boreal Wood sideboard catalogue entries without matching vanilla recipes remain under investigation.
+Magical furniture currently uses the same model as ordinary furniture. The workbench appearance and additional decorative functionality are candidates for future development. Barrels and crates are not included in this preview; two Boreal Wood sideboard catalogue entries without matching vanilla recipes remain under investigation (it appears they were not completed in the base game).
+
+## Contact Me
+You can contact me through Discord on the Kiln server, user name Becci.
 
 ## Troubleshooting
 
-If yellow new-recipe diamonds persist after viewing recipes, completely close and restart Enshrouded. This resolved the notification behaviour during v0.2.0 testing.
-
-For users of pre-release development builds: the mod identifier and generated recipe references changed when Functional Furniture was renamed to Functional Embervale. Do not assume existing mod-added furniture is compatible with the new build. Back up your world before migrating.
-
-Please report issues with your game and Kiln versions, the furniture name, steps to reproduce and relevant logs.
+Please report issues with your game and Kiln versions, the furniture name, steps to reproduce and relevant logs. 
 
 See [release notes](RELEASE-NOTES.md) for the preview scope.
