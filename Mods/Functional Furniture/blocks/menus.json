@@ -11,6 +11,10 @@
           "iconFromTab": 0,
           "sets": [
             {
+              "key": "main",
+              "recipes": []
+            },
+            {
               "key": "functional-storage",
               "recipes": [
                 "crude-wooden-cabinet",
@@ -25,7 +29,8 @@
                 "large-palm-cabinet",
                 "medium-boreal-cabinet",
                 "large-boreal-cabinet"
-              ]
+              ],
+              "heading": "Functional"
             },
             {
               "key": "magical-storage",
@@ -53,6 +58,10 @@
           "iconFromTab": 0,
           "sets": [
             {
+              "key": "main",
+              "recipes": []
+            },
+            {
               "key": "functional-storage",
               "recipes": [
                 "small-polished-wooden-cupboard",
@@ -65,7 +74,8 @@
                 "large-boreal-cupboard",
                 "small-ancient-cupboard",
                 "large-ancient-cupboard"
-              ]
+              ],
+              "heading": "Functional"
             },
             {
               "key": "magical-storage",
@@ -91,6 +101,10 @@
           "iconFromTab": 0,
           "sets": [
             {
+              "key": "main",
+              "recipes": []
+            },
+            {
               "key": "functional-storage",
               "recipes": [
                 "small-crypt-sideboard",
@@ -98,7 +112,8 @@
                 "small-castle-sideboard",
                 "small-ancient-sideboard",
                 "large-ancient-sideboard"
-              ]
+              ],
+              "heading": "Functional"
             },
             {
               "key": "magical-storage",
@@ -119,6 +134,10 @@
           "iconFromTab": 0,
           "sets": [
             {
+              "key": "main",
+              "recipes": []
+            },
+            {
               "key": "functional-storage",
               "recipes": [
                 "low-crude-wooden-shelf",
@@ -133,7 +152,8 @@
                 "small-ancient-temple-shelf",
                 "medium-ancient-temple-shelf",
                 "large-ancient-temple-shelf"
-              ]
+              ],
+              "heading": "Functional"
             },
             {
               "key": "magical-storage",
@@ -161,10 +181,15 @@
           "iconFromTab": 0,
           "sets": [
             {
+              "key": "main",
+              "recipes": []
+            },
+            {
               "key": "functional-storage",
               "recipes": [
                 "crude-wooden-closet"
-              ]
+              ],
+              "heading": "Functional"
             },
             {
               "key": "magical-storage",
