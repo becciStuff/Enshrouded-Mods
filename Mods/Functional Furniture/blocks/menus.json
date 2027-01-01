@@ -16,16 +16,17 @@
                 "crude-wooden-cabinet",
                 "carved-cabinet",
                 "large-carved-cabinet",
-                "large-crypt-cabinet",
-                "large-polished-cabinet",
-                "medium-crypt-cabinet",
-                "small-crypt-cabinet",
                 "small-polished-cabinet",
-                "large-palm-cabinet",
+                "large-polished-cabinet",
+                "small-crypt-cabinet",
+                "medium-crypt-cabinet",
+                "large-crypt-cabinet",
                 "small-palm-cabinet",
-                "large-boreal-cabinet",
-                "medium-boreal-cabinet"
-              ]
+                "large-palm-cabinet",
+                "medium-boreal-cabinet",
+                "large-boreal-cabinet"
+              ],
+              "heading": "Functional"
             },
             {
               "key": "magical-storage",
@@ -34,15 +35,15 @@
                 "crude-wooden-cabinet-magical",
                 "carved-cabinet-magical",
                 "large-carved-cabinet-magical",
-                "large-crypt-cabinet-magical",
-                "large-polished-cabinet-magical",
-                "medium-crypt-cabinet-magical",
-                "small-crypt-cabinet-magical",
                 "small-polished-cabinet-magical",
-                "large-palm-cabinet-magical",
+                "large-polished-cabinet-magical",
+                "small-crypt-cabinet-magical",
+                "medium-crypt-cabinet-magical",
+                "large-crypt-cabinet-magical",
                 "small-palm-cabinet-magical",
-                "large-boreal-cabinet-magical",
-                "medium-boreal-cabinet-magical"
+                "large-palm-cabinet-magical",
+                "medium-boreal-cabinet-magical",
+                "large-boreal-cabinet-magical"
               ]
             }
           ]
@@ -55,32 +56,33 @@
             {
               "key": "functional-storage",
               "recipes": [
-                "large-crypt-cupboard",
+                "small-polished-wooden-cupboard",
                 "large-polished-wooden-cupboard",
                 "small-crypt-cupboard",
-                "small-polished-wooden-cupboard",
-                "large-palm-cupboard",
+                "large-crypt-cupboard",
                 "small-palm-cupboard",
-                "large-boreal-cupboard",
+                "large-palm-cupboard",
                 "small-boreal-cupboard",
-                "large-ancient-cupboard",
-                "small-ancient-cupboard"
-              ]
+                "large-boreal-cupboard",
+                "small-ancient-cupboard",
+                "large-ancient-cupboard"
+              ],
+              "heading": "Functional"
             },
             {
               "key": "magical-storage",
               "heading": "Magical",
               "recipes": [
-                "large-crypt-cupboard-magical",
+                "small-polished-wooden-cupboard-magical",
                 "large-polished-wooden-cupboard-magical",
                 "small-crypt-cupboard-magical",
-                "small-polished-wooden-cupboard-magical",
-                "large-palm-cupboard-magical",
+                "large-crypt-cupboard-magical",
                 "small-palm-cupboard-magical",
-                "large-boreal-cupboard-magical",
+                "large-palm-cupboard-magical",
                 "small-boreal-cupboard-magical",
-                "large-ancient-cupboard-magical",
-                "small-ancient-cupboard-magical"
+                "large-boreal-cupboard-magical",
+                "small-ancient-cupboard-magical",
+                "large-ancient-cupboard-magical"
               ]
             }
           ]
@@ -93,22 +95,23 @@
             {
               "key": "functional-storage",
               "recipes": [
-                "large-crypt-sideboard",
                 "small-crypt-sideboard",
+                "large-crypt-sideboard",
                 "small-castle-sideboard",
-                "large-ancient-sideboard",
-                "small-ancient-sideboard"
-              ]
+                "small-ancient-sideboard",
+                "large-ancient-sideboard"
+              ],
+              "heading": "Functional"
             },
             {
               "key": "magical-storage",
               "heading": "Magical",
               "recipes": [
-                "large-crypt-sideboard-magical",
                 "small-crypt-sideboard-magical",
+                "large-crypt-sideboard-magical",
                 "small-castle-sideboard-magical",
-                "large-ancient-sideboard-magical",
-                "small-ancient-sideboard-magical"
+                "small-ancient-sideboard-magical",
+                "large-ancient-sideboard-magical"
               ]
             }
           ]
@@ -121,8 +124,8 @@
             {
               "key": "functional-storage",
               "recipes": [
-                "high-crude-wooden-shelf",
                 "low-crude-wooden-shelf",
+                "high-crude-wooden-shelf",
                 "carved-wooden-shelf",
                 "polished-wooden-shelf",
                 "primitive-stone-shelf",
@@ -130,17 +133,18 @@
                 "boreal-wood-shelf",
                 "castle-wall-shelf",
                 "ancient-shelf",
-                "large-ancient-temple-shelf",
+                "small-ancient-temple-shelf",
                 "medium-ancient-temple-shelf",
-                "small-ancient-temple-shelf"
-              ]
+                "large-ancient-temple-shelf"
+              ],
+              "heading": "Functional"
             },
             {
               "key": "magical-storage",
               "heading": "Magical",
               "recipes": [
-                "high-crude-wooden-shelf-magical",
                 "low-crude-wooden-shelf-magical",
+                "high-crude-wooden-shelf-magical",
                 "carved-wooden-shelf-magical",
                 "polished-wooden-shelf-magical",
                 "primitive-stone-shelf-magical",
@@ -148,9 +152,9 @@
                 "boreal-wood-shelf-magical",
                 "castle-wall-shelf-magical",
                 "ancient-shelf-magical",
-                "large-ancient-temple-shelf-magical",
+                "small-ancient-temple-shelf-magical",
                 "medium-ancient-temple-shelf-magical",
-                "small-ancient-temple-shelf-magical"
+                "large-ancient-temple-shelf-magical"
               ]
             }
           ]
@@ -164,7 +168,8 @@
               "key": "functional-storage",
               "recipes": [
                 "crude-wooden-closet"
-              ]
+              ],
+              "heading": "Functional"
             },
             {
               "key": "magical-storage",
