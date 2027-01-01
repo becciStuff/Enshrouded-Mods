@@ -643,6 +643,8 @@ Agreed prerequisite: establish the furniture construction process using the exis
 
 ### Phase 4 — Magical upgrades
 
+- [ ] Add Enormous (72-slot) magical storage to every supported standard furniture family. Ordinary storage remains capped at 56 slots; add only the 56-to-72 magical enlargement route, with no ordinary 72-slot variant or separate 72-slot enchantment. Verify the exact vanilla upgrade recipe and live ingredients before implementation. Extend the shared pricing map, reference family, generator and existing definitions in a single batch, preserving existing item identities. Run existing automated checks and manually verify enlargement, inventory preservation and magical crafting access.
+
 - [x] Investigate safe enchanting or upgrade mechanics. (Native in-place enchanting and inherited enlargement fix verified in 0.1.3.)
 - [ ] Verify crafting access and inventory preservation. (Single-player enchanting passed; further upgrade checks and multiplayer outstanding.)
 - [ ] Balance upgrade materials against vanilla magical chest upgrade costs of equivalent capacity, consistently for workbench crafting and native enchanting. Investigate automatic derivation; agree a rule for capacities without an exact vanilla equivalent. Reference-family costs verified in 0.1.24; all defined capacities now use the shared pricing map and automated checks passed in 0.1.45; individual upgrade acceptance remains outstanding.
