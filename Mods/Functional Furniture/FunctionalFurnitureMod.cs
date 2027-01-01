@@ -5,7 +5,7 @@ using Kiln;
 
 namespace FunctionalFurniture;
 
-public sealed class FunctionalFurnitureMod : Mod
+public sealed partial class FunctionalFurnitureMod : Mod
 {
     private const string ModId = "becci-functional-furniture";
 

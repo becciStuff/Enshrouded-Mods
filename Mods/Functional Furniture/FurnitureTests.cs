@@ -6,7 +6,7 @@ using Assert = Kiln.Testing.Assert;
 
 namespace FunctionalFurniture;
 
-public sealed class FurnitureTests
+public sealed partial class FunctionalFurnitureMod
 {
     [KilnTest]
     public void Furniture_variants_are_registered()
@@ -55,7 +55,7 @@ public sealed class FurnitureTests
     {
         if (!Content.Available)
             Assert.Skip("Requires live game content.");
-        await context.Until(() => context.Mod is FunctionalFurnitureMod mod && mod.FurnitureConfigured,
+        await context.Until(() => FurnitureConfigured,
             TimeSpan.FromSeconds(10), "furniture configuration to finish");
         Assert.True(Content.Ready);
         using var stream = typeof(FunctionalFurnitureMod).Assembly.GetManifestResourceStream("StoragePricing.json")!;
@@ -121,7 +121,7 @@ public sealed class FurnitureTests
     {
         if (!Content.Available)
             Assert.Skip("Requires live game content.");
-        await context.Until(() => context.Mod is FunctionalFurnitureMod mod && mod.FurnitureConfigured,
+        await context.Until(() => FurnitureConfigured,
             TimeSpan.FromSeconds(10), "furniture configuration to finish");
         Assert.True(Content.Ready);
         if (!Capabilities.Is("content.new"))
