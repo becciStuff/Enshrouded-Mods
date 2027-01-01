@@ -11,6 +11,9 @@ public sealed class FurnitureTests
     [KilnTest]
     public void Furniture_variants_are_registered()
     {
+        if (!Content.Available)
+            Assert.Skip("Requires live game content.");
+
         Assert.True(Content.Ready);
         var assembly = typeof(FunctionalFurnitureMod).Assembly;
         int count = 0;
