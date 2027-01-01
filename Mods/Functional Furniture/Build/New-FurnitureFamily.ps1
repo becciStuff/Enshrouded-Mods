@@ -10,7 +10,7 @@ param(
 $ErrorActionPreference = 'Stop'
 . (Join-Path $PSScriptRoot 'Format-BlockJson.ps1')
 $root = Split-Path -Parent $PSScriptRoot
-$reference = Get-Content -LiteralPath (Join-Path $root 'blocks\carved-wooden.json') -Raw | ConvertFrom-Json
+$reference = Get-Content -LiteralPath (Join-Path $root 'blocks\carved-wooden-small-cabinet.json') -Raw | ConvertFrom-Json
 if (Test-Path -LiteralPath $OutputPath) { throw "Refusing to overwrite $OutputPath" }
 if ($Key -eq 'carved-cabinet') { throw 'The reference family cannot be regenerated.' }
 foreach ($file in Get-ChildItem -LiteralPath (Join-Path $root 'blocks') -Filter '*.json' -File) {

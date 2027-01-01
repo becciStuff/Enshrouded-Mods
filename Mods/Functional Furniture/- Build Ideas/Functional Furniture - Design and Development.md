@@ -547,6 +547,10 @@ No inventory-driven visual implementation has been demonstrated. The number of v
 - Tested baseline committed and pushed at `0dd1e31`. Shared JSON formatter extracted and reused by preparation and generator (through `6bc6715`); formatter integration awaits local execution.
 - Unlock inheritance deferred: no safe complete vanilla knowledge requirement copying mechanism established for the current Kiln version. Existing furniture capacity migration and multiplayer remain outstanding.
 
+### Furniture file organisation
+
+Agreed: one JSON file per furniture family, containing its ordinary and magical variants and native upgrade recipes. Use style-first filenames (e.g. `polished-wooden-small-cabinet.json`). Keep block and recipe keys unchanged when moving files; shared pricing, menus and workstations remain separate. Existing capacities are unchanged by this structural refactor. Runtime regression verification remains outstanding.
+
 ## 8. Proposed development sequence
 
 ### Phase 1 — Resolve technical feasibility
