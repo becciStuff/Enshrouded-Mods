@@ -3,7 +3,9 @@ param(
     [string]$Mod,
 
     [Parameter(Mandatory = $true)]
-    [string]$Server
+    [string]$Server,
+
+    [switch]$Package
 )
 
 $ErrorActionPreference = "Stop"
@@ -42,6 +44,18 @@ if (Test-Path -LiteralPath $prepare -PathType Leaf) {
 
 $original = [System.IO.File]::ReadAllText($project)
 
+# Require an explicit mod identity for package deployment and prevent shadowing.
+if ($Package) {
+    $idMatch = [regex]::Match($original, '<KilnModId>([a-z0-9][a-z0-9._-]*)</KilnModId>')
+    if (-not $idMatch.Success) {
+        throw "Package deployment requires an explicit KilnModId."
+    }
+    $devFolder = Join-Path $Server ("kiln\mods\" + $idMatch.Groups[1].Value)
+    if (Test-Path -LiteralPath $devFolder) {
+        throw "Move the existing development folder outside kiln/mods before package deployment: $devFolder"
+    }
+}
+
 $match = [regex]::Match(
     $original,
     '<Version>(\d+)\.(\d+)\.(\d+)</Version>'
@@ -73,7 +87,11 @@ $updated = $original.Replace(
 
 Write-Host "Deploying with hot reload (--reload)..." -ForegroundColor Cyan
 
-& $kiln deploy $modPath --server $Server --reload
+$deployArgs = @('deploy', $modPath, '--server', $Server, '--reload')
+if ($Package) {
+    $deployArgs += '--package'
+}
+& $kiln @deployArgs
 
 if ($LASTEXITCODE -ne 0) {
     Write-Host ""
