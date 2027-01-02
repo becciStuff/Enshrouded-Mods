@@ -1,0 +1,11 @@
+{
+  "abi": null,
+  "format": 1,
+  "mods": [],
+  "plugin": "kiln-ember",
+  "side": "client",
+  "steppedAside": false,
+  "steppedAsideReason": "",
+  "updatedUnixMs": 1798832817779,
+  "version": "0.1.0"
+}

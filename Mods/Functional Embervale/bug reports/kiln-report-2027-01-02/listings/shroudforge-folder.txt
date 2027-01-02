@@ -1,0 +1,7 @@
+shroudforge/, its top level only: type, size, modified, name. No file contents.
+d           -  2026-12-22 17:54:47Z  shroudforge/backups/
+d           -  2026-12-22 17:54:50Z  shroudforge/cache/
+d           -  2027-01-01 19:46:54Z  shroudforge/config/
+d           -  2026-12-22 17:54:47Z  shroudforge/logs/
+d           -  2027-01-01 19:51:15Z  shroudforge/runtime/
+f        7823  2027-01-01 19:51:13Z  shroudforge/state.json

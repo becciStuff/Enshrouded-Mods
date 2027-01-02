@@ -1,0 +1,7 @@
+state=active
+patched=1
+image_base=0x7ff706940000
+site_1=replicate_map_markers_for_ui_skip_check addr=0x7ff706c5998d rva=0x31998d matches=1
+site_2=replicate_map_markers_for_ui_visibility_and_spire_lock addr=0x7ff706c59fb9 rva=0x319fb9 matches=1
+site_3=map_marker_type_lore_rumor_downgrade addr=0x7ff70768bf35 rva=0xd4bf35 matches=1
+site_4=map_marker_type_quest_rumor_downgrade addr=0x7ff70768bf22 rva=0xd4bf22 matches=1

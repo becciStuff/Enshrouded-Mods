@@ -5,9 +5,61 @@
       "name": "Furniture Expansion - 32 Slots",
       "description": "Expand existing furniture to 32 storage slots. The furniture retains its appearance.",
       "stack": 1,
-      "visual": {
-        "like": "Material_T2_Wood_Planks"
-      }
+      "visual": { "like": "Material_T2_Wood_Planks" }
+    },
+    "expansion-token-40": {
+      "name": "Furniture Expansion - 40 Slots",
+      "description": "Expand existing furniture to 40 storage slots.",
+      "stack": 1,
+      "visual": { "like": "Material_T2_Wood_Planks" }
+    },
+    "expansion-token-56": {
+      "name": "Furniture Expansion - 56 Slots",
+      "description": "Expand existing furniture to 56 storage slots.",
+      "stack": 1,
+      "visual": { "like": "Material_T2_Wood_Planks" }
+    },
+    "enchantment-token-24": {
+      "name": "Furniture Enchantment - 24 Slots",
+      "description": "Enchant existing furniture with magical storage.",
+      "stack": 1,
+      "visual": { "like": "Material_T1_Fog_Core01_ShroudCore" }
+    },
+    "enchantment-token-32": {
+      "name": "Furniture Enchantment - 32 Slots",
+      "description": "Enchant existing furniture with magical storage.",
+      "stack": 1,
+      "visual": { "like": "Material_T1_Fog_Core01_ShroudCore" }
+    },
+    "enchantment-token-40": {
+      "name": "Furniture Enchantment - 40 Slots",
+      "description": "Enchant existing furniture with magical storage.",
+      "stack": 1,
+      "visual": { "like": "Material_T1_Fog_Core01_ShroudCore" }
+    },
+    "enchantment-token-56": {
+      "name": "Furniture Enchantment - 56 Slots",
+      "description": "Enchant existing furniture with magical storage.",
+      "stack": 1,
+      "visual": { "like": "Material_T1_Fog_Core01_ShroudCore" }
+    },
+    "magical-expansion-token-32": {
+      "name": "Magical Furniture Expansion - 32 Slots",
+      "description": "Expand magical furniture to 32 storage slots.",
+      "stack": 1,
+      "visual": { "like": "Material_T3_Fog_Core02_ShroudNexus" }
+    },
+    "magical-expansion-token-40": {
+      "name": "Magical Furniture Expansion - 40 Slots",
+      "description": "Expand magical furniture to 40 storage slots.",
+      "stack": 1,
+      "visual": { "like": "Material_T3_Fog_Core02_ShroudNexus" }
+    },
+    "magical-expansion-token-56": {
+      "name": "Magical Furniture Expansion - 56 Slots",
+      "description": "Expand magical furniture to 56 storage slots.",
+      "stack": 1,
+      "visual": { "like": "Material_T3_Fog_Core02_ShroudNexus" }
     }
   },
   "recipes": {
@@ -19,6 +71,83 @@
         "Material_T1_Metal_Sheets": 1
       },
       "output": "expansion-token-32"
+    },
+    "shared-expansion-40": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 3,
+        "Material_T3_Bronze_Bar": 1
+      },
+      "output": "expansion-token-40"
+    },
+    "shared-expansion-56": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 5,
+        "Material_T2_Wood_Planks": 15,
+        "Material_T4_Iron_Bar": 1
+      },
+      "output": "expansion-token-56"
+    },
+    "shared-enchantment-24": {
+      "station": "0xfd28ca06",
+      "needs": { "Material_T1_Fog_Essence01_ShroudSpores": 6 },
+      "output": "enchantment-token-24"
+    },
+    "shared-enchantment-32": {
+      "station": "0xfd28ca06",
+      "needs": { "Material_T1_Fog_Core01_ShroudCore": 1, "Material_T2_Goo": 2 },
+      "output": "enchantment-token-32"
+    },
+    "shared-enchantment-40": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1
+      },
+      "output": "enchantment-token-40"
+    },
+    "shared-enchantment-56": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3
+      },
+      "output": "enchantment-token-56"
+    },
+    "shared-magical-expansion-32": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 8,
+        "Material_T2_Goo": 2,
+        "Material_T1_Fog_Core01_ShroudCore": 1,
+        "Material_T2_Wood_Planks": 10,
+        "Material_T1_Metal_Sheets": 2
+      },
+      "output": "magical-expansion-token-32"
+    },
+    "shared-magical-expansion-40": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 12,
+        "Material_T2_Wood_Planks": 8,
+        "Material_T3_Fog_Essence02_ShroudFragment": 10,
+        "Material_T3_Alchemical_Base": 1,
+        "Material_T3_Bronze_Bar": 3
+      },
+      "output": "magical-expansion-token-40"
+    },
+    "shared-magical-expansion-56": {
+      "station": "0xfd28ca06",
+      "needs": {
+        "Material_T1_Nails": 16,
+        "Material_T2_Wood_Planks": 20,
+        "Material_T3_Fog_Core02_ShroudNexus": 1,
+        "Material_T4_Fog_Oil": 3,
+        "Material_T4_Iron_Bar": 2
+      },
+      "output": "magical-expansion-token-56"
     }
   }
 }

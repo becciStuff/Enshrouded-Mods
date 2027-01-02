@@ -1,0 +1,7 @@
+state=off_map_mod_installed
+patched=0
+image_base=0x0
+site_1=replicate_map_markers_for_ui_skip_check addr=0x0 rva=0x0 matches=0
+site_2=replicate_map_markers_for_ui_visibility_and_spire_lock addr=0x0 rva=0x0 matches=0
+site_3=map_marker_type_lore_rumor_downgrade addr=0x0 rva=0x0 matches=0
+site_4=map_marker_type_quest_rumor_downgrade addr=0x0 rva=0x0 matches=0

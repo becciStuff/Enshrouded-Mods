@@ -1,0 +1,220 @@
+Kiln support report
+Written 2027-01-01T21:12:46Z by kiln-launcher 0.2.0-dev.33.47 (kiln-manage 0.2.0-dev.33.47).
+Paths, user and machine names are replaced: see "Left out" at the end.
+
+== Findings ==
+- [warning] 1 mod in the game folder is not loaded by the profile 'Testing Profile': mods/- Downloads (folder). Add it to the profile in the Library, or turn on drop-ins for folder in the profile's settings.
+- [note] Kiln Doctor (the launcher's Doctor page) offers a repair: review unlisted mods (unlisted-mods).
+- [note] kiln-eml handed your 1 EML pack to Kiln's ShroudForge at the last start: ShroudForge alone writes the game data then, and it runs the EML packs that are switched on in its mods folder. This is how the two work together.
+
+== System ==
+OS:            Windows 11 Pro (24H2, build 26100)
+Steam Deck:    no
+Channel:       Release (follows Release)
+WebView:       WebView2 v159.0.4402.78
+Keyboard layout: 00001409 (hkl 0x14091409)
+Launcher:      drawing with the GPU: the default
+Launcher page: WebKit composites: yes; WebGL: not probed (Hearth Dusk); window 1440 x 1224 CSS px; devicePixelRatio 1; prefers-reduced-motion: no; the fire: off
+Prefer system images: no
+Steam PreferSystem32: no
+
+
+== Game ==
+Folder:        G:\SteamLibrary\steamapps\common\Enshrouded
+Kind:          client (enshrouded.exe), Windows, found by steam
+Steam build:   27410447
+Start:         through Steam (steam://rungameid/1203620)
+Running:       yes (pid 40212, since 2027-01-01T21:06:35Z)
+PreferSystem32: no
+Exe sha256:    189a2b130a91ebcd87a5735c48e54ec6f6e29f8c91db6d49c3fece672add8478
+Known to Kiln: yes (verified built-in build record)
+
+== Kiln in the game ==
+Installed:     Kiln 0.2.0-dev.33.47+20261231.9f6fa2b on 2027-01-01T09:50:24Z by kiln-launcher 0.2.0-dev (838 files, components core, emf, eml, enshwick, greeneye, sfi, shroudforge, sigdb-client)
+Proxies next to the game:
+  dinput8.dll      Kiln 0.2.0-dev.33.47, 1.2 MB
+  steam_api64.dll  an unknown DLL, 311.6 KB (a 64-bit DLL without known markers)
+Upscaler files in the game folder (type, size, modified, name; no contents):
+  f    77795704  2026-12-03 07:54:58Z  libxess.dll
+ShroudForge's folder, its top level (type, size, modified, name; no contents):
+  d           -  2026-12-22 17:54:47Z  shroudforge/backups/
+  d           -  2026-12-22 17:54:50Z  shroudforge/cache/
+  d           -  2027-01-01 21:06:36Z  shroudforge/config/
+  d           -  2026-12-22 17:54:47Z  shroudforge/logs/
+  d           -  2027-01-01 21:12:45Z  shroudforge/runtime/
+  f        7823  2027-01-01 21:12:45Z  shroudforge/state.json
+chain.ini:
+  ; Kiln chain-load list (docs/kiln/launcher/contracts.md 5.3): [chain] = proxies the installer moved aside (kiln/chain/), [profile] = native mods with phase dllmain of the active profile, [late] = entries kiln-core loads after Kiln and ShroudForge. A leading ; switches a line off. Kiln writes [profile] and the [late] lines of the profile's own DLLs anew each time: change those with the switch "Load after Kiln and ShroudForge" on the profile's page "Native and DLLs" in the launcher, not here.
+  [chain]
+  [profile]
+
+== Profile ==
+Active:        Testing Profile (testing-profile), generation 119, drop-ins: all
+  kiln         kiln-kindred-flame               0.4.0            on
+  kiln         chest-storage-sizes              1.0.1            on
+  kiln         grimoire                         1.6.0            on
+  kiln         auto-doors-kiln                  1.6.1            on
+  kiln         radiance-controls                1.3.2            on
+  kiln         town-portal-controls             2.0.14           on
+  kiln         prop-organizer                   0.4.2            on
+  kiln         station-auto-deposit             1.0.1            on
+  kiln         material-replacer                0.5.0            on
+  kiln         crafting-atlas                   1.0.0-beta.20    on
+  kiln         cykelfar.waypoints               1.2.1            on
+  kiln         reward-overhaul                  0.38.3           on
+  kiln         more-spells                      0.3.7            on
+  kiln         streamlined-logistics            1.8.0            on
+  kiln         eternal-arcana-arrows            1.2.0            on
+  kiln         eternal-arcana-arrows-code       1.2.0            on
+  kiln         worst-map-controls               1.4.7            on
+  kiln         shared-markers                   0.3.2            on
+  kiln         worst-map-hd                     1.3.2            on
+  kiln         magic-stations                   0.10.1           on
+  native       move-full-chests                 1.0.2            on
+  native       cross-base-storage               1.1.1            on
+  eml          quick-stack-range                1.1.1            on
+  greeneye     radiance                         1.3.2            on
+  greeneye     town-portal                      2.0.14           on
+  greeneye     unlock-map-markers               1.4.7            on
+  greeneye     hd-map                           1.3.2            on
+
+== The last start ==
+proxy.log:     Kiln proxy 0.2.0-dev.33.47 (pid 40212, 2027-01-02 10:06:35), entry gate installed; chain handled
+boot.json:     Kiln 0.2.0-dev.33.47 (client) at 2027-01-01T21:06:43Z, pid 40212, hooks on, policy ask, boot 7788 ms
+Exe:           enshrouded.exe verified yes (sha256 189a2b130a91ebcd87a5735c48e54ec6f6e29f8c91db6d49c3fece672add8478)
+Build pack:    none (no build packs are installed)
+Profile:       Active testing-profile, generation 119
+Play once:     none
+  plugin   loaded   kiln-dllmod.dll 1.0.0
+  plugin   loaded   kiln-ember.dll 0.1.0
+  plugin   loaded   kiln-emf.dll 0.1.0
+  plugin   loaded   kiln-eml.dll 0.1.0
+  plugin   loaded   kiln-enshwick.dll 1.0.0
+  plugin   loaded   kiln-flame.dll 1.1.0
+  plugin   loaded   kiln-greeneye.dll 1.0.0
+  plugin   loaded   kiln-set.dll 0.2.0
+  plugin   loaded   kiln-sfi.dll 0.1.0
+  plugin   loaded   kiln-shroudforge.dll 0.1.0
+  plugin   loaded   kiln-shroudlink.dll 0.9.0+kiln.1
+  plugin   loaded   kiln-shroudtopia.dll 1.0.0
+Overlay guard: complete, stage first frame presented
+Kiln mods (mods.json, 2027-01-01T21:09:51Z):
+  auto-doors-kiln                  1.6.1            loaded
+  chest-storage-sizes              1.0.1            loaded
+  crafting-atlas                   1.0.0-beta.20    loaded
+  cykelfar.waypoints               1.2.1            loaded
+  eternal-arcana-arrows            1.2.0            loaded
+  grimoire                         1.6.0            loaded
+  magic-stations                   0.10.1           loaded
+  material-replacer                0.5.0            loaded
+  more-spells                      0.3.7            loaded
+  prop-organizer                   0.4.2            loaded
+  radiance-controls                1.3.2            loaded
+  reward-overhaul                  0.38.3           loaded
+  shared-markers                   0.3.2            loaded
+  streamlined-logistics            1.8.0            loaded
+  town-portal-controls             2.0.14           loaded
+  worst-map-controls               1.4.7            loaded
+  worst-map-hd                     1.3.2            loaded
+  eternal-arcana-arrows-code       1.2.0            loaded
+  kiln-kindred-flame               0.4.0            loaded
+  station-auto-deposit             1.0.1            loaded
+  <steam-name>-functional-embervale       0.2.1            loaded
+Native mods (native.json, 2027-01-01T21:06:42Z, policy always):
+  move-full-chests                 1.0.2            loaded
+  cross-base-storage               1.1.1            loaded
+Engines:
+  kiln-emf           ?
+  kiln-eml           aside
+    quick-stack-range              own-loader runs under ShroudForge (hosted by Kiln): its ShroudForge switch is on (Kiln's copy at G:\SteamLibrary\steamapps\common\Enshrouded\mods\quick-stack-range)
+  kiln-shroudforge   hosted
+  kiln-set           running
+  kiln-greeneye      running
+    radiance                       started
+    town-portal                    started
+    unlock-map-markers             started
+    hd-map                         started
+  kiln-flame         ?
+  kiln-shroudtopia   idle: no Shroudtopia mods (profile 'testing-profile': 0 listed, plus the engine's folder (drop-ins for shroudtopia are on))
+  kiln-enshwick      nothing: no Enshwick mod in mods/ or the profile
+  kiln-shroudlink    idle
+  kiln-ember         waiting for Ember's ABI
+  kiln-dllmod        idle
+kiln.prev.log: the session before: Kiln 0.2.0-dev.33.47+20261231.9f6fa2b, 08:46:54.083 to 08:53:45.354 (file written 2027-01-01T19:53:45Z), stopped normally
+Fog store:     6% full after the Shroud lift (3 job(s), used 1368 KiB of 20480 KiB, peak 1368 KiB, 279 allocations, fallback 0 KiB)
+Memory:        process 5.0 GB (peak 5.2 GB, committed 19.9 GB), .NET 291 MB, Kiln 13 MB (packages 0 MB, cooked files 12 MB, effects 1 MB), RAM free 16.0 GB of 63.6 GB, commit free 2.9 GB, video memory 11.7 GB used of a 30.7 GB budget, the game's own video memory 10.8 GB
+ShroudForge log: 74 startup lines in game/shroudforge/logs/shroudforge-client.log; 30 error or warning lines; last notable: [W 2027-01-01 21:06:44,240 UTC] [network] Steam P2P service is ready but no remote server health probe is confirmed
+
+== Windows compatibility settings ==
+none for the game folder's programs or the launcher
+
+== Files in this report ==
+  game/kiln/logs/kiln.log (1.0 MB)
+  game/kiln/logs/proxy.log (125 B)
+  game/kiln/logs/eml.log (61 B)
+  game/kiln/logs/tick-stats.jsonl (19.2 KB)
+  game/kiln/state/boot.json (11.8 KB)
+  game/kiln/state/mods.json (8.0 KB)
+  game/kiln/state/native.json (1.3 KB)
+  game/kiln/state/progress.json (2.1 KB)
+  game/kiln/profile.json (7.6 KB)
+  game/kiln/chain.ini (514 B)
+  game/kiln/kiln.json (212 B)
+  game/kiln/.install.json (191.0 KB)
+  listings/game-folder.txt (5.2 KB)
+  listings/kiln-folder.txt (26.0 KB)
+  listings/shroudforge-folder.txt (424 B)
+  listings/mod-folders.txt (13.0 KB)
+  limits.txt (14.7 KB)
+  game/kiln/state/limits.json (68.3 KB)
+  game/enshrouded-startup-graphics.txt (6.8 KB)
+  game/enshrouded.log (188.8 KB)
+  launcher/launcher.log (192.2 KB)
+  game/kiln/logs/kiln.prev.log (523.4 KB)
+  game/shroudforge/logs/shroudforge-client.log (27.5 KB)
+  game/kiln/state/capabilities.json (328.6 KB)
+  game/kiln/state/content-definitions.json (1.0 MB)
+  game/kiln/state/cooked.json (2.6 KB)
+  game/kiln/state/dllmod.json (440 B)
+  game/kiln/state/ember.json (201 B)
+  game/kiln/state/emf.json (2.2 KB)
+  game/kiln/state/eml.json (745 B)
+  game/kiln/state/enshwick.json (515 B)
+  game/kiln/state/flame.json (186 B)
+  game/kiln/state/graphics.json (692 B)
+  game/kiln/state/greeneye.json (2.4 KB)
+  game/kiln/state/hooks.json (456.3 KB)
+  game/kiln/state/ioring-mods.json (1.3 KB)
+  game/kiln/state/last-server.json (45.0 KB)
+  game/kiln/state/launch.json (375 B)
+  game/kiln/state/library-placements.json (226.0 KB)
+  game/kiln/state/memory.json (358 B)
+  game/kiln/state/mod-changelog.json (2.5 KB)
+  game/kiln/state/mod-files-40212.json (5.7 KB)
+  game/kiln/state/overlay-start.guard (48 B)
+  game/kiln/state/placement-journal.json (231.7 KB)
+  game/kiln/state/prepass.json (346 B)
+  game/kiln/state/registry.json (1.0 MB)
+  game/kiln/state/set.json (333 B)
+  game/kiln/state/sfi.json (944 B)
+  game/kiln/state/shroudforge.json (3.5 KB)
+  game/kiln/state/shroudlink.json (422 B)
+  game/kiln/state/shroudtopia.json (421 B)
+  game/kiln/logs/greeneye-loader.log (40.0 KB)
+  greeneye-mods/unlock-map-markers/game/UnlockMapMarkers.status (419 B)
+  greeneye-mods/unlock-map-markers/game/unlock_map_markers.log (63.3 KB)
+  greeneye-mods/hd-map/game/HDMap.status (359 B)
+  greeneye-mods/hd-map/game/hd_map.log (11.5 KB)
+
+== Left out ==
+Never collected:
+- your saves and world data (the game's savegame folder, kiln/data/worlds/, kiln/data/characters/);
+- mods' saved data and settings in kiln/data/ or the profile's own data folder (only enabled Kiln and native mods' own log files are collected: *.log and *.log.old directly in kiln/data/<mod>/), and every file of Kiln's own folders and the web panels' folders there (server keys, tokens, bans, sign-in files);
+- mod settings and Kiln's config folder (kiln/config/, the profile's config folder): they may hold server passwords and tokens;
+- Kiln.Admin's files (kiln/data/kiln-admin/: the admin token and endpoint);
+- the contents of your mods (only folder and file names, sizes and times are listed, plus ShroudForge manifest ids and versions in findings);
+- Steam's own files, besides the compat tool and launch options shown above.
+Replaced in every file: your home folder (<home>), user name (<user>), computer name (<host>), Steam names and ids
+(<steam-name>, <steamid>), the names of other players in Kiln's, ShroudLink's and the game's logs (<player>), IP and MAC addresses
+(<ip>, <mac>), mail addresses (<email>), and the values of fields named like passwords, tokens, keys, addresses, hosts,
+URLs or account names (<redacted>; the server you joined last keeps its name, not its address).

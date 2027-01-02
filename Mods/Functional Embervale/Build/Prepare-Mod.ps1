@@ -11,7 +11,8 @@ function Get-BlockGuid([string]$Kind, [string]$Name) {
     $sha = [Security.Cryptography.SHA1]::Create()
     try {
         [byte[]]$hash = $sha.ComputeHash([byte[]]($ns + [Text.Encoding]::UTF8.GetBytes("${modId}:${Kind}:$Name")))
-    } finally { $sha.Dispose() }
+    }
+    finally { $sha.Dispose() }
     $hash[6] = ($hash[6] -band 15) -bor 80
     $hash[8] = ($hash[8] -band 63) -bor 128
     return ([guid]::ParseExact(([BitConverter]::ToString($hash, 0, 16).Replace('-', '')), 'N')).ToString()
@@ -36,7 +37,126 @@ foreach ($file in Get-ChildItem -LiteralPath (Join-Path $modPath 'blocks') -Filt
     }
 }
 
+# Shared upgrade routes for converted furniture.
+# Other furniture continues to use its dedicated recipes.
+$sharedUpgradeRoutes = @{
+    'carved-cabinet'            = @{
+        Enchant = @('shared-enchantment-24', 'carved-cabinet-magical')
+        Expand  = @('shared-expansion-32', 'carved-cabinet-32')
+    }
+    'carved-cabinet-32'         = @{
+        Enchant = @('shared-enchantment-32', 'carved-cabinet-32-magical')
+        Expand  = @('shared-expansion-40', 'carved-cabinet-40')
+    }
+    'carved-cabinet-40'         = @{
+        Enchant = @('shared-enchantment-40', 'carved-cabinet-40-magical')
+        Expand  = @('shared-expansion-56', 'carved-cabinet-56')
+    }
+    'carved-cabinet-56'         = @{
+        Enchant = @('shared-enchantment-56', 'carved-cabinet-56-magical')
+    }
+    'carved-cabinet-magical'    = @{
+        Expand = @('shared-magical-expansion-32', 'carved-cabinet-32-magical')
+    }
+    'carved-cabinet-32-magical' = @{
+        Expand = @('shared-magical-expansion-40', 'carved-cabinet-40-magical')
+    }
+    'carved-cabinet-40-magical' = @{
+        Expand = @('shared-magical-expansion-56', 'carved-cabinet-56-magical')
+    }
+    'carved-cabinet-56-magical' = @{}
+}
+
+function Test-SharedUpgradeReferences([string]$Key) {
+    $block = $containers[$Key].Block
+    $routes = $sharedUpgradeRoutes[$Key]
+
+    foreach ($kind in @('Enchant', 'Expand')) {
+        $config = if ($kind -eq 'Enchant') {
+            'UpgradeStorage.enchantConfig'
+        }
+        else {
+            'UpgradeStorage.increaseSizeConfig'
+        }
+
+        $recipeGuid = $zero
+        $templateName = $zero
+
+        if ($routes.ContainsKey($kind)) {
+            $recipeKey = $routes[$kind][0]
+            $targetKey = $routes[$kind][1]
+
+            if (-not $recipes.ContainsKey($recipeKey)) {
+                throw "Missing shared recipe: $recipeKey"
+            }
+
+            if (-not $containers.ContainsKey($targetKey)) {
+                throw "Missing shared upgrade target: $targetKey"
+            }
+
+            $recipe = $recipes[$recipeKey].Block
+            $target = $containers[$targetKey].Block
+
+            if ($recipe.station -ne '0xfd28ca06' -or
+                $recipe.identity -or $recipe.was) {
+                throw "Invalid shared recipe: $recipeKey"
+            }
+
+            $expectedOutput = $recipeKey.Substring(7)
+            $expectedOutput = $expectedOutput -replace '^(magical-expansion|expansion|enchantment)-', '$1-token-'
+
+            if ($recipe.output -cne $expectedOutput) {
+                throw "Unexpected shared recipe output: $recipeKey"
+            }
+
+            if ($target.visual.like -ne $block.visual.like) {
+                throw "Shared upgrade changes furniture appearance: $Key"
+            }
+
+            if ($kind -eq 'Enchant') {
+                if ($target.slots -ne $block.slots -or
+                    $block.craftingStock -or
+                    -not $target.craftingStock -or
+                    -not $target.areaDeposit) {
+                    throw "Invalid shared enchantment target: $targetKey"
+                }
+            }
+            else {
+                if ($target.slots -le $block.slots -or
+                    $target.craftingStock -ne $block.craftingStock -or
+                    $target.areaDeposit -ne $block.areaDeposit) {
+                    throw "Invalid shared expansion target: $targetKey"
+                }
+            }
+
+            $recipeGuid = Get-BlockGuid 'recipe' "recipes/$recipeKey"
+            $templateName = "$modId.$targetKey.prop"
+        }
+
+        $actualTemplate = $block.tweakPlaced."$config.upgradedEntityTemplate"
+        $actualRecipe = $block.tweakPlaced."$config.recipeReference"
+
+        if ($actualTemplate -ne $templateName) {
+            throw "Incorrect shared upgrade template for ${Key}: $kind"
+        }
+
+        if ($actualRecipe -ne $recipeGuid) {
+            # Terminal variants may omit unused recipe references.
+            if (-not ($recipeGuid -eq $zero -and
+                    [string]::IsNullOrEmpty($actualRecipe))) {
+                throw "Incorrect shared recipe reference for ${Key}: $kind"
+            }
+        }
+    }
+
+    Write-Host "Validated shared upgrade references: $Key"
+}
+
 foreach ($key in $containers.Keys | Sort-Object) {
+    if ($sharedUpgradeRoutes.ContainsKey($key)) {
+        Test-SharedUpgradeReferences $key
+        continue
+    }
     if ($key.EndsWith('-magical')) {
         $entry = $containers[$key]
         $block = $entry.Block
@@ -52,9 +172,9 @@ foreach ($key in $containers.Keys | Sort-Object) {
             throw "Invalid magical enlargement target: $targetKey"
         }
         $expected = [ordered]@{
-            'UpgradeStorage.enchantConfig.recipeReference' = $zero
-            'UpgradeStorage.enchantConfig.upgradedEntityTemplate' = $zero
-            'UpgradeStorage.increaseSizeConfig.recipeReference' = Get-BlockGuid 'recipe' "recipes/$enlargeKey"
+            'UpgradeStorage.enchantConfig.recipeReference'             = $zero
+            'UpgradeStorage.enchantConfig.upgradedEntityTemplate'      = $zero
+            'UpgradeStorage.increaseSizeConfig.recipeReference'        = Get-BlockGuid 'recipe' "recipes/$enlargeKey"
             'UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate' = "$modId.$targetKey.prop"
         }
         if ($null -eq $block.tweakPlaced) {
@@ -65,7 +185,8 @@ foreach ($key in $containers.Keys | Sort-Object) {
             if ($null -eq $property) {
                 $block.tweakPlaced | Add-Member -NotePropertyName $field -NotePropertyValue $expected[$field]
                 $entry.Document.Changed = $true
-            } elseif ($property.Value -ne $expected[$field]) {
+            }
+            elseif ($property.Value -ne $expected[$field]) {
                 throw "Conflicting reference for ${key}: $field ($($property.Value))"
             }
         }
@@ -91,9 +212,9 @@ foreach ($key in $containers.Keys | Sort-Object) {
     $templateGuid = Get-BlockGuid 'template' "$magicKey.prop"
     $templateName = "$modId.$magicKey.prop"
     $expected = [ordered]@{
-        'UpgradeStorage.enchantConfig.recipeReference' = $recipeGuid
-        'UpgradeStorage.enchantConfig.upgradedEntityTemplate' = $templateName
-        'UpgradeStorage.increaseSizeConfig.recipeReference' = $zero
+        'UpgradeStorage.enchantConfig.recipeReference'             = $recipeGuid
+        'UpgradeStorage.enchantConfig.upgradedEntityTemplate'      = $templateName
+        'UpgradeStorage.increaseSizeConfig.recipeReference'        = $zero
         'UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate' = $zero
     }
     # Explicit enlargement recipes are optional; validate the target and derive its references.
@@ -110,10 +231,6 @@ foreach ($key in $containers.Keys | Sort-Object) {
         }
         $expected['UpgradeStorage.increaseSizeConfig.recipeReference'] = Get-BlockGuid 'recipe' "recipes/$enlargeKey"
         $expected['UpgradeStorage.increaseSizeConfig.upgradedEntityTemplate'] = "$modId.$targetKey.prop"
-        # Temporary recipe-limit POC: retain the custom destination, use the shared 32-slot recipe.
-        if ($key -ceq 'carved-cabinet' -and $targetKey -ceq 'carved-cabinet-32') {
-            $expected['UpgradeStorage.increaseSizeConfig.recipeReference'] = Get-BlockGuid 'recipe' 'recipes/shared-expansion-32'
-        }
     }
     if ($null -eq $block.tweakPlaced) {
         $block | Add-Member -NotePropertyName tweakPlaced -NotePropertyValue ([pscustomobject]@{}) -Force
@@ -123,7 +240,8 @@ foreach ($key in $containers.Keys | Sort-Object) {
         if ($null -eq $property) {
             $block.tweakPlaced | Add-Member -NotePropertyName $field -NotePropertyValue $expected[$field]
             $entry.Document.Changed = $true
-        } elseif ($property.Value -ne $expected[$field] -and -not ($field -eq 'UpgradeStorage.enchantConfig.upgradedEntityTemplate' -and $property.Value -eq $templateGuid)) {
+        }
+        elseif ($property.Value -ne $expected[$field] -and -not ($field -eq 'UpgradeStorage.enchantConfig.upgradedEntityTemplate' -and $property.Value -eq $templateGuid)) {
             throw "Conflicting reference for ${key}: $field ($($property.Value))"
         }
     }

@@ -1,0 +1,82 @@
+The game's startup graphics lines: the first 81 [graphics], [render] and [vulkan] lines of enshrouded.log (read from its first 256.0 KB; 1698 lines of the lists of extensions, features and memory, 1 more lines over the limit left out). The game's log is in game/enshrouded.log.
+[I 00:00:00,142] [graphics] Creating Vulkan Device...
+[I 00:00:00,142] [graphics] Starting device enumeration...
+[I 00:00:00,263] [graphics] Vulkan device 0 (NVIDIA GeForce RTX 5090):
+[I 00:00:00,263] [graphics] - api version   : 1.4.357
+[I 00:00:00,263] [graphics] - vendor id     : 0x000010de
+[I 00:00:00,263] [graphics] - device id     : 0x00002b85
+[I 00:00:00,263] [graphics] - device type   : discrete gpu
+[I 00:00:00,263] [graphics] - driver version: 0x9b460000
+[I 00:00:00,263] [graphics] Finished device enumeration successfully
+[I 00:00:00,268] [graphics] Vulkan instance version 1.4.357 (variant 0)
+[I 00:00:00,274] [graphics] DLSS GetFeatureInstanceExtensionRequirements succeeded, adding them to the activeInstanceExtensionNames
+[I 00:00:00,274] [graphics] DLSS GetFeatureInstanceExtensionRequirements succeeded, adding them to the activeInstanceExtensionNames
+[I 00:00:00,274] [vulkan] Vulkan Application Info: 'Enshrouded' (version:0)
+[I 00:00:00,346] [graphics] Vulkan device 0 (NVIDIA GeForce RTX 5090):
+[I 00:00:00,346] [graphics] - api version   : 1.4.357
+[I 00:00:00,346] [graphics] - vendor id     : 0x000010de
+[I 00:00:00,346] [graphics] - device id     : 0x00002b85
+[I 00:00:00,346] [graphics] - device type   : discrete gpu
+[I 00:00:00,346] [graphics] - driver version: 0x9b460000
+[I 00:00:00,347] [vulkan] Enabling present wait extensions VK_KHR_present_id2 and VK_KHR_present_wait2
+[I 00:00:00,347] [graphics] selected device 0 (NVIDIA GeForce RTX 5090) for rendering!
+[I 00:00:00,347] [graphics] robustBufferAccess is enabled
+[I 00:00:00,347] [graphics] robustImageAccess is enabled
+[I 00:00:00,347] [graphics] nullDescriptor is enabled
+[I 00:00:00,347] [vulkan] Up to date Nvidia proprietary driver detected with driver version 0x9b460000
+[I 00:00:01,708] [graphics] DLSS GetFeatureRequirements succeeded
+[I 00:00:01,710] [graphics] DLSS GetFeatureDeviceExtensionRequirements succeeded, device extensions supported, adding them
+[I 00:00:01,710] [vulkan] Disabling XeSS support on non-Intel devices for now.
+[I 00:00:01,710] [graphics] Vulkan Memory Heap #0: size: 33,750,515,712 deviceLocal: true
+[I 00:00:01,710] [graphics] Vulkan Memory Heap #1: size: 51,094,331,392 deviceLocal: false
+[I 00:00:01,710] [graphics] Found 6 Queue Families!
+[I 00:00:01,710] [graphics] Vulkan Queue Family #0: flags:1111 GRAPHICS COMPUTE TRANSFER count:16 timeStampValidBits:64
+[I 00:00:01,710] [graphics] Vulkan Queue Family #1: flags:1100 TRANSFER count:2 timeStampValidBits:64
+[I 00:00:01,710] [graphics] Vulkan Queue Family #2: flags:1110 COMPUTE TRANSFER count:8 timeStampValidBits:64
+[I 00:00:01,710] [graphics] Vulkan Queue Family #3: flags:101100 TRANSFER count:2 timeStampValidBits:32
+[I 00:00:01,710] [graphics] Vulkan Queue Family #4: flags:1001100 TRANSFER count:3 timeStampValidBits:32
+[I 00:00:01,710] [graphics] Vulkan Queue Family #5: flags:100001100 TRANSFER count:1 timeStampValidBits:64
+[I 00:00:01,710] [graphics] Selected Queue Family #0 for graphics
+[I 00:00:01,710] [graphics] Selected Queue Family #0 for presentation
+[I 00:00:01,710] [graphics] Selected Queue Family #2 for compute
+[I 00:00:01,710] [graphics] Selected Queue Family #1 for transfer
+[I 00:00:02,134] [graphics] Created Vulkan device!
+[I 00:00:03,721] [graphics] NGX DLSS flag NVSDK_NGX_Parameter_SuperSampling_Available is available
+[I 00:00:03,721] [graphics] NGX DLSS flag NVSDK_NGX_Parameter_SuperSampling_FeatureInitResult is succeeded
+[I 00:00:03,800] [graphics] Vulkan depth format VK_FORMAT_D16_UNORM has max extent of 32768x32768x1
+[I 00:00:03,800] [graphics] Found Matching depth stencil format VK_FORMAT_D16_UNORM
+[I 00:00:03,800] [graphics] Vulkan depth format VK_FORMAT_D16_UNORM has max extent of 32768x32768x1
+[I 00:00:03,800] [graphics] Found Matching depth stencil format VK_FORMAT_D16_UNORM
+[I 00:00:03,800] [graphics] Vulkan depth format VK_FORMAT_D24_UNORM_S8_UINT has max extent of 32768x32768x1
+[I 00:00:03,800] [graphics] Found Matching depth stencil format VK_FORMAT_D24_UNORM_S8_UINT
+[I 00:00:03,800] [graphics] Vulkan depth format VK_FORMAT_D24_UNORM_S8_UINT has max extent of 32768x32768x1
+[I 00:00:03,800] [graphics] Found Matching depth stencil format VK_FORMAT_D24_UNORM_S8_UINT
+[I 00:00:03,800] [graphics] Vulkan breadcrumbs are disabled.
+[I 00:00:03,801] [vulkan] Selected format R8G8B8A8_unorm (37) as default sdr unorm format!
+[I 00:00:03,801] [vulkan] Selected format A2B10G10R10_unorm_pack32 (64) as default hdr unorm format!
+[I 00:00:03,801] [graphics] Device supports BC texture compression!
+[I 00:00:03,950] [graphics] Vulkan surface doesn't support HDR.
+[I 00:00:03,951] [graphics] Supported vulkan device formats:
+[I 00:00:03,951] [graphics] swapchain backbuffer format is 'R8G8B8A8_unorm (37):Rec709 sRGB (0)'
+[I 00:00:03,953] [graphics] desiredImageCount for swap chain: 2 (min:2 max:8)
+[I 00:00:03,974] [graphics] Vulkan swap chain created size:3840x2160 desired present mode:VK_PRESENT_MODE_IMMEDIATE_KHR usage:{ TransferSource, TransferTarget, Render_ShaderResource, Render_ColorTarget, Render_ShaderStorage }
+[I 00:00:03,974] [graphics] Queried monitor luminance through dxgi of 270 nits
+[I 00:00:06,563] [graphics] Using MB(0x0000014e03670000:134,217,728) as graphics streaming upload buffer
+[I 00:00:06,563] [graphics] Created pipeline compilation task queue using group 'Shader' with 7 worker threads
+[I 00:00:06,755] [graphics] Found valid vulkan pipeline cache, size: 114,214,584
+[I 00:00:06,777] [graphics] Using existing vulkan pipeline cache path:<home>/AppData/Local/enshrouded/caches/vk_pipeline_cache.bin size:114,214,584
+[I 00:00:06,882] [render] async compute is disabled
+[I 00:00:06,913] [render] texture streaming memory changed to 2,048 Mib 
+[I 00:00:11,157] [render] upscaled size: (3840, 2160) render size:(3840, 2160)
+[I 00:00:11,157] [render] Creating bilateral grid with size (120, 68, 64)
+[I 00:00:38,535] [render] upscaled size: (1944, 1944) render size:(1944, 1944)
+[I 00:00:38,535] [render] Creating bilateral grid with size (61, 61, 64)
+[I 00:00:38,996] [graphics] Successfully created DLSS context
+[I 00:00:38,996] [render] upscaled size: (3840, 2160) render size:(3840, 2160)
+[I 00:00:38,996] [render] Creating bilateral grid with size (120, 68, 64)
+[I 00:00:38,996] [render] Created GI World Cache Probe Radiance Texture (size:(512, 512))
+[I 00:00:38,996] [render] Created GI Probe Distance Texture (size:(3072, 3072))
+[I 00:00:38,996] [render] Created GI Probe Radiance Texture (size:(3072, 3072))
+[I 00:00:38,996] [render] Created GI Probe Radiance Texture Atlas (size:(10752, 3072))
+[I 00:00:38,996] [render] Created GI Probe Ambient Radiance Texture Atlas (size:(512, 64, 16))
+[I 00:00:41,345] [graphics] Successfully created DLSS features

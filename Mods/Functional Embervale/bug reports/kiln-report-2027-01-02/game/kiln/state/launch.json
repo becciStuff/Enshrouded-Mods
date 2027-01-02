@@ -1,0 +1,16 @@
+{
+  "backend": "hosted",
+  "format": 1,
+  "freezeStamp": 1798832814136,
+  "frozen": true,
+  "kiln": "0.2.0-dev.33.47+20261231.9f6fa2b",
+  "launchId": "5134c0c6c25d53b6",
+  "nativePolicy": "always",
+  "notice": "",
+  "pid": 50788,
+  "planId": null,
+  "planSha256": null,
+  "reason": "no kiln.json setting: hosted, the default",
+  "reasonClass": "selected",
+  "reasonCode": 1
+}

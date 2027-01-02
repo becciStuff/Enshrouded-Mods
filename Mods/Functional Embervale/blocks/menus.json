@@ -10,10 +10,7 @@
           "name": "Cabinets",
           "iconFromTab": 0,
           "sets": [
-            {
-              "key": "main",
-              "recipes": []
-            },
+            { "key": "main", "recipes": [] },
             {
               "key": "functional-storage",
               "recipes": [
@@ -37,7 +34,6 @@
               "heading": "Magical",
               "recipes": [
                 "crude-wooden-cabinet-magical",
-                "carved-cabinet-magical",
                 "large-carved-cabinet-magical",
                 "small-polished-cabinet-magical",
                 "large-polished-cabinet-magical",
@@ -57,10 +53,7 @@
           "name": "Cupboards",
           "iconFromTab": 0,
           "sets": [
-            {
-              "key": "main",
-              "recipes": []
-            },
+            { "key": "main", "recipes": [] },
             {
               "key": "functional-storage",
               "recipes": [
@@ -100,10 +93,7 @@
           "name": "Sideboards",
           "iconFromTab": 0,
           "sets": [
-            {
-              "key": "main",
-              "recipes": []
-            },
+            { "key": "main", "recipes": [] },
             {
               "key": "functional-storage",
               "recipes": [
@@ -133,10 +123,7 @@
           "name": "Shelves",
           "iconFromTab": 0,
           "sets": [
-            {
-              "key": "main",
-              "recipes": []
-            },
+            { "key": "main", "recipes": [] },
             {
               "key": "functional-storage",
               "recipes": [
@@ -180,23 +167,16 @@
           "name": "Closets",
           "iconFromTab": 0,
           "sets": [
-            {
-              "key": "main",
-              "recipes": []
-            },
+            { "key": "main", "recipes": [] },
             {
               "key": "functional-storage",
-              "recipes": [
-                "crude-wooden-closet"
-              ],
+              "recipes": ["crude-wooden-closet"],
               "heading": "Functional"
             },
             {
               "key": "magical-storage",
               "heading": "Magical",
-              "recipes": [
-                "crude-wooden-closet-magical"
-              ]
+              "recipes": ["crude-wooden-closet-magical"]
             }
           ]
         }

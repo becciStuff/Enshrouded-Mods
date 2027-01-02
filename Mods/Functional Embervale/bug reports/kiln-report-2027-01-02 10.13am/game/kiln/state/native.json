@@ -1,0 +1,56 @@
+{
+  "format": 1,
+  "hooks": true,
+  "kiln": "0.2.0-dev.33.47",
+  "mods": [
+    {
+      "chainProxy": null,
+      "dlls": [
+        {
+          "error": 0,
+          "file": "MoveFullChests.dll",
+          "ms": 144.01959991455078,
+          "status": "loaded"
+        }
+      ],
+      "folder": "<home>\\AppData\\Local\\Kiln\\library\\native\\move-full-chests\\1.0.2+5f64c79d",
+      "id": "move-full-chests",
+      "init": null,
+      "loadIndex": 1,
+      "name": "Move Full Chests",
+      "notes": [],
+      "phase": "boot",
+      "reason": null,
+      "source": "profile",
+      "state": "loaded",
+      "version": "1.0.2"
+    },
+    {
+      "chainProxy": null,
+      "dlls": [
+        {
+          "error": 0,
+          "file": "native/cross-base-storage.dll",
+          "ms": 185.66079998016355,
+          "status": "loaded"
+        }
+      ],
+      "folder": "<home>\\AppData\\Local\\Kiln\\library\\native\\cross-base-storage\\1.1.1+ad33aa1d",
+      "id": "cross-base-storage",
+      "init": null,
+      "loadIndex": 0,
+      "name": "Cross-Base Storage",
+      "notes": [],
+      "phase": "early",
+      "reason": null,
+      "source": "profile",
+      "state": "loaded",
+      "version": "1.1.1"
+    }
+  ],
+  "phase": "boot",
+  "pid": 40212,
+  "policy": "always",
+  "side": "client",
+  "written": "2027-01-01T21:06:42Z"
+}

@@ -1,0 +1,40 @@
+{
+  "dlss": {
+    "active": false,
+    "aside": [],
+    "hooked": false,
+    "restart": false
+  },
+  "files": {
+    "amd": {
+      "state": "missing",
+      "version": "2.4.0"
+    },
+    "intel": {
+      "state": "missing",
+      "version": "3.0.2"
+    }
+  },
+  "format": 1,
+  "frameCap": {
+    "active": false,
+    "aside": [],
+    "fps": 0
+  },
+  "kiln": "0.2.0-dev.33.47",
+  "pid": 50788,
+  "upscaler": {
+    "amdPinned": false,
+    "amdUpscaler": "auto",
+    "aside": [],
+    "chosen": "game",
+    "deviceOk": false,
+    "fellBack": false,
+    "filesOk": false,
+    "fsrSeen": false,
+    "hooked": false,
+    "reason": null,
+    "running": "off"
+  },
+  "written": "2027-01-01T19:47:09Z"
+}

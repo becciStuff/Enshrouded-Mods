@@ -1,0 +1,39 @@
+{
+  "carriedSaveSensitive": [],
+  "format": 1,
+  "incomplete": false,
+  "kilnSfi": "0.1.0",
+  "launch": {
+    "backend": {
+      "reasonCode": "hosted-default",
+      "selected": "hosted",
+      "source": "kiln.launch",
+      "text": "no kiln.json setting: hosted, the default"
+    },
+    "frozenAtMs": 1798832814136,
+    "launchId": "5134c0c6c25d53b6",
+    "pid": 50788,
+    "planHash": null,
+    "processStartMs": 1798832813973,
+    "profile": {
+      "generation": 118,
+      "id": "testing-profile"
+    },
+    "side": "client"
+  },
+  "packages": [],
+  "phase": "aside",
+  "previousStart": {
+    "disposition": "clean",
+    "launchId": "e1126441bb6e07de",
+    "pid": 48220
+  },
+  "reason": {
+    "code": "hosted-default",
+    "text": "backend hosted: kiln-shroudforge has this start (no kiln.json setting: hosted, the default)"
+  },
+  "startedMs": 1798832817161,
+  "updatedMs": 1798832817161,
+  "warningRevision": 0,
+  "writer": "kiln-sfi"
+}

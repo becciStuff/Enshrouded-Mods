@@ -1,0 +1,16 @@
+{
+  "cycles": 0,
+  "format": 1,
+  "mods": [],
+  "plugin": "kiln-shroudtopia",
+  "reason": "no Shroudtopia mods (profile 'testing-profile': 0 listed, plus the engine's folder (drop-ins for shroudtopia are on))",
+  "refused": [],
+  "settings": "",
+  "shroudtopia": "0.1.1",
+  "side": "client",
+  "status": "idle",
+  "steppedAside": false,
+  "steppedAsideReason": "",
+  "updatedUnixMs": 1798837602660,
+  "version": "1.0.0"
+}

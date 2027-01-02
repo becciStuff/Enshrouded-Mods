@@ -1,0 +1,14 @@
+{
+  "format": 1,
+  "mods": [],
+  "modsDir": "G:\\SteamLibrary\\steamapps\\common\\Enshrouded\\shrouded_engine_tweaks\\mods",
+  "pid": 40212,
+  "plugin": "kiln-set",
+  "reason": "",
+  "side": "client",
+  "status": "running",
+  "steppedAside": false,
+  "steppedAsideReason": "",
+  "updatedUnixMs": 1798837610981,
+  "version": "0.2.0"
+}

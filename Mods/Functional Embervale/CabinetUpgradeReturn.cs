@@ -7,74 +7,220 @@ namespace FunctionalEmbervale;
 
 public sealed partial class FunctionalEmbervaleMod
 {
-    // POC only: ordinary carved cabinet, 24 -> 32. No inventory edits.
-    private async Task CorrectCabinetUpgradeReturn(ContainerActionEvent action)
+    // Source furniture, destination furniture, shared preview item.
+    private static readonly (string Source, string Target, string Token)[]
+        SharedCabinetUpgradeRoutes =
     {
-        if (action.Action != ContainerActionKind.Upgrade || action.Canceled ||
-            !FurnitureConfigured || !Capabilities.Is("kiln.build") ||
+        // Normal storage expansion.
+        ("carved-cabinet",
+         "carved-cabinet-32",
+         "expansion-token-32"),
+
+        ("carved-cabinet-32",
+         "carved-cabinet-40",
+         "expansion-token-40"),
+
+        ("carved-cabinet-40",
+         "carved-cabinet-56",
+         "expansion-token-56"),
+
+        // Magical enchantment.
+        ("carved-cabinet",
+         "carved-cabinet-magical",
+         "enchantment-token-24"),
+
+        ("carved-cabinet-32",
+         "carved-cabinet-32-magical",
+         "enchantment-token-32"),
+
+        ("carved-cabinet-40",
+         "carved-cabinet-40-magical",
+         "enchantment-token-40"),
+
+        ("carved-cabinet-56",
+         "carved-cabinet-56-magical",
+         "enchantment-token-56"),
+
+        // Magical storage expansion.
+        ("carved-cabinet-magical",
+         "carved-cabinet-32-magical",
+         "magical-expansion-token-32"),
+
+        ("carved-cabinet-32-magical",
+         "carved-cabinet-40-magical",
+         "magical-expansion-token-40"),
+
+        ("carved-cabinet-40-magical",
+         "carved-cabinet-56-magical",
+         "magical-expansion-token-56")
+    };
+
+    private async Task CorrectCabinetUpgradeReturn(
+        ContainerActionEvent action)
+    {
+        if (action.Action != ContainerActionKind.Upgrade ||
+            action.Canceled ||
+            !FurnitureConfigured ||
+            !Capabilities.Is("kiln.build") ||
             !Capabilities.Is("world.tracked_writes"))
             return;
 
         try
         {
-            var source = Content.Templates.Get(ModId + ".carved-cabinet.prop");
-            var target = Content.Templates.Get(ModId + ".carved-cabinet-32.prop");
-            var item = Content.Items.Get(ModId + ".carved-cabinet-32");
-            var placeholder = Content.Items.Get(ModId + ".expansion-token-32");
-            if (source == null || target == null || item == null || placeholder == null)
-                return;
-
             var original = Build.Prop(action.Container);
-            if (original == null || original.Template != source.Guid)
+
+            if (original == null)
                 return;
 
+            // Identify the possible upgrade routes for this furniture.
+            var routes = SharedCabinetUpgradeRoutes
+                .Select(route => new
+                {
+                    Route = route,
+                    Source = Content.Templates.Get(
+                        ModId + "." + route.Source + ".prop")
+                })
+                .Where(route =>
+                    route.Source != null &&
+                    route.Source.Guid == original.Template)
+                .Select(route => new
+                {
+                    route.Route,
+                    Target = Content.Templates.Get(
+                        ModId + "." + route.Route.Target + ".prop"),
+                    Item = Content.Items.Get(
+                        ModId + "." + route.Route.Target),
+                    Placeholder = Content.Items.Get(
+                        ModId + "." + route.Route.Token)
+                })
+                .ToArray();
+
+            if (routes.Length == 0)
+                return;
+
+            if (routes.Any(route =>
+                route.Target == null ||
+                route.Item == null ||
+                route.Placeholder == null))
+            {
+                Log.Warn(
+                    "Cabinet upgrade: unresolved upgrade route.");
+                return;
+            }
+
+            var sourceGuid = original.Template;
             var p = original.Position;
+
             const double tolerance = 0.01;
-            var min = new WorldPosition(p.X - tolerance, p.Y - tolerance, p.Z - tolerance);
-            var max = new WorldPosition(p.X + tolerance, p.Y + tolerance, p.Z + tolerance);
 
-            // Refuse ambiguous locations, including a pre-existing destination.
-            if (Build.Props(min, max).Any(x => x.Template == target.Guid))
+            var min = new WorldPosition(
+                p.X - tolerance,
+                p.Y - tolerance,
+                p.Z - tolerance);
+
+            var max = new WorldPosition(
+                p.X + tolerance,
+                p.Y + tolerance,
+                p.Z + tolerance);
+
+            // Refuse locations containing a pre-existing destination.
+            if (Build.Props(min, max).Any(prop =>
+                routes.Any(route =>
+                    prop.Template == route.Target!.Guid)))
+            {
+                Log.Warn(
+                    "Cabinet upgrade: pre-existing destination.");
                 return;
+            }
 
-            Log.Info("Cabinet return POC: observed upgrade request.");
+            Log.Info("Cabinet upgrade: observed upgrade request.");
+
             for (int step = 0; step < 30; step++)
             {
                 await Context.Scheduler.NextTick();
+
                 if (!World.Status.WorldLive)
                     return;
 
+                // Find replacements matching any valid destination.
                 var matches = Build.Props(min, max)
-                    .Where(x => x.Template == target.Guid).ToArray();
+                    .Where(prop => routes.Any(route =>
+                        prop.Template == route.Target!.Guid))
+                    .ToArray();
+
                 if (matches.Length > 1)
                 {
-                    Log.Warn("Cabinet return POC: ambiguous replacement; no write.");
+                    Log.Warn(
+                        "Cabinet upgrade: ambiguous replacement; no write.");
                     return;
                 }
+
                 if (matches.Length == 0)
                     continue;
 
                 var replacement = matches[0];
-                if (replacement.ItemId != placeholder.Id)
+
+                var matchingRoutes = routes
+                    .Where(route =>
+                        route.Target!.Guid == replacement.Template)
+                    .ToArray();
+
+                if (matchingRoutes.Length != 1)
                 {
-                    Log.Warn($"Cabinet return POC: unexpected item {replacement.ItemId}; expected {placeholder.Id}.");
+                    Log.Warn(
+                        "Cabinet upgrade: ambiguous route; no write.");
                     return;
                 }
-                if (Build.Prop(original.Entity)?.Template == source.Guid)
+
+                var selected = matchingRoutes[0];
+
+                // Confirm that the replacement came from the
+                // expected shared recipe.
+                if (replacement.ItemId != selected.Placeholder!.Id)
+                {
+                    Log.Warn(
+                        $"Cabinet upgrade: unexpected item " +
+                        $"{replacement.ItemId}; expected " +
+                        $"{selected.Placeholder.Id}.");
+                    return;
+                }
+
+                // Wait until the original furniture has disappeared.
+                if (Build.Prop(original.Entity)?.Template == sourceGuid)
                     continue;
 
-                var result = await World.WriteAt(replacement.Entity, "UsedItem", 0, item.Id);
-                if (result.Ok && Build.Prop(replacement.Entity)?.ItemId == item.Id)
-                    Log.Info("Cabinet return POC: UsedItem corrected and verified.");
+                // Correct the item returned when furniture is picked up.
+                var result = await World.WriteAt(
+                    replacement.Entity,
+                    "UsedItem",
+                    0,
+                    selected.Item!.Id);
+
+                if (result.Ok &&
+                    Build.Prop(replacement.Entity)?.ItemId ==
+                    selected.Item.Id)
+                {
+                    Log.Info(
+                        $"Cabinet upgrade: {selected.Route.Source} -> " +
+                        $"{selected.Route.Target}; " +
+                        "UsedItem corrected and verified.");
+                }
                 else
-                    Log.Warn($"Cabinet return POC: correction not verified: {result.Reason}");
+                {
+                    Log.Warn(
+                        $"Cabinet upgrade: correction not verified: " +
+                        $"{result.Reason}");
+                }
+
                 return;
             }
-            Log.Info("Cabinet return POC: no matching replacement appeared.");
+
+            Log.Info(
+                "Cabinet upgrade: no matching replacement appeared.");
         }
         catch (Exception ex)
         {
-            Log.Warn($"Cabinet return POC: {ex.Message}");
+            Log.Warn($"Cabinet upgrade: {ex.Message}");
         }
     }
 }

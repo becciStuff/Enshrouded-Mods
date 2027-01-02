@@ -1,0 +1,1511 @@
+{
+  "format": 1,
+  "history": [
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.47",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T19:47:43Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.47",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T12:53:05Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.47",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T12:48:28Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.47",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T09:52:31Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T09:26:38Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T09:01:10Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T07:12:51Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T06:59:33Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T04:24:45Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T02:53:28Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T02:40:15Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T02:27:42Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T01:54:06Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T01:49:55Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T01:13:51Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T01:06:44Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T00:53:52Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T00:43:09Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2027-01-01T00:29:51Z"
+    },
+    {
+      "format": 1,
+      "hosted": true,
+      "missing": [],
+      "modpack": null,
+      "outcome": "welcome",
+      "reason": null,
+      "required": [
+        {
+          "hash": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+          "id": "<steam-name>-signs",
+          "kind": "kiln",
+          "version": "0.1.9"
+        },
+        {
+          "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+          "id": "chest-storage-sizes",
+          "kind": "kiln",
+          "version": "1.0.1"
+        },
+        {
+          "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+          "id": "eternal-arcana-arrows",
+          "kind": "kiln",
+          "version": "1.2.0"
+        },
+        {
+          "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+          "id": "magic-stations",
+          "kind": "kiln",
+          "version": "0.10.1"
+        },
+        {
+          "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+          "id": "material-replacer",
+          "kind": "kiln",
+          "version": "0.5.0"
+        },
+        {
+          "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+          "id": "more-spells",
+          "kind": "kiln",
+          "version": "0.3.7"
+        },
+        {
+          "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+          "id": "prop-organizer",
+          "kind": "kiln",
+          "version": "0.4.2"
+        },
+        {
+          "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+          "id": "reward-overhaul",
+          "kind": "kiln",
+          "version": "0.38.3"
+        },
+        {
+          "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+          "id": "streamlined-logistics",
+          "kind": "kiln",
+          "version": "1.8.0"
+        }
+      ],
+      "server": {
+        "address": null,
+        "id": "srv-1857e5d1a2dd",
+        "kiln": "0.2.0-dev.33.45",
+        "name": null
+      },
+      "switchedOff": [],
+      "truncated": false,
+      "written": "2026-12-31T23:59:05Z"
+    }
+  ],
+  "hosted": true,
+  "missing": [],
+  "modpack": null,
+  "outcome": "welcome",
+  "reason": null,
+  "required": [
+    {
+      "hash": "kdh1:8150aea502f0c5d2165a02b687aa15572fe7941f1496b553b782492daf4cb5cb",
+      "id": "chest-storage-sizes",
+      "kind": "kiln",
+      "version": "1.0.1"
+    },
+    {
+      "hash": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+      "id": "eternal-arcana-arrows",
+      "kind": "kiln",
+      "version": "1.2.0"
+    },
+    {
+      "hash": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+      "id": "magic-stations",
+      "kind": "kiln",
+      "version": "0.10.1"
+    },
+    {
+      "hash": "kdh1:031d8915435936c6431ca1a04d1a246b388545faea43077f76fa27e134e0f01c",
+      "id": "material-replacer",
+      "kind": "kiln",
+      "version": "0.5.0"
+    },
+    {
+      "hash": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+      "id": "more-spells",
+      "kind": "kiln",
+      "version": "0.3.7"
+    },
+    {
+      "hash": "kdh1:cf5d3486d623f7dfd30e42b2daaa2191dec8cef2b5c3bafab71f6a9fa068997a",
+      "id": "prop-organizer",
+      "kind": "kiln",
+      "version": "0.4.2"
+    },
+    {
+      "hash": "kdh1:67218eb97a17108eaa1227730533a6af8a08547f879fd2fd42d233588966a04c",
+      "id": "reward-overhaul",
+      "kind": "kiln",
+      "version": "0.38.3"
+    },
+    {
+      "hash": "kdh1:d2c7541fac637756261a67a582a68eaade591d066cdc0e9561207209cab38009",
+      "id": "streamlined-logistics",
+      "kind": "kiln",
+      "version": "1.8.0"
+    }
+  ],
+  "server": {
+    "address": null,
+    "id": "srv-1857e5d1a2dd",
+    "kiln": "0.2.0-dev.33.47",
+    "name": null
+  },
+  "switchedOff": [],
+  "truncated": false,
+  "written": "2027-01-01T21:10:06Z"
+}

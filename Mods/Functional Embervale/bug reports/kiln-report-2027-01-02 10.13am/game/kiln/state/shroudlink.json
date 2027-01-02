@@ -1,0 +1,17 @@
+{
+  "claimedElsewhere": false,
+  "corePath": "",
+  "eml": [],
+  "features": [],
+  "featuresOff": {},
+  "format": 1,
+  "mods": [],
+  "plan": "profile 'testing-profile': 0 listed, plus shroudlink_mods/ (drop-ins for shroudlink are on)",
+  "plugin": "kiln-shroudlink",
+  "side": "client",
+  "started": false,
+  "steppedAside": false,
+  "steppedAsideReason": "",
+  "updatedUnixMs": 1798837602644,
+  "version": "0.9.0+kiln.1"
+}

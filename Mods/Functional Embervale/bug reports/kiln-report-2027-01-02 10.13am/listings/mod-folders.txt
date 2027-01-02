@@ -1,0 +1,159 @@
+Each engine's mods folder, two levels deep: type, size, modified, name. No file contents.
+[kiln/mods]
+f     1325049  2027-01-01 20:58:14Z  kiln/mods/<steam-name>-functional-embervale.kiln
+[kiln/plugins]
+d           -  2027-01-01 09:50:26Z  kiln/plugins/emf-lua/
+f        1073  2026-12-20 08:34:09Z  kiln/plugins/emf-lua/EMF-LICENSE.txt
+f        1265  2026-12-20 08:34:09Z  kiln/plugins/emf-lua/Lua-LICENSE.txt
+f         253  2026-12-20 08:34:09Z  kiln/plugins/emf-lua/SOURCE.txt
+f     2133152  2027-01-01 09:50:23Z  kiln/plugins/emf-lua/lua.dll
+f         248  2026-12-20 08:34:09Z  kiln/plugins/emf-lua/mod.json
+d           -  2027-01-01 09:50:27Z  kiln/plugins/enshwick/
+f        1072  2026-12-20 08:34:09Z  kiln/plugins/enshwick/LICENSE.txt
+f    21696672  2027-01-01 09:50:23Z  kiln/plugins/enshwick/enshwick.dll
+f          48  2026-12-27 07:05:55Z  kiln/plugins/enshwick/enshwick.tag
+f     1130144  2027-01-01 09:50:23Z  kiln/plugins/kiln-dllmod.dll
+f      712352  2027-01-01 09:50:23Z  kiln/plugins/kiln-ember.dll
+f     4435616  2027-01-01 09:50:23Z  kiln/plugins/kiln-emf.dll
+f       35148  2026-12-20 08:34:09Z  kiln/plugins/kiln-eml.LICENSE.txt
+f        4471  2026-12-28 19:46:28Z  kiln/plugins/kiln-eml.NOTICE.txt
+f    25668256  2027-01-01 09:50:23Z  kiln/plugins/kiln-eml.dll
+f     1116832  2027-01-01 09:50:23Z  kiln/plugins/kiln-enshwick.dll
+f      930976  2027-01-01 09:50:23Z  kiln/plugins/kiln-flame.dll
+f     1141408  2027-01-01 09:50:23Z  kiln/plugins/kiln-greeneye.dll
+f     2663072  2027-01-01 09:50:23Z  kiln/plugins/kiln-set.dll
+f    16730272  2027-01-01 09:50:23Z  kiln/plugins/kiln-sfi.dll
+f     1381536  2027-01-01 09:50:23Z  kiln/plugins/kiln-shroudforge.dll
+f     1446048  2027-01-01 09:50:23Z  kiln/plugins/kiln-shroudlink.dll
+f     1821344  2027-01-01 09:50:23Z  kiln/plugins/kiln-shroudtopia.dll
+d           -  2027-01-01 09:50:27Z  kiln/plugins/shroudforge/
+d           -  2026-12-20 08:34:12Z  kiln/plugins/shroudforge/LICENSES/
+f         676  2026-12-20 08:34:09Z  kiln/plugins/shroudforge/NOTICE.txt
+f         641  2026-12-27 07:05:55Z  kiln/plugins/shroudforge/SOURCE.txt
+f     3377824  2027-01-01 09:50:23Z  kiln/plugins/shroudforge/kfc-runtime.dll
+f      649376  2027-01-01 09:50:23Z  kiln/plugins/shroudforge/kiln-prepass.exe
+d           -  2026-12-20 08:34:13Z  kiln/plugins/shroudforge/profiles/
+f    28479648  2027-01-01 09:50:23Z  kiln/plugins/shroudforge/shroudforge-runtime.dll
+f          57  2026-12-27 07:05:55Z  kiln/plugins/shroudforge/version.json
+[mods]
+d           -  2026-12-27 07:00:03Z  mods/- Downloads/
+f      151244  2026-12-20 22:07:48Z  mods/- Downloads/Auto Doors 407 1.6.1 2026-12-19T09-47Z FAw1Xj59a.zip
+f       13150  2026-12-22 01:57:40Z  mods/- Downloads/BuriedTreasures 1.0.0 552 1 2026-12-20T17-58Z U89dZfAU6.zip
+f      836821  2026-12-22 17:54:11Z  mods/- Downloads/Cartographer Table 403 1 2026-11-23T15-05Z k6UJqGRvg.rar
+f       93492  2026-12-20 21:37:14Z  mods/- Downloads/Chest Storage Sizes 1.0.1 474 1.0.1 2026-12-06T14-49Z 6q8mOsMGk.zip
+f       74061  2026-12-27 06:53:08Z  mods/- Downloads/Collectible Bonus 0.3.3 434 0.3.3 2026-12-25T10-40Z ensv4AMXx.zip
+f       38849  2026-12-22 16:58:39Z  mods/- Downloads/Coordinates and Auto Markers 1.2.1 459 1.2.1 2026-12-21T14-11Z MdXNSV1MF.zip
+f       95932  2026-12-22 16:55:30Z  mods/- Downloads/CraftingAtlas Kiln V1.0.7 471 1.0.7 2026-12-16T15-37Z cfPV5DjPB.zip
+f      153477  2026-12-22 18:38:39Z  mods/- Downloads/Cross-Base Storage 245 1.1.1 2026-12-01T17-04Z u9NXQPwJN.zip
+f    14192702  2026-12-22 19:08:23Z  mods/- Downloads/Embervale Minimap 1.3.3 Client 473 1.3.3 2026-12-22T18-35Z 5HptWLgAm.zip
+f     4013592  2026-12-27 07:00:00Z  mods/- Downloads/Embervale Provisions 1.0.0 575 1.0.0 2026-12-26T05-54Z Jmd9c7vC1.zip
+f     1142121  2026-12-22 20:17:53Z  mods/- Downloads/Eternal Arcana Arrows 1.2.0 452 1.2.0 2026-12-22T19-25Z FAw1XjQUy.zip
+f     2100834  2026-12-22 16:48:32Z  mods/- Downloads/Flamelink 1.1.2 502 1.1.2 2026-12-08T21-43Z LRF4M9sEq.zip
+f      157012  2026-12-20 22:05:49Z  mods/- Downloads/Grimoire 415 1.6.0 2026-12-12T13-25Z Gsf7bwQhn.zip
+f   518239066  2026-12-24 02:59:20Z  mods/- Downloads/HD Map and Mini Map 1.3.1 (day and night) 515 1.3.1 2026-12-23T10-03Z lYm8Gv2P2.zip
+f   518239533  2026-12-24 21:54:43Z  mods/- Downloads/HD Map and Mini Map 1.3.2 (day and night) 515 1.3.2 2026-12-24T18-26Z xuIA9ScDK.zip
+f   402228995  2026-12-22 20:19:03Z  mods/- Downloads/HD Map and Minimap 1.2.0 (stand-alone or add-on) 515 1.2.0 2026-12-18T16-55Z k6UJqGRLf.zip
+f   171624320  2026-12-23 23:22:31Z  mods/- Downloads/Kiln Launcher (Windows) 301 0.2.0-dev.33.28 2026-12-23T14-03Z zwDHKij2f.zip
+f     2562380  2026-12-27 06:55:29Z  mods/- Downloads/Kiln Shaper 1.15.0 484 1.15.0 2026-12-26T19-55Z AXKrTkVgO.zip
+f      156067  2026-12-27 06:56:09Z  mods/- Downloads/Kindred Flame 489 0.4.2 2026-12-24T16-29Z b1HDrgTqJ.zip
+f    30536259  2026-12-27 06:58:42Z  mods/- Downloads/Magic Stations 0.10.1 574 0.10.1 2026-12-25T09-07Z 2FzbAN9jb.zip
+f      162736  2026-12-22 16:50:44Z  mods/- Downloads/Material Replacer 495 0.5.0 2026-12-16T16-46Z u9NXQPwNL.zip
+f    23775741  2026-12-22 17:39:53Z  mods/- Downloads/More Spells 522 0.3.0 2026-12-21T08-18Z PBl6poEPV.zip
+f    40519388  2026-12-24 02:57:21Z  mods/- Downloads/More Spells 522 0.3.4 2026-12-23T18-13Z n4bzIXdWo.zip
+f    40544856  2026-12-24 06:18:20Z  mods/- Downloads/More Spells 522 0.3.5 2026-12-24T05-18Z ax4FudmrZ.zip
+f    40546059  2026-12-24 08:31:44Z  mods/- Downloads/More Spells 522 0.3.6 2026-12-24T08-25Z 8ZQS75b6F.zip
+f    40547348  2026-12-24 20:03:22Z  mods/- Downloads/More Spells 522 0.3.7 2026-12-24T17-03Z EUuM8cGws.zip
+f      125793  2026-12-20 20:33:47Z  mods/- Downloads/Move Full Chests Kiln 1.0.2 453 1.0.2 2026-12-17T19-47Z NjigklhiS.zip
+f     1478076  2026-12-22 16:42:59Z  mods/- Downloads/Prop Organizer 523 0.4.2 2026-12-21T13-19Z k6UJqGRkv.zip
+f        4897  2026-12-22 17:49:11Z  mods/- Downloads/Quick Stack Station Range 189 1.1.1 2026-12-09T17-54Z n4bzIX7eJ.zip
+f     1551768  2026-12-21 02:30:57Z  mods/- Downloads/Radiance 1.3.2 384 1.3.2 2026-12-18T15-25Z 4I1wNTC7X.zip
+f      327161  2026-12-22 17:35:16Z  mods/- Downloads/Reward Overhaul 0.38.2 467 0.38.2 2026-12-22T11-41Z HWeoaR3Xm.zip
+f      334786  2026-12-24 02:25:07Z  mods/- Downloads/Reward Overhaul 0.38.3 467 0.38.3 2026-12-23T23-39Z YGcZszFBT.zip
+f       73277  2026-12-22 16:47:12Z  mods/- Downloads/Station Auto Deposit 1.0.1 493 1.0.1 2026-12-07T16-51Z Gsf7bwQuX.zip
+f      385788  2026-12-22 17:54:00Z  mods/- Downloads/Streamlined Logistics 402 1.8.0 2026-12-19T09-47Z 5HptWL6KI.zip
+f   132383149  2026-12-22 20:18:51Z  mods/- Downloads/The Worst Map Mod - Universal 1.4.4 220 1.4.4 2026-12-18T15-29Z NjigklhDI.zip
+f   133214079  2026-12-24 02:59:06Z  mods/- Downloads/The Worst Map Mod - Universal 1.4.6 220 1.4.6 2026-12-23T09-57Z 6q8mOsnVZ.zip
+f   133214785  2026-12-24 21:55:26Z  mods/- Downloads/The Worst Map Mod - Universal 1.4.7 220 1.4.7 2026-12-24T18-26Z 9QjTVB5Lq.zip
+f    31294782  2026-12-22 01:46:00Z  mods/- Downloads/Town Portals - Universal 2.0.14 255 2.0.14 2026-12-18T15-27Z toOG24mJW.zip
+f      146236  2026-12-06 03:31:34Z  mods/- Downloads/kiln-kindred-flame-0.4.0.kiln
+f   170419552  2025-12-31 11:00:00Z  mods/- Downloads/kiln-launcher_0.2.0-dev.33.20_x64-setup.exe
+f   171383960  2025-12-31 11:00:00Z  mods/- Downloads/kiln-launcher_0.2.0-dev.33.21_x64-setup.exe
+f   171776280  2025-12-31 11:00:00Z  mods/- Downloads/kiln-launcher_0.2.0-dev.33.26_x64-setup.exe
+f   172225312  2026-12-23 23:25:55Z  mods/- Downloads/kiln-launcher_0.2.0-dev.33.28_x64-setup.exe
+f   173449720  2026-12-24 21:23:20Z  mods/- Downloads/kiln-launcher_0.2.0-dev.33.30_x64-setup.exe
+d           -  2026-12-23 23:27:41Z  mods/- Downloads/quick-stack-range/
+f       35126  2026-12-22 20:25:07Z  mods/- Downloads/shared-markers-0.1.0-source.zip
+f       45591  2026-12-22 20:25:40Z  mods/- Downloads/shared-markers-0.1.0.kiln
+f       47159  2026-12-22 20:50:27Z  mods/- Downloads/shared-markers-0.1.1.kiln
+f      103043  2026-12-23 23:09:36Z  mods/- Downloads/shared-markers-0.3.0.kiln
+f      108645  2026-12-24 01:09:55Z  mods/- Downloads/shared-markers-0.3.1.kiln
+f      109690  2026-12-24 02:04:21Z  mods/- Downloads/shared-markers-0.3.2.kiln
+d           -  2027-01-01 12:31:26Z  mods/quick-stack-range/
+f         169  2027-01-01 12:31:26Z  mods/quick-stack-range/.kiln-library.json
+f        2039  2026-12-22 17:49:25Z  mods/quick-stack-range/README.md
+f         378  2026-12-24 23:28:18Z  mods/quick-stack-range/config.ini
+f         221  2026-12-22 19:43:46Z  mods/quick-stack-range/extended.mod.json
+f         269  2026-12-22 17:49:25Z  mods/quick-stack-range/mod.json
+d           -  2027-01-01 12:31:26Z  mods/quick-stack-range/src/
+[greeneye]
+d           -  2026-12-24 21:57:21Z  greeneye/hd-map/
+f         163  2026-12-24 21:57:21Z  greeneye/hd-map/.kiln-library.json
+f         366  2027-01-01 21:06:42Z  greeneye/hd-map/HDMap.status
+f     4096512  2026-12-24 21:57:16Z  greeneye/hd-map/hd-map.dll
+f       11880  2027-01-01 21:06:42Z  greeneye/hd-map/hd_map.log
+f   419464480  2026-12-24 21:57:16Z  greeneye/hd-map/hdworld.pak
+f    93683714  2026-12-24 21:57:16Z  greeneye/hd-map/hdworld_night.pak
+f     1100524  2026-12-24 21:57:16Z  greeneye/hd-map/hdzones.bin
+f       90785  2026-12-24 21:57:16Z  greeneye/hd-map/launcher-icon.png
+f      103618  2026-12-24 21:57:16Z  greeneye/hd-map/mod-icon.png
+f         427  2026-12-24 21:57:16Z  greeneye/hd-map/mod.json
+d           -  2026-12-21 02:34:17Z  greeneye/radiance/
+f         165  2026-12-21 02:31:33Z  greeneye/radiance/.kiln-library.json
+f       90785  2026-12-21 02:31:33Z  greeneye/radiance/launcher-icon.png
+f       81469  2026-12-21 02:31:33Z  greeneye/radiance/mod-icon.png
+f         364  2026-12-21 02:31:33Z  greeneye/radiance/mod.json
+f      406528  2026-12-21 02:31:33Z  greeneye/radiance/radiance.dll
+f        3005  2027-01-01 10:09:59Z  greeneye/radiance/radiance.ini
+d           -  2026-12-29 05:29:35Z  greeneye/town-portal/
+f         169  2026-12-22 02:44:54Z  greeneye/town-portal/.kiln-library.json
+d           -  2026-12-22 02:44:53Z  greeneye/town-portal/biomes/
+d           -  2026-12-22 02:44:53Z  greeneye/town-portal/easter/
+f     6499572  2026-12-22 02:51:13Z  greeneye/town-portal/home-<steamid>-118597c4be4d3184.tps
+f     6546176  2026-12-29 05:29:35Z  greeneye/town-portal/home-<steamid>-acc620d3003e5b34.tps
+f     5872338  2026-12-25 07:25:39Z  greeneye/town-portal/home-<steamid>-bf04a34e9eabe0f1.tps
+f     7509162  2026-12-26 05:29:37Z  greeneye/town-portal/home-<steamid>-d3a5a29e88962f9b.tps
+f       90785  2026-12-22 02:44:52Z  greeneye/town-portal/launcher-icon.png
+d           -  2026-12-22 02:44:53Z  greeneye/town-portal/map/
+f         362  2026-12-22 02:44:52Z  greeneye/town-portal/mod.json
+f     3072044  2026-12-22 02:44:52Z  greeneye/town-portal/portal-ambient.wav
+f           0  2026-12-22 02:44:52Z  greeneye/town-portal/share-snapshots.enabled
+f     1950720  2026-12-22 02:44:52Z  greeneye/town-portal/town-portal.dll
+f        3440  2026-12-25 03:10:46Z  greeneye/town-portal/town-portal.ini
+f          12  2026-12-22 02:53:05Z  greeneye/town-portal/untested-build.txt
+d           -  2026-12-22 02:44:53Z  greeneye/town-portal/voice/
+d           -  2026-12-30 02:35:58Z  greeneye/unlock-map-markers/
+f         175  2026-12-24 21:56:36Z  greeneye/unlock-map-markers/.kiln-library.json
+f         426  2027-01-01 21:06:42Z  greeneye/unlock-map-markers/UnlockMapMarkers.status
+f         757  2026-12-30 02:42:18Z  greeneye/unlock-map-markers/defeated_bosses.ini
+d           -  2026-12-24 21:56:33Z  greeneye/unlock-map-markers/desk/
+d           -  2026-12-24 21:56:33Z  greeneye/unlock-map-markers/detail/
+f       18461  2026-12-29 07:00:06Z  greeneye/unlock-map-markers/filter_history.txt
+f     1814080  2026-12-24 21:56:23Z  greeneye/unlock-map-markers/ground.bin
+f      128008  2026-12-30 02:44:58Z  greeneye/unlock-map-markers/hall_steps_World_EB53BCA086BF.bin
+f    11276304  2026-12-24 21:56:23Z  greeneye/unlock-map-markers/halls.bin
+d           -  2026-12-24 21:56:33Z  greeneye/unlock-map-markers/hd/
+f     3072204  2026-12-30 02:35:58Z  greeneye/unlock-map-markers/hdpatches-World_EB53BCA086BF.bin
+f       90785  2026-12-24 21:56:24Z  greeneye/unlock-map-markers/launcher-icon.png
+f        1945  2027-01-01 21:12:20Z  greeneye/unlock-map-markers/looted_chests.ini
+f       23244  2027-01-01 21:10:20Z  greeneye/unlock-map-markers/minimap_config.ini
+f       53069  2026-12-24 21:56:24Z  greeneye/unlock-map-markers/mod-icon.png
+f         391  2026-12-24 21:56:23Z  greeneye/unlock-map-markers/mod.json
+f    13107200  2026-12-24 21:56:23Z  greeneye/unlock-map-markers/ping_surface.bin
+f      488322  2026-12-24 21:56:23Z  greeneye/unlock-map-markers/roads.bin
+f         370  2026-12-30 21:08:58Z  greeneye/unlock-map-markers/shared_pins.ini
+f      271060  2026-12-24 21:56:23Z  greeneye/unlock-map-markers/traps.bin
+f     4559360  2026-12-24 21:56:23Z  greeneye/unlock-map-markers/unlock-map-markers.dll
+f     1712532  2027-01-01 21:11:04Z  greeneye/unlock-map-markers/unlock_map_markers.log
+f          19  2026-12-24 22:17:18Z  greeneye/unlock-map-markers/untested-build.txt
+f     8761128  2026-12-24 21:56:23Z  greeneye/unlock-map-markers/veins.bin
+f      256438  2026-12-24 21:56:23Z  greeneye/unlock-map-markers/water.bin

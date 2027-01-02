@@ -1,0 +1,83 @@
+{
+  "format": 1,
+  "mods": {
+    "<steam-name>-functional-embervale": {
+      "at": "2027-01-01T11:00:10Z",
+      "files": false,
+      "gameBuild": "steam:27410447",
+      "identity": "kdh1:b573dda304d62b0e7f49d844eb509b0f5f47c18a25aa78a6d933d27becba57ad",
+      "kiln": "0.2.0-dev.33.47",
+      "ok": true
+    },
+    "<steam-name>-functional-furniture": {
+      "at": "2026-12-31T11:59:54Z",
+      "files": false,
+      "gameBuild": "steam:27410447",
+      "identity": "kdh1:9c0f9b633d7837339862fac98a225b91a0ff756c558aacf31314abbf1e93bd53",
+      "kiln": "0.2.0-dev.33.45",
+      "ok": true
+    },
+    "<steam-name>-signs": {
+      "at": "2026-12-27T21:02:33Z",
+      "files": true,
+      "gameBuild": "steam:27410447",
+      "identity": "kdh1:9d72b8705e5c51a2e7bf6fefacbb0c0d107f31eab7c9fbd28a675967e6f26cc8",
+      "kiln": "0.2.0-dev.33.39",
+      "ok": true
+    },
+    "eternal-arcana-arrows": {
+      "at": "2026-12-22T20:21:13Z",
+      "files": false,
+      "gameBuild": "steam:27410447",
+      "identity": "kdh1:1debd8b70beb8352eeb63b2753aa2563ebf65c4783ce5564d22e8f54f479936d",
+      "ok": true
+    },
+    "flamelink": {
+      "at": "2026-12-22T17:40:49Z",
+      "files": true,
+      "gameBuild": "steam:27410447",
+      "identity": "kdh1:3f0e895f7e24d81ac47867f1c556dce2b479b1652a7f3081f747fbae7f3f515d",
+      "ok": true
+    },
+    "gear-effects": {
+      "at": "2026-12-30T02:15:20Z",
+      "files": false,
+      "gameBuild": "steam:27410447",
+      "identity": "kdh1:6e1cd310fde3088d255b5f79f96f07585647729cc99df50631edf69a7c4a2b0a",
+      "kiln": "0.2.0-dev.33.42",
+      "ok": true
+    },
+    "kiln-shaper": {
+      "at": "2026-12-27T07:03:26Z",
+      "files": false,
+      "gameBuild": "steam:27410447",
+      "identity": "kdh1:543cb329163194f4470fe8238c28bd5305569aaa5657824fdc2d3d92b0089f94",
+      "kiln": "0.2.0-dev.33.30",
+      "ok": true
+    },
+    "kiln-warhorse": {
+      "at": "2026-12-27T17:56:22Z",
+      "files": true,
+      "gameBuild": "steam:27410447",
+      "identity": "kdh1:93aa2233da0e0f8b49f4f81c90c3eb024e9fd595b43bf7f10f25b63a94ae68b4",
+      "kiln": "0.2.0-dev.33.39",
+      "ok": true
+    },
+    "magic-stations": {
+      "at": "2026-12-27T07:03:27Z",
+      "files": true,
+      "gameBuild": "steam:27410447",
+      "identity": "kdh1:3355c9a9fc3483b78a1215cbb18a76082606bdd9d29e2b284a5d2d1e591f2d38",
+      "kiln": "0.2.0-dev.33.30",
+      "ok": true
+    },
+    "more-spells": {
+      "at": "2026-12-24T20:03:52Z",
+      "files": true,
+      "gameBuild": "steam:27410447",
+      "identity": "kdh1:1db482e3c12ea131908f6346c3073877b6175ecf20b659244f70e1b531009cb5",
+      "kiln": "0.2.0-dev.33.30",
+      "ok": true
+    }
+  }
+}

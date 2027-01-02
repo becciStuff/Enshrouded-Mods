@@ -1,0 +1,114 @@
+{
+  "atMs": 24311,
+  "format": 1,
+  "kiln": "0.2.0-dev.33.47+20261231.9f6fa2b",
+  "pid": 40212,
+  "plan": [
+    "start",
+    "native-early",
+    "early-plugins",
+    "signatures",
+    "services",
+    "plugins",
+    "native",
+    "dotnet",
+    "mods",
+    "content",
+    "game"
+  ],
+  "side": "client",
+  "started": "2027-01-01T21:06:35.930Z",
+  "state": "ready",
+  "steps": [
+    {
+      "id": "start",
+      "label": "Reading Kiln's settings and the profile",
+      "ms": 0,
+      "tookMs": 55
+    },
+    {
+      "id": "native-early",
+      "label": "Loading early native mods",
+      "ms": 55,
+      "tookMs": 207
+    },
+    {
+      "done": 5,
+      "id": "early-plugins",
+      "label": "Running the early plugins",
+      "ms": 262,
+      "parts": [
+        {
+          "label": "ShroudForge",
+          "tookMs": 697
+        }
+      ],
+      "tookMs": 719,
+      "total": 5
+    },
+    {
+      "id": "signatures",
+      "label": "Finding the game's functions",
+      "ms": 981,
+      "tookMs": 877
+    },
+    {
+      "done": 45,
+      "id": "services",
+      "label": "Starting Kiln's services",
+      "ms": 1858,
+      "tookMs": 1222,
+      "total": 45
+    },
+    {
+      "done": 46,
+      "id": "plugins",
+      "label": "Getting Kiln's services and plugins ready",
+      "ms": 3080,
+      "parts": [
+        {
+          "label": "Greeneye: getting ready",
+          "tookMs": 2617
+        }
+      ],
+      "tookMs": 3650,
+      "total": 46
+    },
+    {
+      "id": "native",
+      "label": "Starting native mods",
+      "ms": 6730,
+      "tookMs": 147
+    },
+    {
+      "detail": "Kiln.Host",
+      "id": "dotnet",
+      "label": "Starting .NET",
+      "ms": 6877,
+      "tookMs": 945
+    },
+    {
+      "done": 18,
+      "id": "mods",
+      "label": "Loading the mods",
+      "ms": 7822,
+      "tookMs": 9533,
+      "total": 18
+    },
+    {
+      "done": 480,
+      "id": "content",
+      "label": "Applying the mods' content",
+      "ms": 17355,
+      "tookMs": 916,
+      "total": 480
+    },
+    {
+      "id": "game",
+      "label": "The game is loading its main menu",
+      "ms": 18271,
+      "tookMs": 6040
+    }
+  ],
+  "why": null
+}

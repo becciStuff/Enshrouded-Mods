@@ -1,0 +1,173 @@
+# limits  client  pid 40212  rev 119  kiln 0.2.0-dev.33.47  written 2027-01-01T21:11:34Z  [running]
+client  vfx.mesh.bytes  used 17806212 of 17825792 B  room 19580  unchanged  game 17789548  reserved 16384  resources_ready
+server  world.programs  used 862 of 896 programs  room 34  unchanged  game 817  directory
+client  world.programs  used 820 of 896 programs  room 76  unchanged  game 817  directory
+client  abilities.natives  used ? of 128 slots  room ?  unchanged  not measured yet
+client  abilities.programs  used ? of 2047 programs  room ?  unchanged  not measured yet
+client  animation.bodies  used ? of 2048 bodies  room ?  unchanged  not measured yet
+client  animation.graph.bytes  used ? of 46137344 B  room ?  unchanged  not measured yet
+client  animation.pose.bytes  used 1312 of 131072 B  room 129760  unchanged  game 0  magic-stations +1312  resources_ready
+client  assets.kfc.bytes  used ? of 513802240 B  room ?  unchanged  not measured yet
+client  assets.kfc.container_keys  used ? of 128  room ?  unchanged  not measured yet
+client  assets.kfc.containers  used ? of 128  room ?  unchanged  not measured yet
+client  assets.reflection.strings  used ? of 65535 strings  room ?  unchanged  not measured yet
+client  body.gradients  instance 1  used ? of 32 colours  room ?  unchanged  closed  refill
+client  body.gradients  instance 2  used 23 of 32 colours  room 9  unchanged  game 23  refill
+client  build.fog.removal_jobs  used ? of 16 jobs  room ?  unchanged  not measured yet
+client  build.fog_edits.bytes  used ? of 20971520 B  room ?  unchanged  not measured yet
+client  build.reset.exclusion_boxes  used ? of 255 boxes  room ?  unchanged  not measured yet
+client  build.reset.water_boxes  used ? of 32 boxes  room ?  unchanged  not measured yet
+client  build.solid_edits.bytes  used ? of 39845888 B  room ?  unchanged  not measured yet
+client  build.voxel.mesh_indices  used ? of 65535 vertices  room ?  unchanged  not measured yet
+client  build.water.data_bytes  used ? of 199229440 B  room ?  unchanged  not measured yet
+client  build.water.failed_wakes  used ? of 100  room ?  unchanged  not measured yet
+client  building.materials.buildingdefaultmaterials  used 62 of 105 items  room 43  unchanged  game 62  boot
+client  building.materials.buildingroofmaterials  used 14 of 105 items  room 91  unchanged  game 14  boot
+client  building.materials.overgrowthmaterials  used 5 of 105 items  room 100  unchanged  game 5  boot
+client  building.materials.terrainmaterials  used 56 of 105 items  room 49  unchanged  game 56  boot
+client  building.preview  used ? of 64 rows  room ?  unchanged  not measured yet
+client  characters.equipment.slots  used ? of 24 slots  room ?  unchanged  not measured yet
+client  combat.hit_conclusions.per_root  used ? of 4  room ?  unchanged  not measured yet
+client  combat.hit_conclusions.roots  used ? of 256  room ?  unchanged  not measured yet
+client  content.buffs  used ? of 4096 records  room ?  unchanged  not measured yet
+client  content.items  used ? of 8192 items  room ?  unchanged  not measured yet
+client  content.near_addressing.bytes  used ? of 2147483647 B  room ?  unchanged  not measured yet
+client  content.perks  used ? of 512  room ?  unchanged  not measured yet
+client  content.recipes  used ? of 4096 recipes  room ?  unchanged  not measured yet
+client  content.sequences  used ? of 4096  room ?  unchanged  not measured yet
+client  content.template.spans  used ? of 340000  room ?  unchanged  not measured yet
+client  content.templates  used ? of 13000 records  room ?  unchanged  not measured yet
+client  creator.options  used ? of 64  room ?  unchanged  not measured yet
+client  creator.tabs.bar  used ? of 10 tabs  room ?  unchanged  not measured yet
+client  creator.tabs.page  used ? of 16 tabs  room ?  unchanged  not measured yet
+client  ecs.component.bytes  used ? of 32768 B  room ?  unchanged  not measured yet
+client  ecs.component_bits  used ? of 640 bits  room ?  unchanged  not measured yet
+client  impact.heap.bytes  used ? of 16777216 B  room ?  unchanged  not measured yet
+client  impact.vm.code_bytes  used ? of 65535 B  room ?  unchanged  not measured yet
+client  impact.vm.stack  used ? of 31  room ?  unchanged  not measured yet
+client  items.container.links  used ? of 16 slots  room ?  unchanged  not measured yet
+client  items.perks  used ? of 5 slots  room ?  unchanged  not measured yet
+client  items.sort.pages  used ? of 16 pages  room ?  unchanged  not measured yet
+client  items.sort.stacks  used ? of 128  room ?  unchanged  not measured yet
+client  items.transaction.ops  used ? of 512  room ?  unchanged  not measured yet
+client  items.transaction.remaps  used ? of 128  room ?  unchanged  not measured yet
+client  items.water_charges  used ? of 1023  room ?  unchanged  not measured yet
+client  kiln.assets.blob_residency  used ?  room ?  unchanged  not measured yet
+client  kiln.eml.lua_refs  used ? of 1000000  room ?  unchanged  not measured yet
+client  kiln.handshake.properties  used ? of 256  room ?  unchanged  not measured yet
+client  kiln.items.station_scans  used ? of 1048576  room ?  unchanged  not measured yet
+client  kiln.managed_heap.bytes  used ?  room ?  unchanged  not measured yet
+client  kiln.saves.retention  used ? of 256 records  room ?  unchanged  not measured yet
+client  knowledge.items  used 5093 of 8192 rows  room 3099  extended 5000 → 8192  game 4607  <steam-name>-functional-embervale +321  more-spells +148  eternal-arcana-arrows +12  magic-stations +2  prop-organizer +2  reward-overhaul +1  boot_pack
+server  knowledge.triggers  peak 3 of 2048 triggers  room ?  unchanged  game 3
+client  knowledge.world  used ? of 6050 states  room ?  unchanged  not measured yet
+client  map.display.custom  peak 0 of 1024 markers  room ?  unchanged
+client  map.display.labels  peak 6 of 1024 markers  room ?  unchanged  game 6
+client  map.display.normal  peak 835 of 1024 markers  room ?  unchanged  game 833
+client  map.display.special  peak 0 of 1024 markers  room ?  unchanged
+client  map.tombstones  used ? of 16  room ?  unchanged  not measured yet
+client  models.blend.weights  used ? of 4  room ?  unchanged  not measured yet
+client  models.chain.joints  used ? of 8  room ?  unchanged  not measured yet
+client  models.vertex.indices  used ? of 65535 vertices  room ?  unchanged  not measured yet
+client  net.character.upload_bytes  used ? of 131072 B  room ?  unchanged  not measured yet
+client  net.chat.bytes  used ? of 1024 B  room ?  unchanged  not measured yet
+client  net.custom_strings  used ? of 1024 strings  room ?  unchanged  not measured yet
+client  net.knowledge_batch.entries  used ? of 100  room ?  unchanged  not measured yet
+client  net.peers  used ? of 16 slots  room ?  unchanged  not measured yet
+client  net.receive.bytes  used ? of 1048576 B  room ?  unchanged  not measured yet
+client  net.reply.list_entries  used ? of 128  room ?  unchanged  not measured yet
+client  net.session_message.bytes  used ? of 8192 B  room ?  unchanged  not measured yet
+client  net.water_chunk.bytes  used ? of 8192 B  room ?  unchanged  not measured yet
+client  physics.jolt.materials  used ? of 255 materials  room ?  unchanged  not measured yet
+client  playeranim.global_transitions  used ? of 34  room ?  unchanged  not measured yet
+client  playeranim.graph.counted_nodes  used ? of 255  room ?  unchanged  not measured yet
+client  playeranim.graph.inputs  used ? of 36 slots  room ?  unchanged  not measured yet
+client  playeranim.graph.node_indices  used ? of 65536  room ?  unchanged  not measured yet
+client  players.skill_points  used ? of 255  room ?  unchanged  not measured yet
+client  quests.directory.rows  used ? of 64 rows  room ?  unchanged  not measured yet
+client  quests.roster  used ? of 64  room ?  unchanged  not measured yet
+client  quests.summon.rows  used ? of 16 rows  room ?  unchanged  not measured yet
+client  recipes.ui.seen  used 3266 of 4096 recipes  room 830  extended 2700 → 4096  game 2570  client_pre
+client  recipes.ui.state  used 3266 of 4096 recipes  room 830  extended 2700 → 4096  game 2570  client_pre
+client  recipes.unlocked.journal.3185407206  used 338 of 512 recipes  room 174  unchanged  game 338  resources_ready
+client  recipes.workshop.3185407206  used 338 of 512 recipes  room 174  unchanged  game 338  resources_ready
+client  recipes.workshops  used 46 of 64 workshops  room 18  unchanged  game 46  resources_ready
+client  render.bindless.images  used ? of 32768 textures  room ?  unchanged  not measured yet
+client  render.bindless.samplers  used ? of 256  room ?  unchanged  not measured yet
+client  render.clusters  used ? of 1024 clusters  room ?  unchanged  not measured yet
+client  render.decals  used ? of 2048 decals  room ?  unchanged  not measured yet
+client  render.decals.materials  used ? of 2048 decals  room ?  unchanged  not measured yet
+client  render.feedback  used ? of 4095 lists  room ?  unchanged  not measured yet
+client  render.fog.tiles  used ? of 9216 tiles  room ?  unchanged  not measured yet
+client  render.material.pbr  used ? of 4096 materials  room ?  unchanged  not measured yet
+client  render.models  used ? of 16384 models  room ?  unchanged  not measured yet
+client  render.outline.groups  used ? of 2  room ?  unchanged  not measured yet
+client  render.scenes  used ? of 2 slots  room ?  unchanged  not measured yet
+client  render.stream.hashes  used ? of 16383 hashes  room ?  unchanged  not measured yet
+client  render.stream.mip_ranges  used ? of 16  room ?  unchanged  not measured yet
+client  render.stream.shapes  used ? of 128 shapes  room ?  unchanged  not measured yet
+client  render.texture.bytes  used ? of 134217728 B  room ?  unchanged  not measured yet
+client  render.texture.records  used ? of 512 textures  room ?  unchanged  not measured yet
+client  render.view.queues  used ? of 32 queues  room ?  unchanged  not measured yet
+client  save.account.characters  used ? of 10 records  room ?  unchanged  not measured yet
+client  save.base.chunks  used ? of 4096 chunks  room ?  unchanged  not measured yet
+client  save.blobs  used ? of 256  room ?  unchanged  not measured yet
+client  save.character.buffs  used ? of 16 slots  room ?  unchanged  not measured yet
+client  save.character.debuffs  used ? of 16 slots  room ?  unchanged  not measured yet
+client  save.character.food_buffs  used ? of 4 slots  room ?  unchanged  not measured yet
+client  save.character.levels  used ? of 100  room ?  unchanged  not measured yet
+client  save.character.skill_nodes  used ? of 256  room ?  unchanged  not measured yet
+client  save.entities  used ? of 262144 records  room ?  unchanged  not measured yet
+client  save.family_blocks  used ? of 1700 records  room ?  unchanged  not measured yet
+client  save.inventory_pages  used ? of 65536 pages  room ?  unchanged  not measured yet
+client  save.knowledge  used ? of 10240 records  room ?  unchanged  not measured yet
+client  save.personal_markers  used ?  room ?  unchanged  not measured yet
+client  save.player.knowledge  used ? of 11000 records  room ?  unchanged  not measured yet
+client  save.retries  used ? of 5  room ?  unchanged  not measured yet
+client  save.world.bytes  used ? of 67108864 B  room ?  unchanged  not measured yet
+client  save.world_slots  used ? of 20 slots  room ?  unchanged  not measured yet
+client  skills.page.links  used ? of 512 links  room ?  unchanged  not measured yet
+client  skills.page.nodes  used ? of 256  room ?  unchanged  not measured yet
+client  ui.altar.borders  used ? of 32  room ?  unchanged  not measured yet
+client  ui.altar.rows  used ? of 32 rows  room ?  unchanged  not measured yet
+client  ui.backpack.rows  used ? of 128 rows  room ?  unchanged  not measured yet
+client  ui.crafting.tabs  used ? of 10 tabs  room ?  unchanged  not measured yet
+client  ui.dialog.texts  used ? of 32  room ?  unchanged  not measured yet
+client  ui.dialog.voices  used ? of 32  room ?  unchanged  not measured yet
+client  ui.difficulty.steps  used ? of 32 steps  room ?  unchanged  not measured yet
+client  ui.mesh.vertices  used ? of 65536 vertices  room ?  unchanged  not measured yet
+client  ui.scissor_rects  used ? of 1024  room ?  unchanged  not measured yet
+client  ui.text_styles  used ? of 128 slots  room ?  unchanged  not measured yet
+client  ui.texture.bytes  used ? of 134217728 B  room ?  unchanged  not measured yet
+client  ui.texture.keys  used ?  room ?  unchanged  not measured yet
+client  ui.texture.loads  used ? of 256  room ?  unchanged  not measured yet
+client  ui.widgets.hit  peak 142 of 256 widgets  room ?  unchanged  game 142
+client  ui.widgets.layout  peak 133 of 1024 widgets  room ?  unchanged  game 133
+client  ui.widgets.press  peak 1 of 128 widgets  room ?  unchanged  game 1
+client  ui.widgets.records  peak 23 of 256 widgets  room ?  unchanged  game 23
+client  ui.widgets.styles  peak 134 of 1025 widgets  room ?  unchanged  game 134
+client  vfx.curve.bytes  used ? of 8192 B  room ?  unchanged  not measured yet
+client  vfx.curves  used ? of 16 curves  room ?  unchanged  not measured yet
+client  vfx.data.blocks  used ? of 2048  room ?  unchanged  not measured yet
+client  vfx.data.bytes  used ? of 524288 B  room ?  unchanged  not measured yet
+client  vfx.definitions  used ? of 2048 records  room ?  unchanged  not measured yet
+client  vfx.effect.gpu_offset_bytes  used ? of 65532 B  room ?  unchanged  not measured yet
+client  vfx.mesh.records  used 657 of 1023 meshes  room 366  unchanged  game 655  boot
+client  vfx.sounds  used ? of 16 sounds  room ?  unchanged  not measured yet
+client  vfx.texture.bytes  used ? of 268435456 B  room ?  unchanged  not measured yet
+client  vfx.texture.records  used ? of 512 textures  room ?  unchanged  not measured yet
+client  visuals.preview.chains  used ? of 32  room ?  unchanged  not measured yet
+client  water.display.bytes  used ? of 6291456 B  room ?  unchanged  not measured yet
+client  water.display.messages  peak 63 of 1024 messages  room ?  unchanged  game 63
+client  world.altars.admission  used ? of 16  room ?  unchanged  not measured yet
+client  world.base.areas  used ? of 16 areas  room ?  unchanged  not measured yet
+client  world.base.zones  used ? of 255  room ?  unchanged  not measured yet
+client  world.callbacks  used 48 of 64 callbacks  room 16  unchanged  game 0  client-register
+client  world.materials.building  used ? of 128 materials  room ?  unchanged  not measured yet
+client  world.materials.terrain  used ? of 127 materials  room ?  unchanged  not measured yet
+client  world.state_flags  used ? of 64 bits  room ?  unchanged  not measured yet
+client  world.store.instances  used 6 of 20 stores  room 14  unchanged  game 0
+client  worldtables.building.blend_slots  used ? of 128 slots  room ?  unchanged  not measured yet
+client  worldtables.preview.cells  used ? of 1024  room ?  unchanged  not measured yet
+client  worldtables.terrain.blend_layers  used ? of 224 layers  room ?  unchanged  not measured yet
+client  worldtables.terrain.texture_layers  used ? of 768 layers  room ?  unchanged  not measured yet

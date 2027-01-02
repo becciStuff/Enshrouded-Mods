@@ -1,0 +1,20 @@
+{
+  "enshwickLog": "",
+  "format": 1,
+  "loader": "",
+  "loaderOrigin": "",
+  "loaderVersion": "",
+  "mods": [],
+  "phase": "early",
+  "plugin": "kiln-enshwick",
+  "profile": "profile 'testing-profile': 0 listed, plus the engine's folder (drop-ins for enshwick are on)",
+  "reason": "no Enshwick mod in mods/ or the profile",
+  "release": 0,
+  "side": "client",
+  "startMs": 0,
+  "status": "nothing",
+  "steppedAside": false,
+  "updatedUnixMs": 1798837596908,
+  "upstream": "Enshwick v1.0.0",
+  "version": "1.0.0"
+}

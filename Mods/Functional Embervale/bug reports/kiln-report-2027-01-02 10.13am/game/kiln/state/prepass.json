@@ -1,0 +1,15 @@
+{
+  "assetsCompletedAt": 1798806715,
+  "completedAt": 1798837561,
+  "createTime": 134433111607079998,
+  "format": 1,
+  "host": "<redacted>",
+  "kilnVersion": "0.2.0-dev.33.47+20261231.9f6fa2b",
+  "mods": 1,
+  "pid": 64872,
+  "side": "client",
+  "startedAt": 1798837560,
+  "status": "already-applied",
+  "target": "enshrouded",
+  "tookMs": 322.0
+}

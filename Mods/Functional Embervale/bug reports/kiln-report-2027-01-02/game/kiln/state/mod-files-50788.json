@@ -1,0 +1,116 @@
+{
+  "format": 1,
+  "mods": [
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\auto-doors-kiln\\1.6.1+fc96d33c",
+      "id": "auto-doors-kiln",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\auto-doors-kiln\\1.6.1+fc96d33c"
+    },
+    {
+      "directory": "G:\\SteamLibrary\\steamapps\\common\\Enshrouded\\kiln\\mods\\<steam-name>-decorative-clutter",
+      "id": "<steam-name>-decorative-clutter",
+      "source": "G:\\SteamLibrary\\steamapps\\common\\Enshrouded\\kiln\\mods\\<steam-name>-decorative-clutter"
+    },
+    {
+      "directory": "G:\\SteamLibrary\\steamapps\\common\\Enshrouded\\kiln\\data\\<steam-name>-functional-embervale\\.kiln-content\\7a63480f23e0ca62ed06b7e1c23022422f008781d99d2a7912bb568ec7764ad6",
+      "id": "<steam-name>-functional-embervale",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\<steam-name>-functional-embervale\\0.2.0+e58d6f41\\<steam-name>-functional-embervale.kiln"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\chest-storage-sizes\\1.0.1+8150aea5",
+      "id": "chest-storage-sizes",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\chest-storage-sizes\\1.0.1+8150aea5"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\crafting-atlas\\1.0.0-beta.20+ff74f33c",
+      "id": "crafting-atlas",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\crafting-atlas\\1.0.0-beta.20+ff74f33c"
+    },
+    {
+      "directory": "G:\\SteamLibrary\\steamapps\\common\\Enshrouded\\kiln\\data\\cykelfar.waypoints\\.kiln-content\\d45d590abf7725f5368c0b3aeb10528012aca31611c430af93dc7c732890cd7d",
+      "id": "cykelfar.waypoints",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\cykelfar.waypoints\\1.2.1+127a95ef\\cykelfar.waypoints.kiln"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\eternal-arcana-arrows\\1.2.0+1debd8b7",
+      "id": "eternal-arcana-arrows",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\eternal-arcana-arrows\\1.2.0+1debd8b7"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\eternal-arcana-arrows-code\\1.2.0+e96b1f47",
+      "id": "eternal-arcana-arrows-code",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\eternal-arcana-arrows-code\\1.2.0+e96b1f47"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\grimoire\\1.6.0+63a5d5cf",
+      "id": "grimoire",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\grimoire\\1.6.0+63a5d5cf"
+    },
+    {
+      "directory": "G:\\SteamLibrary\\steamapps\\common\\Enshrouded\\kiln\\data\\kiln-kindred-flame\\.kiln-content\\3aaa58cfe486b108b477a70a946029d135357e9a22dbccf17c6e0543f9c9033a",
+      "id": "kiln-kindred-flame",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\kiln-kindred-flame\\0.4.0+d2431b35\\kiln-kindred-flame.kiln"
+    },
+    {
+      "directory": "G:\\SteamLibrary\\steamapps\\common\\Enshrouded\\kiln\\data\\magic-stations\\.kiln-content\\a328149b47b91c8c378e89e096c7def9209c8c17445d6e7e9b654c9a075dc230",
+      "id": "magic-stations",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\magic-stations\\0.10.1+89fcc7a8\\magic-stations.kiln"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\material-replacer\\0.5.0+031d8915",
+      "id": "material-replacer",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\material-replacer\\0.5.0+031d8915"
+    },
+    {
+      "directory": "G:\\SteamLibrary\\steamapps\\common\\Enshrouded\\kiln\\data\\more-spells\\.kiln-content\\a6556d3b1017ec8028f737529a7c39a066850885d3a46a51e55871d88526af27",
+      "id": "more-spells",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\more-spells\\0.3.7+678f811c\\more-spells.kiln"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\prop-organizer\\0.4.2+cf5d3486",
+      "id": "prop-organizer",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\prop-organizer\\0.4.2+cf5d3486"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\radiance-controls\\1.3.2+3012e717",
+      "id": "radiance-controls",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\radiance-controls\\1.3.2+3012e717"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\reward-overhaul\\0.38.3+67218eb9",
+      "id": "reward-overhaul",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\reward-overhaul\\0.38.3+67218eb9"
+    },
+    {
+      "directory": "G:\\SteamLibrary\\steamapps\\common\\Enshrouded\\kiln\\data\\shared-markers\\.kiln-content\\56b90a4af34dd9dbf583ee6b3ddf55f08e0fb9865570960a66957f76ff6391f5",
+      "id": "shared-markers",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\shared-markers\\0.3.2+20f4d142\\shared-markers.kiln"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\station-auto-deposit\\1.0.1+c8043d82",
+      "id": "station-auto-deposit",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\station-auto-deposit\\1.0.1+c8043d82"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\streamlined-logistics\\1.8.0+d2c7541f",
+      "id": "streamlined-logistics",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\streamlined-logistics\\1.8.0+d2c7541f"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\town-portal-controls\\2.0.14+c57d3947",
+      "id": "town-portal-controls",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\town-portal-controls\\2.0.14+c57d3947"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\worst-map-controls\\1.4.7+52b0f5c5",
+      "id": "worst-map-controls",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\worst-map-controls\\1.4.7+52b0f5c5"
+    },
+    {
+      "directory": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\worst-map-hd\\1.3.2+94c88aea",
+      "id": "worst-map-hd",
+      "source": "<home>\\AppData\\Local\\Kiln\\library\\kiln\\worst-map-hd\\1.3.2+94c88aea"
+    }
+  ],
+  "pid": 50788
+}

@@ -1,0 +1,26 @@
+{
+  "aside": "ShroudForge owns startup asset patching and runs EML packages in its mods folder",
+  "cached": false,
+  "eml": "0.2.0",
+  "error": null,
+  "file": null,
+  "format": 1,
+  "kilnEml": "0.1.0",
+  "mods": [
+    {
+      "capabilities": [],
+      "id": "quick-stack-range",
+      "name": null,
+      "path": "G:\\SteamLibrary\\steamapps\\common\\Enshrouded\\mods\\quick-stack-range",
+      "reason": "runs under ShroudForge (hosted by Kiln): its ShroudForge switch is on (Kiln's copy at G:\\SteamLibrary\\steamapps\\common\\Enshrouded\\mods\\quick-stack-range)",
+      "source": "profile",
+      "state": "own-loader",
+      "version": null
+    }
+  ],
+  "ms": 0.0,
+  "patched": 0,
+  "phase": "aside",
+  "pid": 40212,
+  "restored": false
+}

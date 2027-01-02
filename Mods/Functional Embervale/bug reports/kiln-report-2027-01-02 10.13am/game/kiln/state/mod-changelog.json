@@ -1,0 +1,129 @@
+{
+  "format": 1,
+  "mods": {
+    "auto-doors-kiln": {
+      "at": 1797805445,
+      "seen": "1.6.1"
+    },
+    "<steam-name>-decorative-clutter": {
+      "at": 1798807683,
+      "seen": "0.1.0"
+    },
+    "<steam-name>-functional-embervale": {
+      "at": 1798837614,
+      "seen": "0.2.1"
+    },
+    "<steam-name>-functional-furniture": {
+      "at": 1798787495,
+      "seen": "0.1.49"
+    },
+    "<steam-name>-signs": {
+      "at": 1798699893,
+      "seen": "0.1.9"
+    },
+    "chest-storage-sizes": {
+      "at": 1797805445,
+      "seen": "1.0.1"
+    },
+    "collectible-bonus": {
+      "at": 1798355210,
+      "seen": "0.3.3"
+    },
+    "crafting-atlas": {
+      "at": 1797961291,
+      "seen": "1.0.0-beta.20"
+    },
+    "cykelfar.waypoints": {
+      "at": 1797961291,
+      "seen": "1.2.1"
+    },
+    "embervale-provisions": {
+      "at": 1798526479,
+      "seen": "1.0.0"
+    },
+    "eternal-arcana-arrows": {
+      "at": 1797970898,
+      "seen": "1.2.0"
+    },
+    "eternal-arcana-arrows-code": {
+      "at": 1797970898,
+      "seen": "1.2.0"
+    },
+    "flamelink": {
+      "at": 1797961291,
+      "seen": "1.1.2"
+    },
+    "gear-effects": {
+      "at": 1798597166,
+      "seen": "0.26.0"
+    },
+    "grimoire": {
+      "at": 1797805445,
+      "seen": "1.6.0"
+    },
+    "kiln-fog-minimap": {
+      "at": 1797966554,
+      "seen": "1.3.3"
+    },
+    "kiln-kindred-flame": {
+      "at": 1798355210,
+      "seen": "0.4.2"
+    },
+    "kiln-shaper": {
+      "at": 1798355210,
+      "seen": "1.15.0"
+    },
+    "kiln-warhorse": {
+      "at": 1798398267,
+      "seen": "1.0.0-beta.3"
+    },
+    "magic-stations": {
+      "at": 1798355210,
+      "seen": "0.10.1"
+    },
+    "material-replacer": {
+      "at": 1797961291,
+      "seen": "0.5.0"
+    },
+    "more-spells": {
+      "at": 1798144673,
+      "seen": "0.3.7"
+    },
+    "prop-organizer": {
+      "at": 1797961291,
+      "seen": "0.4.2"
+    },
+    "radiance-controls": {
+      "at": 1797820475,
+      "seen": "1.3.2"
+    },
+    "reward-overhaul": {
+      "at": 1798079186,
+      "seen": "0.38.3"
+    },
+    "shared-markers": {
+      "at": 1798078595,
+      "seen": "0.3.2"
+    },
+    "station-auto-deposit": {
+      "at": 1797961291,
+      "seen": "1.0.1"
+    },
+    "streamlined-logistics": {
+      "at": 1797962119,
+      "seen": "1.8.0"
+    },
+    "town-portal-controls": {
+      "at": 1797907545,
+      "seen": "2.0.14"
+    },
+    "worst-map-controls": {
+      "at": 1798150464,
+      "seen": "1.4.7"
+    },
+    "worst-map-hd": {
+      "at": 1798150464,
+      "seen": "1.3.2"
+    }
+  }
+}
